@@ -8,27 +8,115 @@
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const STORAGE_PREFIX = 'dark-chess:';
-  const loadPref = (k, def) => {
-    try { const v = localStorage.getItem(STORAGE_PREFIX + k); return v === null ? def : v; } catch { return def; }
-  };
-  const savePref = (k, v) => {
-    try { localStorage.setItem(STORAGE_PREFIX + k, String(v)); } catch {}
+  const PREFS_KEY = STORAGE_PREFIX + 'prefs';
+  const PREFS_SCHEMA_VERSION = 1;
+  const DEFAULT_PREFS = {
+    schemaVersion: PREFS_SCHEMA_VERSION,
+    lang: 'auto',
+    level: DarkChessConfig.defaultLevel,
+    evalStrength: 'std',
+    theme: 'warm',
+    assist: 'off',
+    rules: {
+      cannonChain: false,
+      darkCapture: 'enemy',
+      drawLimit: 50,
+      forbidChase: true
+    }
   };
 
+  function safeGetItem(k) {
+    try { return localStorage.getItem(k); } catch { return null; }
+  }
+  function safeSetItem(k, v) {
+    try { localStorage.setItem(k, String(v)); } catch {}
+  }
+  function safeRemoveItem(k) {
+    try { localStorage.removeItem(k); } catch {}
+  }
+
+  function sanitizePrefs(raw) {
+    const obj = raw && typeof raw === 'object' ? raw : {};
+    const validThemes = new Set(['warm', 'wood', 'green']);
+    const validStrengths = new Set(['fast', 'std', 'deep']);
+    const validAssists = new Set(['off', 'both', 'red', 'black']);
+    const lv = Number(obj.level);
+    return {
+      schemaVersion: PREFS_SCHEMA_VERSION,
+      lang: typeof obj.lang === 'string' && obj.lang.trim() ? obj.lang : 'auto',
+      level: Number.isFinite(lv) ? Math.max(1, Math.min(6, Math.round(lv))) : DarkChessConfig.defaultLevel,
+      evalStrength: validStrengths.has(obj.evalStrength) ? obj.evalStrength : 'std',
+      theme: validThemes.has(obj.theme) ? obj.theme : 'warm',
+      assist: validAssists.has(obj.assist) ? obj.assist : 'off',
+      rules: E.normalizeRules(obj.rules)
+    };
+  }
+
+  function loadPrefs() {
+    const rawJson = safeGetItem(PREFS_KEY);
+    if (rawJson) {
+      try {
+        const parsed = JSON.parse(rawJson);
+        if (parsed && typeof parsed === 'object' && parsed.schemaVersion === PREFS_SCHEMA_VERSION) {
+          return sanitizePrefs(parsed);
+        }
+        // Migrate older schema objects safely without crashing
+        if (parsed && typeof parsed === 'object') {
+          const migrated = sanitizePrefs(parsed);
+          safeSetItem(PREFS_KEY, JSON.stringify(migrated));
+          return migrated;
+        }
+      } catch {
+        // Corrupted JSON falls back cleanly to legacy keys or defaults
+      }
+    }
+    const legacy = {
+      schemaVersion: PREFS_SCHEMA_VERSION,
+      lang: safeGetItem(STORAGE_PREFIX + 'lang') || DEFAULT_PREFS.lang,
+      level: Number(safeGetItem(STORAGE_PREFIX + 'level') || DEFAULT_PREFS.level),
+      evalStrength: safeGetItem(STORAGE_PREFIX + 'evalStrength') || DEFAULT_PREFS.evalStrength,
+      theme: safeGetItem(STORAGE_PREFIX + 'theme') || DEFAULT_PREFS.theme,
+      assist: safeGetItem(STORAGE_PREFIX + 'assist') || DEFAULT_PREFS.assist,
+      rules: {
+        cannonChain: safeGetItem(STORAGE_PREFIX + 'rule:cannonChain') === '1',
+        darkCapture: safeGetItem(STORAGE_PREFIX + 'rule:darkCapture') || 'enemy',
+        drawLimit: Number(safeGetItem(STORAGE_PREFIX + 'rule:drawLimit') || '50'),
+        forbidChase: safeGetItem(STORAGE_PREFIX + 'rule:forbidChase') !== '0'
+      }
+    };
+    return sanitizePrefs(legacy);
+  }
+
+  const prefs = loadPrefs();
+  function persistPrefs() {
+    prefs.schemaVersion = PREFS_SCHEMA_VERSION;
+    safeSetItem(PREFS_KEY, JSON.stringify(prefs));
+  }
+  function savePref(k, v) {
+    if (k === 'lang') prefs.lang = v;
+    else if (k === 'level') prefs.level = Number(v) || DarkChessConfig.defaultLevel;
+    else if (k === 'evalStrength') prefs.evalStrength = v;
+    else if (k === 'theme') prefs.theme = v;
+    else if (k === 'assist') prefs.assist = v;
+    else if (k === 'rules') prefs.rules = E.normalizeRules(v);
+    persistPrefs();
+  }
+  function resetSavedPrefs() {
+    safeRemoveItem(PREFS_KEY);
+    for (const key of ['lang', 'level', 'evalStrength', 'theme', 'assist', 'rule:cannonChain', 'rule:darkCapture', 'rule:drawLimit', 'rule:forbidChase']) {
+      safeRemoveItem(STORAGE_PREFIX + key);
+    }
+  }
+
   // ---------------- App State ----------------
-  let langPref = loadPref('lang', 'auto');
+  let langPref = prefs.lang;
   let activeLang = 'en';
   let mode = 'solo'; // 'solo' | 'local' | 'online' | 'spectate' | 'study' | 'setup'
-  let aiLevel = Math.max(1, Math.min(6, Number(loadPref('level', DarkChessConfig.defaultLevel)) || 3));
-  let evalStrength = loadPref('evalStrength', 'std');
-  let theme = loadPref('theme', 'warm');
-  let assistMode = loadPref('assist', 'off');
-  let rules = E.normalizeRules({
-    cannonChain: loadPref('rule:cannonChain', '0') === '1',
-    darkCapture: loadPref('rule:darkCapture', 'enemy'),
-    drawLimit: Number(loadPref('rule:drawLimit', '50')),
-    forbidChase: loadPref('rule:forbidChase', '1') !== '0'
-  });
+  let aiLevel = prefs.level;
+  let evalStrength = prefs.evalStrength;
+  let theme = prefs.theme;
+  let assistMode = prefs.assist;
+  let rules = E.normalizeRules(prefs.rules);
 
   let state = E.createInitialState({ rules });
   let humanColor = null; // In solo mode: null before first flip, then firstColor (or swapped)
@@ -134,10 +222,17 @@
     pvpDialogStatus: $('pvpDialogStatus'),
     shareDialog: $('shareDialog'),
     shareQrBox: $('shareQrBox'),
+    shareUrlBox: $('shareUrlBox'),
+    shareNativeBtn: $('shareNativeBtn'),
     shareCopyLinkBtn: $('shareCopyLinkBtn'),
     shareCopyCodeBtn: $('shareCopyCodeBtn'),
     shareCopyRoomBtn: $('shareCopyRoomBtn'),
     shareCopySpectateBtn: $('shareCopySpectateBtn'),
+    errorRescueBar: $('errorRescueBar'),
+    errorRescueText: $('errorRescueText'),
+    errorResetBtn: $('errorResetBtn'),
+    errorReloadBtn: $('errorReloadBtn'),
+    errorDismissBtn: $('errorDismissBtn'),
     helpDialog: $('helpDialog'),
     helpRulesText: $('helpRulesText'),
     helpEvalText: $('helpEvalText'),
@@ -150,6 +245,30 @@
     optTheme: $('optTheme'),
     appToast: $('appToast')
   };
+
+  // ---------------- Global Error Rescue Escape Hatch ----------------
+  let errorShown = false;
+  function showErrorRescue() {
+    if (errorShown || !el.errorRescueBar) return;
+    errorShown = true;
+    try {
+      if (typeof messages !== 'undefined' && el.errorRescueText) {
+        el.errorRescueText.textContent = t('errorBanner');
+      }
+    } catch {}
+    el.errorRescueBar.hidden = false;
+  }
+  window.addEventListener('error', ev => {
+    // Ignore benign cross-origin script errors without details
+    if (ev && ev.message === 'ResizeObserver loop limit exceeded') return;
+    showErrorRescue();
+  });
+  window.addEventListener('unhandledrejection', ev => {
+    const reason = ev && ev.reason;
+    // Ignore user-cancelled share sheets or clipboard denials
+    if (reason && (reason.name === 'AbortError' || reason.name === 'NotAllowedError')) return;
+    showErrorRescue();
+  });
 
   // Expose safe update check for site.js
   window.darkChessCanApplyUpdate = () => state.ply === 0 && mode !== 'online';
@@ -210,6 +329,12 @@
       el.language.appendChild(opt);
     }
 
+    // Keep study header localized when switching languages mid-study
+    if (mode === 'study' && studyItem) {
+      el.studyItemTitle.textContent = Classics.localized(studyItem.title, activeLang);
+      el.studyItemSummary.textContent = Classics.localized(studyItem.summary, activeLang);
+    }
+
     renderAll();
   }
 
@@ -217,6 +342,7 @@
   let toastTimer = null;
   function showToast(msg) {
     el.appToast.textContent = msg;
+    el.appToast.classList.add('is-visible');
     try {
       if (el.appToast.matches(':popover-open')) el.appToast.hidePopover();
       el.appToast.showPopover();
@@ -225,17 +351,51 @@
     }
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
+      el.appToast.classList.remove('is-visible');
       try { el.appToast.hidePopover(); } catch { el.appToast.style.display = 'none'; }
-    }, 2200);
+    }, 1800);
+  }
+
+  function legacyCopy(str) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
   }
 
   async function copyText(str, okMsg) {
     try {
-      await navigator.clipboard.writeText(str);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(str);
+        showToast(okMsg || t('copied'));
+        return true;
+      }
+    } catch {}
+    if (legacyCopy(str)) {
       showToast(okMsg || t('copied'));
-    } catch {
-      showToast(t('copyFallback'));
+      return true;
     }
+    if (el.shareDialog && el.shareDialog.open && el.shareUrlBox) {
+      el.shareUrlBox.value = str;
+      el.shareUrlBox.hidden = false;
+      el.shareUrlBox.select();
+    } else if (el.ioDialog && el.ioDialog.open && el.ioTextarea) {
+      el.ioTextarea.value = str;
+      el.ioTextarea.select();
+    }
+    showToast(t('copyFallback'));
+    return false;
   }
 
   // ---------------- Current Displayed State ----------------
@@ -281,9 +441,26 @@
     const padX = 20;
     const padY = 20;
 
+    // Tactile SVG gradients (pure inline vector, zero external assets)
+    const defs = svgEl('defs');
+    const faceGrad = svgEl('radialGradient', { id: 'dcPieceFace', cx: '35%', cy: '30%', r: '72%' });
+    faceGrad.append(
+      svgEl('stop', { offset: '0%', 'stop-color': '#fffbf0' }),
+      svgEl('stop', { offset: '70%', 'stop-color': '#f3e7cf' }),
+      svgEl('stop', { offset: '100%', 'stop-color': '#dfc99e' })
+    );
+    const backGrad = svgEl('radialGradient', { id: 'dcPieceBack', cx: '35%', cy: '28%', r: '74%' });
+    backGrad.append(
+      svgEl('stop', { offset: '0%', 'stop-color': '#8c6642' }),
+      svgEl('stop', { offset: '68%', 'stop-color': '#67492e' }),
+      svgEl('stop', { offset: '100%', 'stop-color': '#49321e' })
+    );
+    defs.append(faceGrad, backGrad);
+    svg.appendChild(defs);
+
     // Board background & grid lines
     const gridStroke = theme === 'warm' ? '#8c724c' : theme === 'wood' ? '#a6875c' : '#8cb39f';
-    const coordColor = theme === 'warm' ? '#6d5738' : '#d7cbb6';
+    const coordColor = theme === 'warm' ? '#57442a' : '#e0d6c3';
     svg.appendChild(svgEl('rect', {
       x: padX, y: padY, width: cell * 8, height: cell * 4,
       rx: 8, fill: 'none', stroke: gridStroke, 'stroke-width': 2.5
@@ -369,31 +546,31 @@
       const p = pub.publicBoard[i];
       if (p === E.HIDDEN_MARK) {
         g.appendChild(svgEl('circle', {
-          cx, cy: cy + 2, r: 30, fill: 'rgba(0,0,0,0.22)'
+          cx, cy: cy + 2.5, r: 30, fill: 'rgba(0,0,0,0.24)'
         }));
         g.appendChild(svgEl('circle', {
-          cx, cy, r: 30, fill: '#6e5034', stroke: '#4a331d', 'stroke-width': 2.2
+          cx, cy, r: 30, fill: 'url(#dcPieceBack)', stroke: '#422d1a', 'stroke-width': 2.2
         }));
         g.appendChild(svgEl('circle', {
-          cx, cy, r: 23, fill: 'none', stroke: '#a98558', 'stroke-width': 1.4
+          cx, cy, r: 23, fill: 'none', stroke: '#bfa074', 'stroke-width': 1.4
         }));
         const mark = svgEl('text', {
           x: cx, y: cy + 7, 'text-anchor': 'middle', 'font-size': 20,
-          fill: '#cbb089', 'font-weight': 700
+          fill: '#e2cba5', 'font-weight': 700
         });
         mark.textContent = '?';
         g.appendChild(mark);
       } else if (p !== 0) {
         const isRed = p > 0;
-        const ink = isRed ? '#b52b27' : '#1f2421';
+        const ink = isRed ? '#b02420' : '#1b211e';
         g.appendChild(svgEl('circle', {
-          cx, cy: cy + 2, r: 30, fill: 'rgba(0,0,0,0.2)'
+          cx, cy: cy + 2.5, r: 30, fill: 'rgba(0,0,0,0.22)'
         }));
         g.appendChild(svgEl('circle', {
-          cx, cy, r: 30, fill: '#f6eedc', stroke: '#b89b6a', 'stroke-width': 2.2
+          cx, cy, r: 30, fill: 'url(#dcPieceFace)', stroke: '#ae8e5b', 'stroke-width': 2.2
         }));
         g.appendChild(svgEl('circle', {
-          cx, cy, r: 24, fill: 'none', stroke: ink, 'stroke-width': 1.6
+          cx, cy, r: 24, fill: 'none', stroke: ink, 'stroke-width': 1.65
         }));
         const label = svgEl('text', {
           x: cx, y: cy + 10, 'text-anchor': 'middle', 'font-size': 27,
@@ -504,7 +681,11 @@
       el.statusText.textContent = st.turn === 'r' ? t('turnRed') : t('turnBlack');
     }
 
-    el.statusMeta.textContent = t('hiddenRemain') + ' ' + pub.hiddenCount +
+    const activeRuleTags = [];
+    if (st.rules.cannonChain) activeRuleTags.push('⛓');
+    if (st.rules.darkCapture !== 'enemy') activeRuleTags.push(st.rules.darkCapture === 'always' ? '⚡' : '◎');
+    el.statusMeta.textContent = (activeRuleTags.length ? activeRuleTags.join('') + ' · ' : '') +
+      t('hiddenRemain') + ' ' + pub.hiddenCount +
       (st.rules.drawLimit > 0 ? ' · ' + t('noProgressLabel') + ' ' + st.noProgressPly + '/' + st.rules.drawLimit : '');
 
     el.endChainBtn.hidden = !(st.status === 'playing' && st.chainSquare >= 0 && mode !== 'spectate' && mode !== 'setup');
@@ -517,9 +698,10 @@
     el.pvpActionBar.hidden = mode !== 'online';
     el.studyBar.hidden = mode !== 'study';
     el.setupBar.hidden = mode !== 'setup';
+    if (mode === 'setup' || mode === 'spectate') el.evalPanel.hidden = true;
 
     el.undoBtn.disabled = mode === 'setup' || mode === 'spectate' || mode === 'study' || state.history.length === 0;
-    el.redoBtn.disabled = mode === 'setup' || mode === 'spectate' || mode === 'study' || state.redoStack.length === 0;
+    el.redoBtn.disabled = mode === 'setup' || mode === 'spectate' || mode === 'study' || mode === 'online' || state.redoStack.length === 0;
     el.swapBtn.disabled = mode !== 'solo' && mode !== 'local';
   }
 
@@ -527,6 +709,14 @@
     el.moveLog.replaceChildren();
     const list = mode === 'study' && studyItem ? studyStates.slice(1).map((s, i) => s.history[s.history.length - 1]) : state.history;
     const activeIdx = mode === 'study' ? studyStep - 1 : (viewPly !== null ? viewPly - 1 : list.length - 1);
+
+    if (!list.length) {
+      const empty = document.createElement('span');
+      empty.className = 'move-log-empty';
+      empty.textContent = t('moveLogEmpty');
+      el.moveLog.appendChild(empty);
+      return;
+    }
 
     list.forEach((entry, idx) => {
       if (!entry) return;
@@ -772,6 +962,7 @@
   function renderStudyList() {
     const q = (el.studySearchInput.value || '').trim().toLowerCase();
     el.studyList.replaceChildren();
+    let count = 0;
     for (const item of Classics.ITEMS) {
       if (studyCat !== 'all' && item.category !== studyCat) continue;
       const title = Classics.localized(item.title, activeLang);
@@ -788,6 +979,13 @@
       btn.append(strong, small);
       btn.addEventListener('click', () => openStudyItem(item));
       el.studyList.appendChild(btn);
+      count++;
+    }
+    if (count === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'study-empty';
+      empty.textContent = t('emptyStudy');
+      el.studyList.appendChild(empty);
     }
   }
 
@@ -817,7 +1015,9 @@
     studyStates = list;
     studyStep = 0;
     studyGuessMode = false;
+    el.studyGuessBtn.classList.remove('primary-btn');
     savedStudyContext = null;
+    lastEval = null;
     mode = 'study';
     selectedSq = -1;
     el.studyItemTitle.textContent = Classics.localized(item.title, activeLang);
@@ -923,7 +1123,9 @@
         }
         if (msg.type === 'dc_hello' && role === 'guest') {
           rules = E.normalizeRules(msg.rules);
+          syncControlsFromRules();
           assistMode = msg.assistMode || 'off';
+          el.optAssistMode.value = assistMode;
           pvpProto = PvP.createDarkChessProtocol(pvpRoomCode, msg.matchId, 'guest', E);
           const myCommitPkt = pvpProto.beginRound(1);
           const rec = pvpProto.receiveCommit(msg.commitPkt);
@@ -992,20 +1194,47 @@
       : PvP.joinRoom('dark-chess', pvpRoomCode, cb);
   }
 
-  // ---------------- Share & QR Dialog ----------------
-  function buildShareUrl() {
-    const base = /^https?:$/.test(location.protocol)
+  // ---------------- Share & QR Dialog (R053) ----------------
+  function getPublicBaseUrl() {
+    return /^https?:$/.test(location.protocol)
       ? location.origin + location.pathname
       : DarkChessConfig.publicUrl;
+  }
+
+  function buildShareUrl() {
+    const base = getPublicBaseUrl();
     if (mode === 'online' && pvpRoomCode) {
       return base + '?room=' + encodeURIComponent(pvpRoomCode);
     }
-    const code = E.toBoardCode(displayedState(), false);
+    const cur = displayedState();
+    // Clean URL on untouched opening board; encode public position otherwise (never leaks hidden secrets)
+    if (mode === 'solo' && cur.ply === 0 && state.history.length === 0) {
+      return base;
+    }
+    const code = E.toBoardCode(cur, false);
     return base + '#pos=' + encodeURIComponent(code);
+  }
+
+  async function handleNativeShare() {
+    const url = buildShareUrl();
+    const shareData = { title: t('appTitle'), url };
+    if (navigator.share && typeof navigator.share === 'function') {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    await copyText(url, t('copiedUrl'));
   }
 
   function openShareDialog() {
     const url = buildShareUrl();
+    if (el.shareUrlBox) {
+      el.shareUrlBox.value = url;
+      el.shareUrlBox.hidden = true;
+    }
     el.shareQrBox.replaceChildren();
     if (typeof QrEncode === 'function') {
       try {
@@ -1021,6 +1250,13 @@
   }
 
   // ---------------- Event Wiring ----------------
+  function syncControlsFromRules() {
+    el.optCannonChain.checked = Boolean(rules.cannonChain);
+    el.optDarkCapture.value = rules.darkCapture;
+    el.optDrawLimit.value = String(rules.drawLimit);
+    el.optForbidChase.checked = Boolean(rules.forbidChase);
+  }
+
   function syncRulesFromControls() {
     rules = E.normalizeRules({
       cannonChain: el.optCannonChain.checked,
@@ -1028,10 +1264,7 @@
       drawLimit: Number(el.optDrawLimit.value),
       forbidChase: el.optForbidChase.checked
     });
-    savePref('rule:cannonChain', rules.cannonChain ? '1' : '0');
-    savePref('rule:darkCapture', rules.darkCapture);
-    savePref('rule:drawLimit', rules.drawLimit);
-    savePref('rule:forbidChase', rules.forbidChase ? '1' : '0');
+    savePref('rules', rules);
     state.rules = { ...rules };
     renderAll();
   }
@@ -1052,16 +1285,49 @@
   }
 
   function wireEvents() {
-    el.version.textContent = typeof RELEASE !== 'undefined' ? RELEASE : 'v001';
+    const ver = typeof RELEASE !== 'undefined' ? RELEASE : 'v002';
+    el.version.textContent = ver;
+    const offlineLink = $('offline');
+    if (offlineLink) offlineLink.setAttribute('download', DarkChessConfig.downloadPrefix + '-' + ver + '.html');
 
     // Sync initial control values
-    el.optCannonChain.checked = rules.cannonChain;
-    el.optDarkCapture.value = rules.darkCapture;
-    el.optDrawLimit.value = String(rules.drawLimit);
-    el.optForbidChase.checked = rules.forbidChase;
+    syncControlsFromRules();
     el.optAssistMode.value = assistMode;
     el.optTheme.value = theme;
     el.evalStrengthSelect.value = evalStrength;
+
+    // Error rescue bar actions
+    if (el.errorReloadBtn) el.errorReloadBtn.addEventListener('click', () => {
+      location.replace(location.href);
+    });
+    if (el.errorResetBtn) el.errorResetBtn.addEventListener('click', () => {
+      resetSavedPrefs();
+      location.replace(location.href);
+    });
+    if (el.errorDismissBtn) el.errorDismissBtn.addEventListener('click', () => {
+      el.errorRescueBar.hidden = true;
+    });
+
+    // Click modal backdrop to close; Esc handled natively by <dialog>
+    for (const dlg of document.querySelectorAll('dialog.modal-dialog')) {
+      dlg.addEventListener('click', ev => {
+        if (ev.target === dlg) dlg.close();
+      });
+    }
+
+    // Unified shortcut: '?' opens Help when not typing in an input
+    document.addEventListener('keydown', ev => {
+      if (ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      const tag = (ev.target && ev.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (ev.target && ev.target.isContentEditable)) return;
+      if (ev.key === '?') {
+        const anyOpen = document.querySelector('dialog[open]');
+        if (!anyOpen) {
+          ev.preventDefault();
+          el.helpDialog.showModal();
+        }
+      }
+    });
 
     el.levelSelect.addEventListener('change', () => {
       aiLevel = Number(el.levelSelect.value) || 3;
@@ -1101,6 +1367,7 @@
     });
 
     el.redoBtn.addEventListener('click', () => {
+      if (mode === 'online' || mode === 'spectate' || mode === 'setup' || mode === 'study') return;
       clearAiTimer();
       viewPly = null;
       E.redoMove(state);
@@ -1219,14 +1486,20 @@
         renderStudyList();
       });
     }
-    el.studyFirstBtn.addEventListener('click', () => { stopStudyAuto(); studyStep = 0; renderAll(); });
-    el.studyPrevBtn.addEventListener('click', () => { stopStudyAuto(); if (studyStep > 0) studyStep--; renderAll(); });
-    el.studyNextBtn.addEventListener('click', () => { stopStudyAuto(); if (studyStep < studyStates.length - 1) studyStep++; renderAll(); });
+    function refreshStudyStep() {
+      lastEval = null;
+      selectedSq = -1;
+      renderAll();
+      if (evalActive) runEvaluation();
+    }
+    el.studyFirstBtn.addEventListener('click', () => { stopStudyAuto(); studyStep = 0; refreshStudyStep(); });
+    el.studyPrevBtn.addEventListener('click', () => { stopStudyAuto(); if (studyStep > 0) studyStep--; refreshStudyStep(); });
+    el.studyNextBtn.addEventListener('click', () => { stopStudyAuto(); if (studyStep < studyStates.length - 1) studyStep++; refreshStudyStep(); });
     el.studyPlayBtn.addEventListener('click', () => {
       if (studyPlayTimer) { stopStudyAuto(); return; }
       el.studyPlayBtn.textContent = t('studyPause');
       studyPlayTimer = setInterval(() => {
-        if (studyStep < studyStates.length - 1) { studyStep++; renderAll(); }
+        if (studyStep < studyStates.length - 1) { studyStep++; refreshStudyStep(); }
         else stopStudyAuto();
       }, 950);
     });
@@ -1298,7 +1571,9 @@
         return;
       }
       state = parsed.state;
-      rules = { ...state.rules };
+      rules = E.normalizeRules(state.rules);
+      savePref('rules', rules);
+      syncControlsFromRules();
       mode = 'solo';
       humanColor = state.turn;
       viewPly = null;
@@ -1309,9 +1584,9 @@
     });
 
     // P2P controls
-    el.pvpCreateBtn.addEventListener('click', () => startPvpSession('host', PvP.generateRoomCode()));
-    el.pvpJoinBtn.addEventListener('click', () => startPvpSession('guest', el.pvpCodeInput.value));
-    el.pvpSpectateBtn.addEventListener('click', () => startPvpSession('spectator', el.pvpCodeInput.value));
+    el.pvpCreateBtn.addEventListener('click', () => { if (PvP) startPvpSession('host', PvP.generateRoomCode()); });
+    el.pvpJoinBtn.addEventListener('click', () => { if (PvP) startPvpSession('guest', el.pvpCodeInput.value); });
+    el.pvpSpectateBtn.addEventListener('click', () => { if (PvP) startPvpSession('spectator', el.pvpCodeInput.value); });
     el.pvpOfferDrawBtn.addEventListener('click', () => {
       if (pvpSession) pvpSession.send({ type: 'dc_req', kind: 'draw' });
     });
@@ -1342,6 +1617,7 @@
     });
 
     // Share dialog buttons
+    if (el.shareNativeBtn) el.shareNativeBtn.addEventListener('click', handleNativeShare);
     el.shareCopyLinkBtn.addEventListener('click', () => copyText(buildShareUrl(), t('copiedUrl')));
     el.shareCopyCodeBtn.addEventListener('click', () => copyText(E.toBoardCode(displayedState(), false), t('copied')));
     el.shareCopyRoomBtn.addEventListener('click', () => {

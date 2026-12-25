@@ -6,6 +6,9 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="Taiwan Dark Chess (Banqi) — a calm, minimal offline 4x8 Chinese Dark Chess game with 6-level calibrated AI, move evaluation, classic endgames, endgame setup, and SHA-256 Commit-Reveal P2P.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dark Chess — Taiwan Banqi">
+  <meta property="og:description" content="Taiwan Dark Chess (Banqi) — a calm, minimal offline 4x8 Chinese Dark Chess game with 6-level calibrated AI, move evaluation, classic endgames, endgame setup, and SHA-256 Commit-Reveal P2P.">
   <title>Dark Chess</title>
   <meta name="robots" content="noindex">
   <style>
@@ -18,8 +21,10 @@
   --accent: #38574a;
   --accent-hover: #2c463b;
   --danger: #a6342c;
-  --border: #d8d1c2;
+  --line: #d8d1c2;
+  --border: var(--line);
   --radius: 12px;
+  --tap-min: 44px;
   --top-gap: 10px;
 }
 
@@ -83,6 +88,7 @@ html, body {
   font-size: 0.76rem;
   color: var(--ink-soft);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .top-controls {
@@ -97,18 +103,28 @@ select, button, input, textarea {
   color: inherit;
 }
 
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
 button, select {
   border: 1px solid var(--border);
   background: var(--surface);
   border-radius: 8px;
   padding: 6px 10px;
-  min-height: 36px;
+  min-height: var(--tap-min);
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 80ms ease;
 }
 
 button:hover:not(:disabled) {
   background: var(--surface-alt);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 button:disabled {
@@ -141,8 +157,10 @@ button:disabled {
 }
 
 .icon-btn {
-  width: 36px;
-  min-width: 36px;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   padding: 0;
   display: inline-flex;
   align-items: center;
@@ -152,8 +170,8 @@ button:disabled {
 
 .mini-pill {
   font-size: 0.8rem;
-  min-height: 30px;
-  padding: 3px 10px;
+  min-height: 36px;
+  padding: 4px 12px;
   border-radius: 999px;
 }
 
@@ -170,6 +188,7 @@ button:disabled {
   background: var(--surface-alt);
   border: 1px solid var(--border);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Status bar */
@@ -189,9 +208,11 @@ button:disabled {
 .status-right {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   color: var(--ink-soft);
   font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .pvp-banner {
@@ -264,6 +285,7 @@ button:disabled {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .pool-chip {
@@ -306,6 +328,7 @@ button:disabled {
   padding: 2px 8px;
   border-radius: 999px;
   font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .eval-bar-track {
@@ -342,12 +365,21 @@ button:disabled {
 }
 
 .move-chip {
-  min-height: 28px;
-  padding: 3px 8px;
+  min-height: 32px;
+  padding: 4px 9px;
   font-size: 0.82rem;
   border-radius: 6px;
   background: var(--surface-alt);
   border: 1px solid transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.move-log-empty, .study-empty {
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  margin: auto;
+  padding: 12px 6px;
+  text-align: center;
 }
 
 .move-chip.active {
@@ -379,7 +411,7 @@ button:disabled {
 .action-bar button, .action-bar select {
   min-width: 0;
   padding: 8px 8px;
-  min-height: 42px;
+  min-height: var(--tap-min);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -433,8 +465,8 @@ button:disabled {
 }
 
 .palette-btn {
-  min-width: 40px;
-  min-height: 36px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   padding: 4px 8px;
   font-weight: 700;
 }
@@ -474,6 +506,7 @@ button:disabled {
 
 .modal-dialog::backdrop {
   background: rgba(24, 24, 20, 0.45);
+  backdrop-filter: blur(2px);
 }
 
 .modal-head {
@@ -490,11 +523,15 @@ button:disabled {
 }
 
 .icon-close {
-  width: 32px;
-  height: 32px;
-  min-height: 32px;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   padding: 0;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .modal-body {
@@ -640,6 +677,19 @@ button:disabled {
   display: block;
 }
 
+.share-url-box {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.share-url-box[hidden] { display: none; }
+
 .help-body p {
   margin: 0;
   font-size: 0.9rem;
@@ -666,11 +716,48 @@ button:disabled {
   font-size: 0.85rem;
 }
 
+.small-btn {
+  min-height: 38px;
+  padding: 4px 12px;
+  font-size: 0.84rem;
+}
+
+/* Error rescue escape hatch */
+.error-rescue {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  max-width: 640px;
+  margin: 0 auto;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: #fbf3f1;
+  border: 1.5px solid #c97f78;
+  color: #5c1b16;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+  font-size: 0.88rem;
+}
+
+.error-rescue[hidden] { display: none; }
+
+.error-rescue-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 /* Popover Toast */
 .app-toast {
   margin: 0;
   position: fixed;
-  bottom: 22px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
   left: 50%;
   transform: translateX(-50%);
   background: #2c2a26;
@@ -679,7 +766,17 @@ button:disabled {
   border-radius: 999px;
   padding: 8px 16px;
   font-size: 0.86rem;
+  max-width: calc(100vw - 32px);
+  text-align: center;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.app-toast:popover-open,
+.app-toast.is-visible {
+  opacity: 1;
 }
 
 /* Mobile responsive (390x844 strict 0px overflow) */
@@ -687,16 +784,19 @@ button:disabled {
   .workspace {
     grid-template-columns: minmax(0, 1fr);
   }
+  .board-wrap {
+    padding: 6px;
+  }
   .top-controls {
     width: 100%;
     justify-content: flex-start;
   }
   #language {
-    min-width: 7.4rem;
+    min-width: 6.4rem;
     flex: 1 1 auto;
   }
   #levelSelect {
-    min-width: 6.8rem;
+    min-width: 6.2rem;
     flex: 1 1 auto;
   }
   .mode-grid {
@@ -705,6 +805,15 @@ button:disabled {
   .move-log {
     max-height: 120px;
     min-height: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 </style>
@@ -986,11 +1095,13 @@ button:disabled {
     <div class="modal-body">
       <div id="shareQrBox" class="qr-box" aria-label="QR Code"></div>
       <div class="share-actions">
-        <button id="shareCopyLinkBtn" type="button" class="primary-btn" data-text="shareCopyLink"></button>
+        <button id="shareNativeBtn" type="button" class="primary-btn" data-text="shareNative">Share board &amp; link</button>
+        <button id="shareCopyLinkBtn" type="button" data-text="shareCopyLink"></button>
         <button id="shareCopyCodeBtn" type="button" data-text="shareCopyCode"></button>
         <button id="shareCopyRoomBtn" type="button" hidden data-text="shareCopyRoom"></button>
         <button id="shareCopySpectateBtn" type="button" hidden data-text="shareCopySpectate"></button>
       </div>
+      <input id="shareUrlBox" type="text" readonly dir="ltr" class="share-url-box" hidden aria-label="Share URL">
     </div>
   </dialog>
 
@@ -1040,9 +1151,17 @@ SOFTWARE.</pre></details>
     </div>
   </dialog>
 
+  <div id="errorRescueBar" class="error-rescue" hidden role="alert">
+    <span id="errorRescueText" data-text="errorBanner">Something went wrong.</span>
+    <div class="error-rescue-actions">
+      <button id="errorResetBtn" type="button" class="small-btn" data-text="resetSettings">Reset settings</button>
+      <button id="errorReloadBtn" type="button" class="small-btn primary-btn" data-text="reloadApp">Reload</button>
+      <button id="errorDismissBtn" type="button" class="icon-close" aria-label="Close">×</button>
+    </div>
+  </div>
   <div id="appToast" popover="manual" class="app-toast" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1218,7 +1337,12 @@ const messages = {
     "evalExactDraw": "Draw 0",
     "helpRules": "<strong>Rules:</strong> 4×8 Taiwan Dark Chess (Banqi). First flip decides Red/Black. Rank: General(帥將) > Advisor(仕士) > Elephant(相象) > Chariot(俥車) > Horse(傌馬) > Cannon(炮包) > Pawn(兵卒). Pawn captures General; General cannot capture Pawn. Cannon captures by jumping over exactly one piece. Chain capture, dark capture, draw limit, and chase rules are configurable in Modes.",
     "helpEval": "<strong>Evaluation & AI:</strong> 6 calibrated AI levels using Expectiminimax + Alpha-Beta + Zobrist TT (strictly public information, never peeks at face-down pieces). In 1P mode, win rate adapts to your selected opponent level; in open endgames solved to termination, exact distance (Win+N / Draw 0 / Loss-N) is shown.",
-    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators."
+    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators.",
+    "errorBanner": "Something went wrong. You can reload or reset settings.",
+    "reloadApp": "Reload",
+    "resetSettings": "Reset settings",
+    "emptyStudy": "No matching puzzles or games.",
+    "moveLogEmpty": "Moves will appear here."
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -1390,7 +1514,12 @@ const messages = {
     "evalExactDraw": "和0",
     "helpRules": "<strong>台灣暗棋規則：</strong>4×8 棋盤，首翻定紅黑。大小順序：帥/將 > 仕/士 > 相/象 > 俥/車 > 傌/馬 > 炮/包 > 兵/卒；兵卒可吃將帥、將帥不可吃兵卒。砲須隔一子（亮暗皆可）跳吃任意敵子。砲連吃、暗吃、判和步數與長捉規則皆可在「模式」內自由切換。",
     "helpEval": "<strong>AI 與評估：</strong>內建 6 級校準 AI（Expectiminimax 期望搜尋＋Alpha-Beta＋Zobrist 置換表），<strong>嚴格僅依公開盤面與剩餘暗子統計計算，絕不偷看底牌</strong>。單人對 AI 時勝率依對手難度換算；明盤殘局算透終局時會明示「勝+N步 / 和0 / 負-N步」。",
-    "helpP2p": "<strong>線上 P2P 與防偷看：</strong>免伺服器 4 碼房號、QR 掃碼與最多 8 人唯讀觀戰。洗牌採純 JS SHA-256 Commit-Reveal 共同協議防竄改，且觀戰封包嚴格屏蔽所有未翻暗子。"
+    "helpP2p": "<strong>線上 P2P 與防偷看：</strong>免伺服器 4 碼房號、QR 掃碼與最多 8 人唯讀觀戰。洗牌採純 JS SHA-256 Commit-Reveal 共同協議防竄改，且觀戰封包嚴格屏蔽所有未翻暗子。",
+    "errorBanner": "發生未預期的錯誤，您可以重新載入或重設設定。",
+    "reloadApp": "重新載入",
+    "resetSettings": "重設設定",
+    "emptyStudy": "找不到符合條件的題目或棋局。",
+    "moveLogEmpty": "對局步數將顯示於此。"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -1562,7 +1691,12 @@ const messages = {
     "evalExactDraw": "和0",
     "helpRules": "<strong>台湾暗棋规则：</strong>4×8 棋盘，首翻定红黑。大小顺序：帅/将 > 仕/士 > 相/象 > 俥/车 > 傌/马 > 炮/包 > 兵/卒；兵卒可吃将帅、将帅不可吃兵卒。炮须隔一子（亮暗皆可）跳吃任意敌子。",
     "helpEval": "<strong>AI 与评估：</strong>内置 6 级校准 AI（Expectiminimax 期望搜索＋Alpha-Beta＋Zobrist 置换表），严格仅依公开盘面与剩余暗子统计计算，绝不偷看底牌。",
-    "helpP2p": "<strong>在线 P2P 与防偷看：</strong>免服务器 4 码房号、二维码扫码与最多 8 人只读观战。洗牌采用纯 JS SHA-256 Commit-Reveal 共同协议防篡改。"
+    "helpP2p": "<strong>在线 P2P 与防偷看：</strong>免服务器 4 码房号、二维码扫码与最多 8 人只读观战。洗牌采用纯 JS SHA-256 Commit-Reveal 共同协议防篡改。",
+    "errorBanner": "发生未预期的错误，您可以重新加载或重设设置。",
+    "reloadApp": "重新加载",
+    "resetSettings": "重设设置",
+    "emptyStudy": "找不到符合条件的题目或棋局。",
+    "moveLogEmpty": "对局步数将显示于此。"
   },
   "ja": {
     "name": "日本語",
@@ -1595,8 +1729,8 @@ const messages = {
     "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
     "cancel": "キャンセル",
     "loadFile": "Open file",
-    "copiedUrl": "Link copied.",
-    "copyFallback": "Clipboard unavailable. The text has been placed in the box below.",
+    "copiedUrl": "リンクをコピーしました。",
+    "copyFallback": "コピーできませんでした。下の欄から手動でコピーしてください。",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "appTitle": "台湾暗棋（バンチー）",
@@ -1620,13 +1754,13 @@ const messages = {
     "endChain": "End chain",
     "resumeAiFromHere": "▶ Let AI move",
     "backToStudy": "↩ Back to study",
-    "shareTitle": "Share & Export",
-    "shareNative": "Share board & link",
-    "shareQr": "Show QR Code",
-    "shareCopyLink": "Copy link",
-    "shareCopyCode": "Copy board code",
-    "shareCopyRoom": "Copy room link",
-    "shareCopySpectate": "Copy spectate link",
+    "shareTitle": "共有・書き出し",
+    "shareNative": "盤面とリンクを共有",
+    "shareQr": "QRコードを表示",
+    "shareCopyLink": "リンクをコピー",
+    "shareCopyCode": "盤面コードをコピー",
+    "shareCopyRoom": "ルームリンクをコピー",
+    "shareCopySpectate": "観戦リンクをコピー",
     "modeSolo": "vs AI",
     "modeLocal": "2P Local",
     "modeOnline": "2P Online",
@@ -1707,7 +1841,7 @@ const messages = {
     "ioImportApply": "Import & Play",
     "ioImportError": "Unrecognized board code or game record.",
     "ioImported": "Record imported.",
-    "copied": "Copied.",
+    "copied": "コピーしました。",
     "downloaded": "Downloaded.",
     "turnFirstFlip": "Tap any face-down piece to flip (first flip decides colors)",
     "turnRed": "Red to move",
@@ -1734,7 +1868,12 @@ const messages = {
     "evalExactDraw": "Draw 0",
     "helpRules": "<strong>Rules:</strong> 4×8 Taiwan Dark Chess (Banqi). First flip decides Red/Black. Rank: General(帥將) > Advisor(仕士) > Elephant(相象) > Chariot(俥車) > Horse(傌馬) > Cannon(炮包) > Pawn(兵卒). Pawn captures General; General cannot capture Pawn. Cannon captures by jumping over exactly one piece. Chain capture, dark capture, draw limit, and chase rules are configurable in Modes.",
     "helpEval": "<strong>Evaluation & AI:</strong> 6 calibrated AI levels using Expectiminimax + Alpha-Beta + Zobrist TT (strictly public information, never peeks at face-down pieces). In 1P mode, win rate adapts to your selected opponent level; in open endgames solved to termination, exact distance (Win+N / Draw 0 / Loss-N) is shown.",
-    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators."
+    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators.",
+    "errorBanner": "予期しないエラーが発生しました。再読み込みか設定のリセットができます。",
+    "reloadApp": "再読み込み",
+    "resetSettings": "設定をリセット",
+    "emptyStudy": "該当する問題・棋譜がありません。",
+    "moveLogEmpty": "棋譜はここに表示されます。"
   },
   "ko": {
     "name": "한국어",
@@ -1767,8 +1906,8 @@ const messages = {
     "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
     "cancel": "취소",
     "loadFile": "Open file",
-    "copiedUrl": "Link copied.",
-    "copyFallback": "Clipboard unavailable. The text has been placed in the box below.",
+    "copiedUrl": "링크가 복사되었습니다.",
+    "copyFallback": "클립보드를 사용할 수 없습니다. 아래 상자에서 직접 복사하세요.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "appTitle": "대만 암기 (반치)",
@@ -1792,13 +1931,13 @@ const messages = {
     "endChain": "End chain",
     "resumeAiFromHere": "▶ Let AI move",
     "backToStudy": "↩ Back to study",
-    "shareTitle": "Share & Export",
-    "shareNative": "Share board & link",
-    "shareQr": "Show QR Code",
-    "shareCopyLink": "Copy link",
-    "shareCopyCode": "Copy board code",
-    "shareCopyRoom": "Copy room link",
-    "shareCopySpectate": "Copy spectate link",
+    "shareTitle": "공유 및 내보내기",
+    "shareNative": "보드와 링크 공유",
+    "shareQr": "QR 코드 보기",
+    "shareCopyLink": "링크 복사",
+    "shareCopyCode": "국면 코드 복사",
+    "shareCopyRoom": "방 링크 복사",
+    "shareCopySpectate": "관전 링크 복사",
     "modeSolo": "vs AI",
     "modeLocal": "2P Local",
     "modeOnline": "2P Online",
@@ -1879,7 +2018,7 @@ const messages = {
     "ioImportApply": "Import & Play",
     "ioImportError": "Unrecognized board code or game record.",
     "ioImported": "Record imported.",
-    "copied": "Copied.",
+    "copied": "복사되었습니다.",
     "downloaded": "Downloaded.",
     "turnFirstFlip": "Tap any face-down piece to flip (first flip decides colors)",
     "turnRed": "Red to move",
@@ -1906,7 +2045,12 @@ const messages = {
     "evalExactDraw": "Draw 0",
     "helpRules": "<strong>Rules:</strong> 4×8 Taiwan Dark Chess (Banqi). First flip decides Red/Black. Rank: General(帥將) > Advisor(仕士) > Elephant(相象) > Chariot(俥車) > Horse(傌馬) > Cannon(炮包) > Pawn(兵卒). Pawn captures General; General cannot capture Pawn. Cannon captures by jumping over exactly one piece. Chain capture, dark capture, draw limit, and chase rules are configurable in Modes.",
     "helpEval": "<strong>Evaluation & AI:</strong> 6 calibrated AI levels using Expectiminimax + Alpha-Beta + Zobrist TT (strictly public information, never peeks at face-down pieces). In 1P mode, win rate adapts to your selected opponent level; in open endgames solved to termination, exact distance (Win+N / Draw 0 / Loss-N) is shown.",
-    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators."
+    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators.",
+    "errorBanner": "예기치 않은 오류가 발생했습니다. 새로고침하거나 설정을 초기화하세요.",
+    "reloadApp": "새로고침",
+    "resetSettings": "설정 초기화",
+    "emptyStudy": "일치하는 문제나 기보가 없습니다.",
+    "moveLogEmpty": "수순이 여기에 표시됩니다."
   },
   "es": {
     "name": "Español",
@@ -1939,8 +2083,8 @@ const messages = {
     "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
     "cancel": "Cancelar",
     "loadFile": "Open file",
-    "copiedUrl": "Link copied.",
-    "copyFallback": "Clipboard unavailable. The text has been placed in the box below.",
+    "copiedUrl": "Enlace copiado.",
+    "copyFallback": "Portapapeles no disponible. El texto está en el cuadro de abajo.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "appTitle": "Ajedrez Oscuro (Banqi)",
@@ -1964,13 +2108,13 @@ const messages = {
     "endChain": "End chain",
     "resumeAiFromHere": "▶ Let AI move",
     "backToStudy": "↩ Back to study",
-    "shareTitle": "Share & Export",
-    "shareNative": "Share board & link",
-    "shareQr": "Show QR Code",
-    "shareCopyLink": "Copy link",
-    "shareCopyCode": "Copy board code",
-    "shareCopyRoom": "Copy room link",
-    "shareCopySpectate": "Copy spectate link",
+    "shareTitle": "Compartir y exportar",
+    "shareNative": "Compartir tablero y enlace",
+    "shareQr": "Mostrar código QR",
+    "shareCopyLink": "Copiar enlace",
+    "shareCopyCode": "Copiar código del tablero",
+    "shareCopyRoom": "Copiar enlace de sala",
+    "shareCopySpectate": "Copiar enlace de espectador",
     "modeSolo": "vs AI",
     "modeLocal": "2P Local",
     "modeOnline": "2P Online",
@@ -2051,7 +2195,7 @@ const messages = {
     "ioImportApply": "Import & Play",
     "ioImportError": "Unrecognized board code or game record.",
     "ioImported": "Record imported.",
-    "copied": "Copied.",
+    "copied": "Copiado.",
     "downloaded": "Downloaded.",
     "turnFirstFlip": "Tap any face-down piece to flip (first flip decides colors)",
     "turnRed": "Red to move",
@@ -2078,7 +2222,12 @@ const messages = {
     "evalExactDraw": "Draw 0",
     "helpRules": "<strong>Rules:</strong> 4×8 Taiwan Dark Chess (Banqi). First flip decides Red/Black. Rank: General(帥將) > Advisor(仕士) > Elephant(相象) > Chariot(俥車) > Horse(傌馬) > Cannon(炮包) > Pawn(兵卒). Pawn captures General; General cannot capture Pawn. Cannon captures by jumping over exactly one piece. Chain capture, dark capture, draw limit, and chase rules are configurable in Modes.",
     "helpEval": "<strong>Evaluation & AI:</strong> 6 calibrated AI levels using Expectiminimax + Alpha-Beta + Zobrist TT (strictly public information, never peeks at face-down pieces). In 1P mode, win rate adapts to your selected opponent level; in open endgames solved to termination, exact distance (Win+N / Draw 0 / Loss-N) is shown.",
-    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators."
+    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators.",
+    "errorBanner": "Ocurrió un error inesperado. Puedes recargar o restablecer los ajustes.",
+    "reloadApp": "Recargar",
+    "resetSettings": "Restablecer ajustes",
+    "emptyStudy": "No hay partidas ni problemas coincidentes.",
+    "moveLogEmpty": "Las jugadas aparecerán aquí."
   },
   "pt": {
     "name": "Português",
@@ -2111,8 +2260,8 @@ const messages = {
     "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
     "cancel": "Cancelar",
     "loadFile": "Open file",
-    "copiedUrl": "Link copied.",
-    "copyFallback": "Clipboard unavailable. The text has been placed in the box below.",
+    "copiedUrl": "Link copiado.",
+    "copyFallback": "Área de transferência indisponível. O texto foi colocado abaixo.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "appTitle": "Xadrez Oculto (Banqi)",
@@ -2136,13 +2285,13 @@ const messages = {
     "endChain": "End chain",
     "resumeAiFromHere": "▶ Let AI move",
     "backToStudy": "↩ Back to study",
-    "shareTitle": "Share & Export",
-    "shareNative": "Share board & link",
-    "shareQr": "Show QR Code",
-    "shareCopyLink": "Copy link",
-    "shareCopyCode": "Copy board code",
-    "shareCopyRoom": "Copy room link",
-    "shareCopySpectate": "Copy spectate link",
+    "shareTitle": "Compartilhar e exportar",
+    "shareNative": "Compartilhar tabuleiro e link",
+    "shareQr": "Mostrar código QR",
+    "shareCopyLink": "Copiar link",
+    "shareCopyCode": "Copiar código do tabuleiro",
+    "shareCopyRoom": "Copiar link da sala",
+    "shareCopySpectate": "Copiar link de espectador",
     "modeSolo": "vs AI",
     "modeLocal": "2P Local",
     "modeOnline": "2P Online",
@@ -2223,7 +2372,7 @@ const messages = {
     "ioImportApply": "Import & Play",
     "ioImportError": "Unrecognized board code or game record.",
     "ioImported": "Record imported.",
-    "copied": "Copied.",
+    "copied": "Copiado.",
     "downloaded": "Downloaded.",
     "turnFirstFlip": "Tap any face-down piece to flip (first flip decides colors)",
     "turnRed": "Red to move",
@@ -2250,7 +2399,12 @@ const messages = {
     "evalExactDraw": "Draw 0",
     "helpRules": "<strong>Rules:</strong> 4×8 Taiwan Dark Chess (Banqi). First flip decides Red/Black. Rank: General(帥將) > Advisor(仕士) > Elephant(相象) > Chariot(俥車) > Horse(傌馬) > Cannon(炮包) > Pawn(兵卒). Pawn captures General; General cannot capture Pawn. Cannon captures by jumping over exactly one piece. Chain capture, dark capture, draw limit, and chase rules are configurable in Modes.",
     "helpEval": "<strong>Evaluation & AI:</strong> 6 calibrated AI levels using Expectiminimax + Alpha-Beta + Zobrist TT (strictly public information, never peeks at face-down pieces). In 1P mode, win rate adapts to your selected opponent level; in open endgames solved to termination, exact distance (Win+N / Draw 0 / Loss-N) is shown.",
-    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators."
+    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators.",
+    "errorBanner": "Ocorreu um erro inesperado. Você pode recarregar ou redefinir os ajustes.",
+    "reloadApp": "Recarregar",
+    "resetSettings": "Redefinir ajustes",
+    "emptyStudy": "Nenhuma partida ou problema encontrado.",
+    "moveLogEmpty": "Os lances aparecerão aqui."
   },
   "fr": {
     "name": "Français",
@@ -2283,8 +2437,8 @@ const messages = {
     "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
     "cancel": "Annuler",
     "loadFile": "Open file",
-    "copiedUrl": "Link copied.",
-    "copyFallback": "Clipboard unavailable. The text has been placed in the box below.",
+    "copiedUrl": "Lien copié.",
+    "copyFallback": "Presse-papiers indisponible. Le texte est affiché ci-dessous.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "appTitle": "Échecs Cachés (Banqi)",
@@ -2308,13 +2462,13 @@ const messages = {
     "endChain": "End chain",
     "resumeAiFromHere": "▶ Let AI move",
     "backToStudy": "↩ Back to study",
-    "shareTitle": "Share & Export",
-    "shareNative": "Share board & link",
-    "shareQr": "Show QR Code",
-    "shareCopyLink": "Copy link",
-    "shareCopyCode": "Copy board code",
-    "shareCopyRoom": "Copy room link",
-    "shareCopySpectate": "Copy spectate link",
+    "shareTitle": "Partager et exporter",
+    "shareNative": "Partager le plateau et le lien",
+    "shareQr": "Afficher le code QR",
+    "shareCopyLink": "Copier le lien",
+    "shareCopyCode": "Copier le code de position",
+    "shareCopyRoom": "Copier le lien du salon",
+    "shareCopySpectate": "Copier le lien spectateur",
     "modeSolo": "vs AI",
     "modeLocal": "2P Local",
     "modeOnline": "2P Online",
@@ -2395,7 +2549,7 @@ const messages = {
     "ioImportApply": "Import & Play",
     "ioImportError": "Unrecognized board code or game record.",
     "ioImported": "Record imported.",
-    "copied": "Copied.",
+    "copied": "Copié.",
     "downloaded": "Downloaded.",
     "turnFirstFlip": "Tap any face-down piece to flip (first flip decides colors)",
     "turnRed": "Red to move",
@@ -2422,7 +2576,12 @@ const messages = {
     "evalExactDraw": "Draw 0",
     "helpRules": "<strong>Rules:</strong> 4×8 Taiwan Dark Chess (Banqi). First flip decides Red/Black. Rank: General(帥將) > Advisor(仕士) > Elephant(相象) > Chariot(俥車) > Horse(傌馬) > Cannon(炮包) > Pawn(兵卒). Pawn captures General; General cannot capture Pawn. Cannon captures by jumping over exactly one piece. Chain capture, dark capture, draw limit, and chase rules are configurable in Modes.",
     "helpEval": "<strong>Evaluation & AI:</strong> 6 calibrated AI levels using Expectiminimax + Alpha-Beta + Zobrist TT (strictly public information, never peeks at face-down pieces). In 1P mode, win rate adapts to your selected opponent level; in open endgames solved to termination, exact distance (Win+N / Draw 0 / Loss-N) is shown.",
-    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators."
+    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators.",
+    "errorBanner": "Une erreur est survenue. Vous pouvez recharger ou réinitialiser.",
+    "reloadApp": "Recharger",
+    "resetSettings": "Réinitialiser",
+    "emptyStudy": "Aucune partie ni étude correspondante.",
+    "moveLogEmpty": "Les coups apparaîtront ici."
   },
   "de": {
     "name": "Deutsch",
@@ -2455,8 +2614,8 @@ const messages = {
     "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
     "cancel": "Abbrechen",
     "loadFile": "Open file",
-    "copiedUrl": "Link copied.",
-    "copyFallback": "Clipboard unavailable. The text has been placed in the box below.",
+    "copiedUrl": "Link kopiert.",
+    "copyFallback": "Zwischenablage nicht verfügbar. Der Text steht unten.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "appTitle": "Banqi (Dunkles Schach)",
@@ -2480,13 +2639,13 @@ const messages = {
     "endChain": "End chain",
     "resumeAiFromHere": "▶ Let AI move",
     "backToStudy": "↩ Back to study",
-    "shareTitle": "Share & Export",
-    "shareNative": "Share board & link",
-    "shareQr": "Show QR Code",
-    "shareCopyLink": "Copy link",
-    "shareCopyCode": "Copy board code",
-    "shareCopyRoom": "Copy room link",
-    "shareCopySpectate": "Copy spectate link",
+    "shareTitle": "Teilen & Exportieren",
+    "shareNative": "Brett & Link teilen",
+    "shareQr": "QR-Code anzeigen",
+    "shareCopyLink": "Link kopieren",
+    "shareCopyCode": "Brettcode kopieren",
+    "shareCopyRoom": "Raum-Link kopieren",
+    "shareCopySpectate": "Zuschauer-Link kopieren",
     "modeSolo": "vs AI",
     "modeLocal": "2P Local",
     "modeOnline": "2P Online",
@@ -2567,7 +2726,7 @@ const messages = {
     "ioImportApply": "Import & Play",
     "ioImportError": "Unrecognized board code or game record.",
     "ioImported": "Record imported.",
-    "copied": "Copied.",
+    "copied": "Kopiert.",
     "downloaded": "Downloaded.",
     "turnFirstFlip": "Tap any face-down piece to flip (first flip decides colors)",
     "turnRed": "Red to move",
@@ -2594,7 +2753,12 @@ const messages = {
     "evalExactDraw": "Draw 0",
     "helpRules": "<strong>Rules:</strong> 4×8 Taiwan Dark Chess (Banqi). First flip decides Red/Black. Rank: General(帥將) > Advisor(仕士) > Elephant(相象) > Chariot(俥車) > Horse(傌馬) > Cannon(炮包) > Pawn(兵卒). Pawn captures General; General cannot capture Pawn. Cannon captures by jumping over exactly one piece. Chain capture, dark capture, draw limit, and chase rules are configurable in Modes.",
     "helpEval": "<strong>Evaluation & AI:</strong> 6 calibrated AI levels using Expectiminimax + Alpha-Beta + Zobrist TT (strictly public information, never peeks at face-down pieces). In 1P mode, win rate adapts to your selected opponent level; in open endgames solved to termination, exact distance (Win+N / Draw 0 / Loss-N) is shown.",
-    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators."
+    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators.",
+    "errorBanner": "Ein Fehler ist aufgetreten. Neu laden oder Einstellungen zurücksetzen.",
+    "reloadApp": "Neu laden",
+    "resetSettings": "Zurücksetzen",
+    "emptyStudy": "Keine passenden Partien oder Aufgaben.",
+    "moveLogEmpty": "Züge erscheinen hier."
   },
   "it": {
     "name": "Italiano",
@@ -2627,8 +2791,8 @@ const messages = {
     "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
     "cancel": "Annulla",
     "loadFile": "Open file",
-    "copiedUrl": "Link copied.",
-    "copyFallback": "Clipboard unavailable. The text has been placed in the box below.",
+    "copiedUrl": "Link copiato.",
+    "copyFallback": "Appunti non disponibili. Il testo è nel riquadro sotto.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "appTitle": "Scacchi Nascosti (Banqi)",
@@ -2652,13 +2816,13 @@ const messages = {
     "endChain": "End chain",
     "resumeAiFromHere": "▶ Let AI move",
     "backToStudy": "↩ Back to study",
-    "shareTitle": "Share & Export",
-    "shareNative": "Share board & link",
-    "shareQr": "Show QR Code",
-    "shareCopyLink": "Copy link",
-    "shareCopyCode": "Copy board code",
-    "shareCopyRoom": "Copy room link",
-    "shareCopySpectate": "Copy spectate link",
+    "shareTitle": "Condividi ed esporta",
+    "shareNative": "Condividi scacchiera e link",
+    "shareQr": "Mostra codice QR",
+    "shareCopyLink": "Copia link",
+    "shareCopyCode": "Copia codice posizione",
+    "shareCopyRoom": "Copia link stanza",
+    "shareCopySpectate": "Copia link spettatore",
     "modeSolo": "vs AI",
     "modeLocal": "2P Local",
     "modeOnline": "2P Online",
@@ -2739,7 +2903,7 @@ const messages = {
     "ioImportApply": "Import & Play",
     "ioImportError": "Unrecognized board code or game record.",
     "ioImported": "Record imported.",
-    "copied": "Copied.",
+    "copied": "Copiato.",
     "downloaded": "Downloaded.",
     "turnFirstFlip": "Tap any face-down piece to flip (first flip decides colors)",
     "turnRed": "Red to move",
@@ -2766,7 +2930,12 @@ const messages = {
     "evalExactDraw": "Draw 0",
     "helpRules": "<strong>Rules:</strong> 4×8 Taiwan Dark Chess (Banqi). First flip decides Red/Black. Rank: General(帥將) > Advisor(仕士) > Elephant(相象) > Chariot(俥車) > Horse(傌馬) > Cannon(炮包) > Pawn(兵卒). Pawn captures General; General cannot capture Pawn. Cannon captures by jumping over exactly one piece. Chain capture, dark capture, draw limit, and chase rules are configurable in Modes.",
     "helpEval": "<strong>Evaluation & AI:</strong> 6 calibrated AI levels using Expectiminimax + Alpha-Beta + Zobrist TT (strictly public information, never peeks at face-down pieces). In 1P mode, win rate adapts to your selected opponent level; in open endgames solved to termination, exact distance (Win+N / Draw 0 / Loss-N) is shown.",
-    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators."
+    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators.",
+    "errorBanner": "Si è verificato un errore. Ricarica o ripristina le impostazioni.",
+    "reloadApp": "Ricarica",
+    "resetSettings": "Ripristina",
+    "emptyStudy": "Nessuna partita o studio trovato.",
+    "moveLogEmpty": "Le mosse appariranno qui."
   },
   "ru": {
     "name": "Русский",
@@ -2799,8 +2968,8 @@ const messages = {
     "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
     "cancel": "Отмена",
     "loadFile": "Open file",
-    "copiedUrl": "Link copied.",
-    "copyFallback": "Clipboard unavailable. The text has been placed in the box below.",
+    "copiedUrl": "Ссылка скопирована.",
+    "copyFallback": "Буфер обмена недоступен. Текст помещён в поле ниже.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "appTitle": "Тёмные шахматы (Баньци)",
@@ -2824,13 +2993,13 @@ const messages = {
     "endChain": "End chain",
     "resumeAiFromHere": "▶ Let AI move",
     "backToStudy": "↩ Back to study",
-    "shareTitle": "Share & Export",
-    "shareNative": "Share board & link",
-    "shareQr": "Show QR Code",
-    "shareCopyLink": "Copy link",
-    "shareCopyCode": "Copy board code",
-    "shareCopyRoom": "Copy room link",
-    "shareCopySpectate": "Copy spectate link",
+    "shareTitle": "Поделиться и экспорт",
+    "shareNative": "Поделиться доской и ссылкой",
+    "shareQr": "Показать QR-код",
+    "shareCopyLink": "Копировать ссылку",
+    "shareCopyCode": "Копировать код позиции",
+    "shareCopyRoom": "Копировать ссылку на комнату",
+    "shareCopySpectate": "Копировать ссылку зрителя",
     "modeSolo": "vs AI",
     "modeLocal": "2P Local",
     "modeOnline": "2P Online",
@@ -2911,7 +3080,7 @@ const messages = {
     "ioImportApply": "Import & Play",
     "ioImportError": "Unrecognized board code or game record.",
     "ioImported": "Record imported.",
-    "copied": "Copied.",
+    "copied": "Скопировано.",
     "downloaded": "Downloaded.",
     "turnFirstFlip": "Tap any face-down piece to flip (first flip decides colors)",
     "turnRed": "Red to move",
@@ -2938,7 +3107,12 @@ const messages = {
     "evalExactDraw": "Draw 0",
     "helpRules": "<strong>Rules:</strong> 4×8 Taiwan Dark Chess (Banqi). First flip decides Red/Black. Rank: General(帥將) > Advisor(仕士) > Elephant(相象) > Chariot(俥車) > Horse(傌馬) > Cannon(炮包) > Pawn(兵卒). Pawn captures General; General cannot capture Pawn. Cannon captures by jumping over exactly one piece. Chain capture, dark capture, draw limit, and chase rules are configurable in Modes.",
     "helpEval": "<strong>Evaluation & AI:</strong> 6 calibrated AI levels using Expectiminimax + Alpha-Beta + Zobrist TT (strictly public information, never peeks at face-down pieces). In 1P mode, win rate adapts to your selected opponent level; in open endgames solved to termination, exact distance (Win+N / Draw 0 / Loss-N) is shown.",
-    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators."
+    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators.",
+    "errorBanner": "Произошла ошибка. Перезагрузите страницу или сбросьте настройки.",
+    "reloadApp": "Перезагрузить",
+    "resetSettings": "Сбросить настройки",
+    "emptyStudy": "Подходящие задачи или партии не найдены.",
+    "moveLogEmpty": "Здесь будут отображаться ходы."
   },
   "tr": {
     "name": "Türkçe",
@@ -2971,8 +3145,8 @@ const messages = {
     "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
     "cancel": "İptal",
     "loadFile": "Open file",
-    "copiedUrl": "Link copied.",
-    "copyFallback": "Clipboard unavailable. The text has been placed in the box below.",
+    "copiedUrl": "Bağlantı kopyalandı.",
+    "copyFallback": "Pano kullanılamıyor. Metin aşağıdaki kutuya eklendi.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "appTitle": "Karanlık Satranç (Banqi)",
@@ -2996,13 +3170,13 @@ const messages = {
     "endChain": "End chain",
     "resumeAiFromHere": "▶ Let AI move",
     "backToStudy": "↩ Back to study",
-    "shareTitle": "Share & Export",
-    "shareNative": "Share board & link",
-    "shareQr": "Show QR Code",
-    "shareCopyLink": "Copy link",
-    "shareCopyCode": "Copy board code",
-    "shareCopyRoom": "Copy room link",
-    "shareCopySpectate": "Copy spectate link",
+    "shareTitle": "Paylaş ve dışa aktar",
+    "shareNative": "Tahtayı ve bağlantıyı paylaş",
+    "shareQr": "QR kodunu göster",
+    "shareCopyLink": "Bağlantıyı kopyala",
+    "shareCopyCode": "Tahta kodunu kopyala",
+    "shareCopyRoom": "Oda bağlantısını kopyala",
+    "shareCopySpectate": "İzleyici bağlantısını kopyala",
     "modeSolo": "vs AI",
     "modeLocal": "2P Local",
     "modeOnline": "2P Online",
@@ -3083,7 +3257,7 @@ const messages = {
     "ioImportApply": "Import & Play",
     "ioImportError": "Unrecognized board code or game record.",
     "ioImported": "Record imported.",
-    "copied": "Copied.",
+    "copied": "Kopyalandı.",
     "downloaded": "Downloaded.",
     "turnFirstFlip": "Tap any face-down piece to flip (first flip decides colors)",
     "turnRed": "Red to move",
@@ -3110,7 +3284,12 @@ const messages = {
     "evalExactDraw": "Draw 0",
     "helpRules": "<strong>Rules:</strong> 4×8 Taiwan Dark Chess (Banqi). First flip decides Red/Black. Rank: General(帥將) > Advisor(仕士) > Elephant(相象) > Chariot(俥車) > Horse(傌馬) > Cannon(炮包) > Pawn(兵卒). Pawn captures General; General cannot capture Pawn. Cannon captures by jumping over exactly one piece. Chain capture, dark capture, draw limit, and chase rules are configurable in Modes.",
     "helpEval": "<strong>Evaluation & AI:</strong> 6 calibrated AI levels using Expectiminimax + Alpha-Beta + Zobrist TT (strictly public information, never peeks at face-down pieces). In 1P mode, win rate adapts to your selected opponent level; in open endgames solved to termination, exact distance (Win+N / Draw 0 / Loss-N) is shown.",
-    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators."
+    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators.",
+    "errorBanner": "Beklenmeyen bir hata oluştu. Yenileyin veya ayarları sıfırlayın.",
+    "reloadApp": "Yenile",
+    "resetSettings": "Ayarları sıfırla",
+    "emptyStudy": "Eşleşen bulmaca veya oyun bulunamadı.",
+    "moveLogEmpty": "Hamleler burada görünecek."
   },
   "ar": {
     "name": "العربية",
@@ -3143,8 +3322,8 @@ const messages = {
     "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
     "cancel": "إلغاء",
     "loadFile": "Open file",
-    "copiedUrl": "Link copied.",
-    "copyFallback": "Clipboard unavailable. The text has been placed in the box below.",
+    "copiedUrl": "تم نسخ الرابط.",
+    "copyFallback": "الحافظة غير متاحة. تم وضع النص في المربع أدناه.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "appTitle": "الشطرنج المخفي (بانكي)",
@@ -3168,13 +3347,13 @@ const messages = {
     "endChain": "End chain",
     "resumeAiFromHere": "▶ Let AI move",
     "backToStudy": "↩ Back to study",
-    "shareTitle": "Share & Export",
-    "shareNative": "Share board & link",
-    "shareQr": "Show QR Code",
-    "shareCopyLink": "Copy link",
-    "shareCopyCode": "Copy board code",
-    "shareCopyRoom": "Copy room link",
-    "shareCopySpectate": "Copy spectate link",
+    "shareTitle": "مشاركة وتصدير",
+    "shareNative": "مشاركة الرقعة والرابط",
+    "shareQr": "إظهار رمز QR",
+    "shareCopyLink": "نسخ الرابط",
+    "shareCopyCode": "نسخ رمز الرقعة",
+    "shareCopyRoom": "نسخ رابط الغرفة",
+    "shareCopySpectate": "نسخ رابط المشاهدة",
     "modeSolo": "vs AI",
     "modeLocal": "2P Local",
     "modeOnline": "2P Online",
@@ -3255,7 +3434,7 @@ const messages = {
     "ioImportApply": "Import & Play",
     "ioImportError": "Unrecognized board code or game record.",
     "ioImported": "Record imported.",
-    "copied": "Copied.",
+    "copied": "تم النسخ.",
     "downloaded": "Downloaded.",
     "turnFirstFlip": "Tap any face-down piece to flip (first flip decides colors)",
     "turnRed": "Red to move",
@@ -3282,7 +3461,12 @@ const messages = {
     "evalExactDraw": "Draw 0",
     "helpRules": "<strong>Rules:</strong> 4×8 Taiwan Dark Chess (Banqi). First flip decides Red/Black. Rank: General(帥將) > Advisor(仕士) > Elephant(相象) > Chariot(俥車) > Horse(傌馬) > Cannon(炮包) > Pawn(兵卒). Pawn captures General; General cannot capture Pawn. Cannon captures by jumping over exactly one piece. Chain capture, dark capture, draw limit, and chase rules are configurable in Modes.",
     "helpEval": "<strong>Evaluation & AI:</strong> 6 calibrated AI levels using Expectiminimax + Alpha-Beta + Zobrist TT (strictly public information, never peeks at face-down pieces). In 1P mode, win rate adapts to your selected opponent level; in open endgames solved to termination, exact distance (Win+N / Draw 0 / Loss-N) is shown.",
-    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators."
+    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators.",
+    "errorBanner": "حدث خطأ غير متوقع. يمكنك إعادة التحميل أو إعادة تعيين الإعدادات.",
+    "reloadApp": "إعادة التحميل",
+    "resetSettings": "إعادة تعيين الإعدادات",
+    "emptyStudy": "لا توجد ألغاز أو مباريات مطابقة.",
+    "moveLogEmpty": "ستظهر النقلات هنا."
   },
   "hi": {
     "name": "हिन्दी",
@@ -3315,8 +3499,8 @@ const messages = {
     "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
     "cancel": "रद्द",
     "loadFile": "Open file",
-    "copiedUrl": "Link copied.",
-    "copyFallback": "Clipboard unavailable. The text has been placed in the box below.",
+    "copiedUrl": "लिंक कॉपी हो गया।",
+    "copyFallback": "क्लिपबोर्ड उपलब्ध नहीं है। पाठ नीचे बॉक्स में है।",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "appTitle": "डार्क शतरंज (बांकी)",
@@ -3340,13 +3524,13 @@ const messages = {
     "endChain": "End chain",
     "resumeAiFromHere": "▶ Let AI move",
     "backToStudy": "↩ Back to study",
-    "shareTitle": "Share & Export",
-    "shareNative": "Share board & link",
-    "shareQr": "Show QR Code",
-    "shareCopyLink": "Copy link",
-    "shareCopyCode": "Copy board code",
-    "shareCopyRoom": "Copy room link",
-    "shareCopySpectate": "Copy spectate link",
+    "shareTitle": "साझा करें और निर्यात करें",
+    "shareNative": "बोर्ड और लिंक साझा करें",
+    "shareQr": "QR कोड दिखाएं",
+    "shareCopyLink": "लिंक कॉपी करें",
+    "shareCopyCode": "बोर्ड कोड कॉपी करें",
+    "shareCopyRoom": "रूम लिंक कॉपी करें",
+    "shareCopySpectate": "दर्शक लिंक कॉपी करें",
     "modeSolo": "vs AI",
     "modeLocal": "2P Local",
     "modeOnline": "2P Online",
@@ -3427,7 +3611,7 @@ const messages = {
     "ioImportApply": "Import & Play",
     "ioImportError": "Unrecognized board code or game record.",
     "ioImported": "Record imported.",
-    "copied": "Copied.",
+    "copied": "कॉपी हो गया।",
     "downloaded": "Downloaded.",
     "turnFirstFlip": "Tap any face-down piece to flip (first flip decides colors)",
     "turnRed": "Red to move",
@@ -3454,7 +3638,12 @@ const messages = {
     "evalExactDraw": "Draw 0",
     "helpRules": "<strong>Rules:</strong> 4×8 Taiwan Dark Chess (Banqi). First flip decides Red/Black. Rank: General(帥將) > Advisor(仕士) > Elephant(相象) > Chariot(俥車) > Horse(傌馬) > Cannon(炮包) > Pawn(兵卒). Pawn captures General; General cannot capture Pawn. Cannon captures by jumping over exactly one piece. Chain capture, dark capture, draw limit, and chase rules are configurable in Modes.",
     "helpEval": "<strong>Evaluation & AI:</strong> 6 calibrated AI levels using Expectiminimax + Alpha-Beta + Zobrist TT (strictly public information, never peeks at face-down pieces). In 1P mode, win rate adapts to your selected opponent level; in open endgames solved to termination, exact distance (Win+N / Draw 0 / Loss-N) is shown.",
-    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators."
+    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators.",
+    "errorBanner": "कुछ गलत हो गया। आप पुनः लोड या सेटिंग रीसेट कर सकते हैं।",
+    "reloadApp": "पुनः लोड करें",
+    "resetSettings": "सेटिंग रीसेट करें",
+    "emptyStudy": "कोई मिलती-जुलती पहेली या खेल नहीं।",
+    "moveLogEmpty": "चालें यहाँ दिखाई देंगी।"
   },
   "bn": {
     "name": "বাংলা",
@@ -3487,8 +3676,8 @@ const messages = {
     "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
     "cancel": "বাতিল",
     "loadFile": "Open file",
-    "copiedUrl": "Link copied.",
-    "copyFallback": "Clipboard unavailable. The text has been placed in the box below.",
+    "copiedUrl": "লিংক কপি হয়েছে।",
+    "copyFallback": "ক্লিপবোর্ড পাওয়া যায়নি। নিচের বাক্সে লেখা রাখা হয়েছে।",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "appTitle": "ডার্ক দাবা (বানকি)",
@@ -3512,13 +3701,13 @@ const messages = {
     "endChain": "End chain",
     "resumeAiFromHere": "▶ Let AI move",
     "backToStudy": "↩ Back to study",
-    "shareTitle": "Share & Export",
-    "shareNative": "Share board & link",
-    "shareQr": "Show QR Code",
-    "shareCopyLink": "Copy link",
-    "shareCopyCode": "Copy board code",
-    "shareCopyRoom": "Copy room link",
-    "shareCopySpectate": "Copy spectate link",
+    "shareTitle": "শেয়ার ও এক্সপোর্ট",
+    "shareNative": "বোর্ড ও লিংক শেয়ার করুন",
+    "shareQr": "QR কোড দেখান",
+    "shareCopyLink": "লিংক কপি করুন",
+    "shareCopyCode": "বোর্ড কোড কপি করুন",
+    "shareCopyRoom": "রুমের লিংক কপি করুন",
+    "shareCopySpectate": "দর্শক লিংক কপি করুন",
     "modeSolo": "vs AI",
     "modeLocal": "2P Local",
     "modeOnline": "2P Online",
@@ -3599,7 +3788,7 @@ const messages = {
     "ioImportApply": "Import & Play",
     "ioImportError": "Unrecognized board code or game record.",
     "ioImported": "Record imported.",
-    "copied": "Copied.",
+    "copied": "কপি হয়েছে।",
     "downloaded": "Downloaded.",
     "turnFirstFlip": "Tap any face-down piece to flip (first flip decides colors)",
     "turnRed": "Red to move",
@@ -3626,7 +3815,12 @@ const messages = {
     "evalExactDraw": "Draw 0",
     "helpRules": "<strong>Rules:</strong> 4×8 Taiwan Dark Chess (Banqi). First flip decides Red/Black. Rank: General(帥將) > Advisor(仕士) > Elephant(相象) > Chariot(俥車) > Horse(傌馬) > Cannon(炮包) > Pawn(兵卒). Pawn captures General; General cannot capture Pawn. Cannon captures by jumping over exactly one piece. Chain capture, dark capture, draw limit, and chase rules are configurable in Modes.",
     "helpEval": "<strong>Evaluation & AI:</strong> 6 calibrated AI levels using Expectiminimax + Alpha-Beta + Zobrist TT (strictly public information, never peeks at face-down pieces). In 1P mode, win rate adapts to your selected opponent level; in open endgames solved to termination, exact distance (Win+N / Draw 0 / Loss-N) is shown.",
-    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators."
+    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators.",
+    "errorBanner": "অপ্রত্যাশিত ত্রুটি হয়েছে। পুনরায় লোড বা সেটিংস রিসেট করুন।",
+    "reloadApp": "পুনরায় লোড",
+    "resetSettings": "সেটিংস রিসেট",
+    "emptyStudy": "মিলে যাওয়া কোনো খেলা বা ধাঁধা নেই।",
+    "moveLogEmpty": "চালগুলো এখানে দেখাবে।"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -3659,8 +3853,8 @@ const messages = {
     "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
     "cancel": "Batal",
     "loadFile": "Open file",
-    "copiedUrl": "Link copied.",
-    "copyFallback": "Clipboard unavailable. The text has been placed in the box below.",
+    "copiedUrl": "Tautan disalin.",
+    "copyFallback": "Papan klip tidak tersedia. Teks ada di kotak di bawah.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "appTitle": "Catur Gelap (Banqi)",
@@ -3684,13 +3878,13 @@ const messages = {
     "endChain": "End chain",
     "resumeAiFromHere": "▶ Let AI move",
     "backToStudy": "↩ Back to study",
-    "shareTitle": "Share & Export",
-    "shareNative": "Share board & link",
-    "shareQr": "Show QR Code",
-    "shareCopyLink": "Copy link",
-    "shareCopyCode": "Copy board code",
-    "shareCopyRoom": "Copy room link",
-    "shareCopySpectate": "Copy spectate link",
+    "shareTitle": "Bagikan & Ekspor",
+    "shareNative": "Bagikan papan & tautan",
+    "shareQr": "Tampilkan kode QR",
+    "shareCopyLink": "Salin tautan",
+    "shareCopyCode": "Salin kode papan",
+    "shareCopyRoom": "Salin tautan ruang",
+    "shareCopySpectate": "Salin tautan penonton",
     "modeSolo": "vs AI",
     "modeLocal": "2P Local",
     "modeOnline": "2P Online",
@@ -3771,7 +3965,7 @@ const messages = {
     "ioImportApply": "Import & Play",
     "ioImportError": "Unrecognized board code or game record.",
     "ioImported": "Record imported.",
-    "copied": "Copied.",
+    "copied": "Disalin.",
     "downloaded": "Downloaded.",
     "turnFirstFlip": "Tap any face-down piece to flip (first flip decides colors)",
     "turnRed": "Red to move",
@@ -3798,7 +3992,12 @@ const messages = {
     "evalExactDraw": "Draw 0",
     "helpRules": "<strong>Rules:</strong> 4×8 Taiwan Dark Chess (Banqi). First flip decides Red/Black. Rank: General(帥將) > Advisor(仕士) > Elephant(相象) > Chariot(俥車) > Horse(傌馬) > Cannon(炮包) > Pawn(兵卒). Pawn captures General; General cannot capture Pawn. Cannon captures by jumping over exactly one piece. Chain capture, dark capture, draw limit, and chase rules are configurable in Modes.",
     "helpEval": "<strong>Evaluation & AI:</strong> 6 calibrated AI levels using Expectiminimax + Alpha-Beta + Zobrist TT (strictly public information, never peeks at face-down pieces). In 1P mode, win rate adapts to your selected opponent level; in open endgames solved to termination, exact distance (Win+N / Draw 0 / Loss-N) is shown.",
-    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators."
+    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators.",
+    "errorBanner": "Terjadi kesalahan tak terduga. Muat ulang atau atur ulang setelan.",
+    "reloadApp": "Muat ulang",
+    "resetSettings": "Reset setelan",
+    "emptyStudy": "Tidak ada teka-teki atau permainan yang cocok.",
+    "moveLogEmpty": "Langkah akan muncul di sini."
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3831,8 +4030,8 @@ const messages = {
     "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
     "cancel": "Hủy",
     "loadFile": "Open file",
-    "copiedUrl": "Link copied.",
-    "copyFallback": "Clipboard unavailable. The text has been placed in the box below.",
+    "copiedUrl": "Đã sao chép liên kết.",
+    "copyFallback": "Không thể truy cập bộ nhớ tạm. Văn bản đã đặt bên dưới.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "appTitle": "Cờ Úp Đài Loan (Banqi)",
@@ -3856,13 +4055,13 @@ const messages = {
     "endChain": "End chain",
     "resumeAiFromHere": "▶ Let AI move",
     "backToStudy": "↩ Back to study",
-    "shareTitle": "Share & Export",
-    "shareNative": "Share board & link",
-    "shareQr": "Show QR Code",
-    "shareCopyLink": "Copy link",
-    "shareCopyCode": "Copy board code",
-    "shareCopyRoom": "Copy room link",
-    "shareCopySpectate": "Copy spectate link",
+    "shareTitle": "Chia sẻ & Xuất",
+    "shareNative": "Chia sẻ bàn cờ & liên kết",
+    "shareQr": "Hiện mã QR",
+    "shareCopyLink": "Sao chép liên kết",
+    "shareCopyCode": "Sao chép mã bàn cờ",
+    "shareCopyRoom": "Sao chép liên kết phòng",
+    "shareCopySpectate": "Sao chép liên kết xem",
     "modeSolo": "vs AI",
     "modeLocal": "2P Local",
     "modeOnline": "2P Online",
@@ -3943,7 +4142,7 @@ const messages = {
     "ioImportApply": "Import & Play",
     "ioImportError": "Unrecognized board code or game record.",
     "ioImported": "Record imported.",
-    "copied": "Copied.",
+    "copied": "Đã sao chép.",
     "downloaded": "Downloaded.",
     "turnFirstFlip": "Tap any face-down piece to flip (first flip decides colors)",
     "turnRed": "Red to move",
@@ -3970,7 +4169,12 @@ const messages = {
     "evalExactDraw": "Draw 0",
     "helpRules": "<strong>Rules:</strong> 4×8 Taiwan Dark Chess (Banqi). First flip decides Red/Black. Rank: General(帥將) > Advisor(仕士) > Elephant(相象) > Chariot(俥車) > Horse(傌馬) > Cannon(炮包) > Pawn(兵卒). Pawn captures General; General cannot capture Pawn. Cannon captures by jumping over exactly one piece. Chain capture, dark capture, draw limit, and chase rules are configurable in Modes.",
     "helpEval": "<strong>Evaluation & AI:</strong> 6 calibrated AI levels using Expectiminimax + Alpha-Beta + Zobrist TT (strictly public information, never peeks at face-down pieces). In 1P mode, win rate adapts to your selected opponent level; in open endgames solved to termination, exact distance (Win+N / Draw 0 / Loss-N) is shown.",
-    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators."
+    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators.",
+    "errorBanner": "Đã xảy ra lỗi. Bạn có thể tải lại hoặc đặt lại cài đặt.",
+    "reloadApp": "Tải lại",
+    "resetSettings": "Đặt lại cài đặt",
+    "emptyStudy": "Không tìm thấy thế cờ hoặc ván đấu phù hợp.",
+    "moveLogEmpty": "Nước đi sẽ hiển thị tại đây."
   },
   "th": {
     "name": "ไทย",
@@ -4003,8 +4207,8 @@ const messages = {
     "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
     "cancel": "ยกเลิก",
     "loadFile": "Open file",
-    "copiedUrl": "Link copied.",
-    "copyFallback": "Clipboard unavailable. The text has been placed in the box below.",
+    "copiedUrl": "คัดลอกลิงก์แล้ว",
+    "copyFallback": "ไม่สามารถใช้คลิปบอร์ดได้ ข้อความอยู่ในกล่องด้านล่าง",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "appTitle": "หมากรุกคว่ำไต้หวัน (Banqi)",
@@ -4028,13 +4232,13 @@ const messages = {
     "endChain": "End chain",
     "resumeAiFromHere": "▶ Let AI move",
     "backToStudy": "↩ Back to study",
-    "shareTitle": "Share & Export",
-    "shareNative": "Share board & link",
-    "shareQr": "Show QR Code",
-    "shareCopyLink": "Copy link",
-    "shareCopyCode": "Copy board code",
-    "shareCopyRoom": "Copy room link",
-    "shareCopySpectate": "Copy spectate link",
+    "shareTitle": "แชร์และส่งออก",
+    "shareNative": "แชร์กระดานและลิงก์",
+    "shareQr": "แสดงคิวอาร์โค้ด",
+    "shareCopyLink": "คัดลอกลิงก์",
+    "shareCopyCode": "คัดลอกรหัสกระดาน",
+    "shareCopyRoom": "คัดลอกลิงก์ห้อง",
+    "shareCopySpectate": "คัดลอกลิงก์ผู้ชม",
     "modeSolo": "vs AI",
     "modeLocal": "2P Local",
     "modeOnline": "2P Online",
@@ -4115,7 +4319,7 @@ const messages = {
     "ioImportApply": "Import & Play",
     "ioImportError": "Unrecognized board code or game record.",
     "ioImported": "Record imported.",
-    "copied": "Copied.",
+    "copied": "คัดลอกแล้ว",
     "downloaded": "Downloaded.",
     "turnFirstFlip": "Tap any face-down piece to flip (first flip decides colors)",
     "turnRed": "Red to move",
@@ -4142,7 +4346,12 @@ const messages = {
     "evalExactDraw": "Draw 0",
     "helpRules": "<strong>Rules:</strong> 4×8 Taiwan Dark Chess (Banqi). First flip decides Red/Black. Rank: General(帥將) > Advisor(仕士) > Elephant(相象) > Chariot(俥車) > Horse(傌馬) > Cannon(炮包) > Pawn(兵卒). Pawn captures General; General cannot capture Pawn. Cannon captures by jumping over exactly one piece. Chain capture, dark capture, draw limit, and chase rules are configurable in Modes.",
     "helpEval": "<strong>Evaluation & AI:</strong> 6 calibrated AI levels using Expectiminimax + Alpha-Beta + Zobrist TT (strictly public information, never peeks at face-down pieces). In 1P mode, win rate adapts to your selected opponent level; in open endgames solved to termination, exact distance (Win+N / Draw 0 / Loss-N) is shown.",
-    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators."
+    "helpP2p": "<strong>Online P2P & Anti-Cheat:</strong> Direct WebRTC room with 4-digit code, QR scan, and up to 8 read-only spectators. Shuffling uses pure-JS SHA-256 Commit-Reveal; face-down identities are never leaked to spectators.",
+    "errorBanner": "เกิดข้อผิดพลาด คุณสามารถโหลดใหม่หรือรีเซ็ตการตั้งค่าได้",
+    "reloadApp": "โหลดใหม่",
+    "resetSettings": "รีเซ็ตการตั้งค่า",
+    "emptyStudy": "ไม่พบโจทย์หรือเกมที่ตรงกัน",
+    "moveLogEmpty": "ตาเดินจะแสดงที่นี่"
   }
 };
 
@@ -8083,27 +8292,115 @@ if (typeof module !== 'undefined' && module.exports) {
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const STORAGE_PREFIX = 'dark-chess:';
-  const loadPref = (k, def) => {
-    try { const v = localStorage.getItem(STORAGE_PREFIX + k); return v === null ? def : v; } catch { return def; }
-  };
-  const savePref = (k, v) => {
-    try { localStorage.setItem(STORAGE_PREFIX + k, String(v)); } catch {}
+  const PREFS_KEY = STORAGE_PREFIX + 'prefs';
+  const PREFS_SCHEMA_VERSION = 1;
+  const DEFAULT_PREFS = {
+    schemaVersion: PREFS_SCHEMA_VERSION,
+    lang: 'auto',
+    level: DarkChessConfig.defaultLevel,
+    evalStrength: 'std',
+    theme: 'warm',
+    assist: 'off',
+    rules: {
+      cannonChain: false,
+      darkCapture: 'enemy',
+      drawLimit: 50,
+      forbidChase: true
+    }
   };
 
+  function safeGetItem(k) {
+    try { return localStorage.getItem(k); } catch { return null; }
+  }
+  function safeSetItem(k, v) {
+    try { localStorage.setItem(k, String(v)); } catch {}
+  }
+  function safeRemoveItem(k) {
+    try { localStorage.removeItem(k); } catch {}
+  }
+
+  function sanitizePrefs(raw) {
+    const obj = raw && typeof raw === 'object' ? raw : {};
+    const validThemes = new Set(['warm', 'wood', 'green']);
+    const validStrengths = new Set(['fast', 'std', 'deep']);
+    const validAssists = new Set(['off', 'both', 'red', 'black']);
+    const lv = Number(obj.level);
+    return {
+      schemaVersion: PREFS_SCHEMA_VERSION,
+      lang: typeof obj.lang === 'string' && obj.lang.trim() ? obj.lang : 'auto',
+      level: Number.isFinite(lv) ? Math.max(1, Math.min(6, Math.round(lv))) : DarkChessConfig.defaultLevel,
+      evalStrength: validStrengths.has(obj.evalStrength) ? obj.evalStrength : 'std',
+      theme: validThemes.has(obj.theme) ? obj.theme : 'warm',
+      assist: validAssists.has(obj.assist) ? obj.assist : 'off',
+      rules: E.normalizeRules(obj.rules)
+    };
+  }
+
+  function loadPrefs() {
+    const rawJson = safeGetItem(PREFS_KEY);
+    if (rawJson) {
+      try {
+        const parsed = JSON.parse(rawJson);
+        if (parsed && typeof parsed === 'object' && parsed.schemaVersion === PREFS_SCHEMA_VERSION) {
+          return sanitizePrefs(parsed);
+        }
+        // Migrate older schema objects safely without crashing
+        if (parsed && typeof parsed === 'object') {
+          const migrated = sanitizePrefs(parsed);
+          safeSetItem(PREFS_KEY, JSON.stringify(migrated));
+          return migrated;
+        }
+      } catch {
+        // Corrupted JSON falls back cleanly to legacy keys or defaults
+      }
+    }
+    const legacy = {
+      schemaVersion: PREFS_SCHEMA_VERSION,
+      lang: safeGetItem(STORAGE_PREFIX + 'lang') || DEFAULT_PREFS.lang,
+      level: Number(safeGetItem(STORAGE_PREFIX + 'level') || DEFAULT_PREFS.level),
+      evalStrength: safeGetItem(STORAGE_PREFIX + 'evalStrength') || DEFAULT_PREFS.evalStrength,
+      theme: safeGetItem(STORAGE_PREFIX + 'theme') || DEFAULT_PREFS.theme,
+      assist: safeGetItem(STORAGE_PREFIX + 'assist') || DEFAULT_PREFS.assist,
+      rules: {
+        cannonChain: safeGetItem(STORAGE_PREFIX + 'rule:cannonChain') === '1',
+        darkCapture: safeGetItem(STORAGE_PREFIX + 'rule:darkCapture') || 'enemy',
+        drawLimit: Number(safeGetItem(STORAGE_PREFIX + 'rule:drawLimit') || '50'),
+        forbidChase: safeGetItem(STORAGE_PREFIX + 'rule:forbidChase') !== '0'
+      }
+    };
+    return sanitizePrefs(legacy);
+  }
+
+  const prefs = loadPrefs();
+  function persistPrefs() {
+    prefs.schemaVersion = PREFS_SCHEMA_VERSION;
+    safeSetItem(PREFS_KEY, JSON.stringify(prefs));
+  }
+  function savePref(k, v) {
+    if (k === 'lang') prefs.lang = v;
+    else if (k === 'level') prefs.level = Number(v) || DarkChessConfig.defaultLevel;
+    else if (k === 'evalStrength') prefs.evalStrength = v;
+    else if (k === 'theme') prefs.theme = v;
+    else if (k === 'assist') prefs.assist = v;
+    else if (k === 'rules') prefs.rules = E.normalizeRules(v);
+    persistPrefs();
+  }
+  function resetSavedPrefs() {
+    safeRemoveItem(PREFS_KEY);
+    for (const key of ['lang', 'level', 'evalStrength', 'theme', 'assist', 'rule:cannonChain', 'rule:darkCapture', 'rule:drawLimit', 'rule:forbidChase']) {
+      safeRemoveItem(STORAGE_PREFIX + key);
+    }
+  }
+
   // ---------------- App State ----------------
-  let langPref = loadPref('lang', 'auto');
+  let langPref = prefs.lang;
   let activeLang = 'en';
   let mode = 'solo'; // 'solo' | 'local' | 'online' | 'spectate' | 'study' | 'setup'
-  let aiLevel = Math.max(1, Math.min(6, Number(loadPref('level', DarkChessConfig.defaultLevel)) || 3));
-  let evalStrength = loadPref('evalStrength', 'std');
-  let theme = loadPref('theme', 'warm');
-  let assistMode = loadPref('assist', 'off');
-  let rules = E.normalizeRules({
-    cannonChain: loadPref('rule:cannonChain', '0') === '1',
-    darkCapture: loadPref('rule:darkCapture', 'enemy'),
-    drawLimit: Number(loadPref('rule:drawLimit', '50')),
-    forbidChase: loadPref('rule:forbidChase', '1') !== '0'
-  });
+  let aiLevel = prefs.level;
+  let evalStrength = prefs.evalStrength;
+  let theme = prefs.theme;
+  let assistMode = prefs.assist;
+  let rules = E.normalizeRules(prefs.rules);
 
   let state = E.createInitialState({ rules });
   let humanColor = null; // In solo mode: null before first flip, then firstColor (or swapped)
@@ -8209,10 +8506,17 @@ if (typeof module !== 'undefined' && module.exports) {
     pvpDialogStatus: $('pvpDialogStatus'),
     shareDialog: $('shareDialog'),
     shareQrBox: $('shareQrBox'),
+    shareUrlBox: $('shareUrlBox'),
+    shareNativeBtn: $('shareNativeBtn'),
     shareCopyLinkBtn: $('shareCopyLinkBtn'),
     shareCopyCodeBtn: $('shareCopyCodeBtn'),
     shareCopyRoomBtn: $('shareCopyRoomBtn'),
     shareCopySpectateBtn: $('shareCopySpectateBtn'),
+    errorRescueBar: $('errorRescueBar'),
+    errorRescueText: $('errorRescueText'),
+    errorResetBtn: $('errorResetBtn'),
+    errorReloadBtn: $('errorReloadBtn'),
+    errorDismissBtn: $('errorDismissBtn'),
     helpDialog: $('helpDialog'),
     helpRulesText: $('helpRulesText'),
     helpEvalText: $('helpEvalText'),
@@ -8225,6 +8529,30 @@ if (typeof module !== 'undefined' && module.exports) {
     optTheme: $('optTheme'),
     appToast: $('appToast')
   };
+
+  // ---------------- Global Error Rescue Escape Hatch ----------------
+  let errorShown = false;
+  function showErrorRescue() {
+    if (errorShown || !el.errorRescueBar) return;
+    errorShown = true;
+    try {
+      if (typeof messages !== 'undefined' && el.errorRescueText) {
+        el.errorRescueText.textContent = t('errorBanner');
+      }
+    } catch {}
+    el.errorRescueBar.hidden = false;
+  }
+  window.addEventListener('error', ev => {
+    // Ignore benign cross-origin script errors without details
+    if (ev && ev.message === 'ResizeObserver loop limit exceeded') return;
+    showErrorRescue();
+  });
+  window.addEventListener('unhandledrejection', ev => {
+    const reason = ev && ev.reason;
+    // Ignore user-cancelled share sheets or clipboard denials
+    if (reason && (reason.name === 'AbortError' || reason.name === 'NotAllowedError')) return;
+    showErrorRescue();
+  });
 
   // Expose safe update check for site.js
   window.darkChessCanApplyUpdate = () => state.ply === 0 && mode !== 'online';
@@ -8285,6 +8613,12 @@ if (typeof module !== 'undefined' && module.exports) {
       el.language.appendChild(opt);
     }
 
+    // Keep study header localized when switching languages mid-study
+    if (mode === 'study' && studyItem) {
+      el.studyItemTitle.textContent = Classics.localized(studyItem.title, activeLang);
+      el.studyItemSummary.textContent = Classics.localized(studyItem.summary, activeLang);
+    }
+
     renderAll();
   }
 
@@ -8292,6 +8626,7 @@ if (typeof module !== 'undefined' && module.exports) {
   let toastTimer = null;
   function showToast(msg) {
     el.appToast.textContent = msg;
+    el.appToast.classList.add('is-visible');
     try {
       if (el.appToast.matches(':popover-open')) el.appToast.hidePopover();
       el.appToast.showPopover();
@@ -8300,17 +8635,51 @@ if (typeof module !== 'undefined' && module.exports) {
     }
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
+      el.appToast.classList.remove('is-visible');
       try { el.appToast.hidePopover(); } catch { el.appToast.style.display = 'none'; }
-    }, 2200);
+    }, 1800);
+  }
+
+  function legacyCopy(str) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
   }
 
   async function copyText(str, okMsg) {
     try {
-      await navigator.clipboard.writeText(str);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(str);
+        showToast(okMsg || t('copied'));
+        return true;
+      }
+    } catch {}
+    if (legacyCopy(str)) {
       showToast(okMsg || t('copied'));
-    } catch {
-      showToast(t('copyFallback'));
+      return true;
     }
+    if (el.shareDialog && el.shareDialog.open && el.shareUrlBox) {
+      el.shareUrlBox.value = str;
+      el.shareUrlBox.hidden = false;
+      el.shareUrlBox.select();
+    } else if (el.ioDialog && el.ioDialog.open && el.ioTextarea) {
+      el.ioTextarea.value = str;
+      el.ioTextarea.select();
+    }
+    showToast(t('copyFallback'));
+    return false;
   }
 
   // ---------------- Current Displayed State ----------------
@@ -8356,9 +8725,26 @@ if (typeof module !== 'undefined' && module.exports) {
     const padX = 20;
     const padY = 20;
 
+    // Tactile SVG gradients (pure inline vector, zero external assets)
+    const defs = svgEl('defs');
+    const faceGrad = svgEl('radialGradient', { id: 'dcPieceFace', cx: '35%', cy: '30%', r: '72%' });
+    faceGrad.append(
+      svgEl('stop', { offset: '0%', 'stop-color': '#fffbf0' }),
+      svgEl('stop', { offset: '70%', 'stop-color': '#f3e7cf' }),
+      svgEl('stop', { offset: '100%', 'stop-color': '#dfc99e' })
+    );
+    const backGrad = svgEl('radialGradient', { id: 'dcPieceBack', cx: '35%', cy: '28%', r: '74%' });
+    backGrad.append(
+      svgEl('stop', { offset: '0%', 'stop-color': '#8c6642' }),
+      svgEl('stop', { offset: '68%', 'stop-color': '#67492e' }),
+      svgEl('stop', { offset: '100%', 'stop-color': '#49321e' })
+    );
+    defs.append(faceGrad, backGrad);
+    svg.appendChild(defs);
+
     // Board background & grid lines
     const gridStroke = theme === 'warm' ? '#8c724c' : theme === 'wood' ? '#a6875c' : '#8cb39f';
-    const coordColor = theme === 'warm' ? '#6d5738' : '#d7cbb6';
+    const coordColor = theme === 'warm' ? '#57442a' : '#e0d6c3';
     svg.appendChild(svgEl('rect', {
       x: padX, y: padY, width: cell * 8, height: cell * 4,
       rx: 8, fill: 'none', stroke: gridStroke, 'stroke-width': 2.5
@@ -8444,31 +8830,31 @@ if (typeof module !== 'undefined' && module.exports) {
       const p = pub.publicBoard[i];
       if (p === E.HIDDEN_MARK) {
         g.appendChild(svgEl('circle', {
-          cx, cy: cy + 2, r: 30, fill: 'rgba(0,0,0,0.22)'
+          cx, cy: cy + 2.5, r: 30, fill: 'rgba(0,0,0,0.24)'
         }));
         g.appendChild(svgEl('circle', {
-          cx, cy, r: 30, fill: '#6e5034', stroke: '#4a331d', 'stroke-width': 2.2
+          cx, cy, r: 30, fill: 'url(#dcPieceBack)', stroke: '#422d1a', 'stroke-width': 2.2
         }));
         g.appendChild(svgEl('circle', {
-          cx, cy, r: 23, fill: 'none', stroke: '#a98558', 'stroke-width': 1.4
+          cx, cy, r: 23, fill: 'none', stroke: '#bfa074', 'stroke-width': 1.4
         }));
         const mark = svgEl('text', {
           x: cx, y: cy + 7, 'text-anchor': 'middle', 'font-size': 20,
-          fill: '#cbb089', 'font-weight': 700
+          fill: '#e2cba5', 'font-weight': 700
         });
         mark.textContent = '?';
         g.appendChild(mark);
       } else if (p !== 0) {
         const isRed = p > 0;
-        const ink = isRed ? '#b52b27' : '#1f2421';
+        const ink = isRed ? '#b02420' : '#1b211e';
         g.appendChild(svgEl('circle', {
-          cx, cy: cy + 2, r: 30, fill: 'rgba(0,0,0,0.2)'
+          cx, cy: cy + 2.5, r: 30, fill: 'rgba(0,0,0,0.22)'
         }));
         g.appendChild(svgEl('circle', {
-          cx, cy, r: 30, fill: '#f6eedc', stroke: '#b89b6a', 'stroke-width': 2.2
+          cx, cy, r: 30, fill: 'url(#dcPieceFace)', stroke: '#ae8e5b', 'stroke-width': 2.2
         }));
         g.appendChild(svgEl('circle', {
-          cx, cy, r: 24, fill: 'none', stroke: ink, 'stroke-width': 1.6
+          cx, cy, r: 24, fill: 'none', stroke: ink, 'stroke-width': 1.65
         }));
         const label = svgEl('text', {
           x: cx, y: cy + 10, 'text-anchor': 'middle', 'font-size': 27,
@@ -8579,7 +8965,11 @@ if (typeof module !== 'undefined' && module.exports) {
       el.statusText.textContent = st.turn === 'r' ? t('turnRed') : t('turnBlack');
     }
 
-    el.statusMeta.textContent = t('hiddenRemain') + ' ' + pub.hiddenCount +
+    const activeRuleTags = [];
+    if (st.rules.cannonChain) activeRuleTags.push('⛓');
+    if (st.rules.darkCapture !== 'enemy') activeRuleTags.push(st.rules.darkCapture === 'always' ? '⚡' : '◎');
+    el.statusMeta.textContent = (activeRuleTags.length ? activeRuleTags.join('') + ' · ' : '') +
+      t('hiddenRemain') + ' ' + pub.hiddenCount +
       (st.rules.drawLimit > 0 ? ' · ' + t('noProgressLabel') + ' ' + st.noProgressPly + '/' + st.rules.drawLimit : '');
 
     el.endChainBtn.hidden = !(st.status === 'playing' && st.chainSquare >= 0 && mode !== 'spectate' && mode !== 'setup');
@@ -8592,9 +8982,10 @@ if (typeof module !== 'undefined' && module.exports) {
     el.pvpActionBar.hidden = mode !== 'online';
     el.studyBar.hidden = mode !== 'study';
     el.setupBar.hidden = mode !== 'setup';
+    if (mode === 'setup' || mode === 'spectate') el.evalPanel.hidden = true;
 
     el.undoBtn.disabled = mode === 'setup' || mode === 'spectate' || mode === 'study' || state.history.length === 0;
-    el.redoBtn.disabled = mode === 'setup' || mode === 'spectate' || mode === 'study' || state.redoStack.length === 0;
+    el.redoBtn.disabled = mode === 'setup' || mode === 'spectate' || mode === 'study' || mode === 'online' || state.redoStack.length === 0;
     el.swapBtn.disabled = mode !== 'solo' && mode !== 'local';
   }
 
@@ -8602,6 +8993,14 @@ if (typeof module !== 'undefined' && module.exports) {
     el.moveLog.replaceChildren();
     const list = mode === 'study' && studyItem ? studyStates.slice(1).map((s, i) => s.history[s.history.length - 1]) : state.history;
     const activeIdx = mode === 'study' ? studyStep - 1 : (viewPly !== null ? viewPly - 1 : list.length - 1);
+
+    if (!list.length) {
+      const empty = document.createElement('span');
+      empty.className = 'move-log-empty';
+      empty.textContent = t('moveLogEmpty');
+      el.moveLog.appendChild(empty);
+      return;
+    }
 
     list.forEach((entry, idx) => {
       if (!entry) return;
@@ -8847,6 +9246,7 @@ if (typeof module !== 'undefined' && module.exports) {
   function renderStudyList() {
     const q = (el.studySearchInput.value || '').trim().toLowerCase();
     el.studyList.replaceChildren();
+    let count = 0;
     for (const item of Classics.ITEMS) {
       if (studyCat !== 'all' && item.category !== studyCat) continue;
       const title = Classics.localized(item.title, activeLang);
@@ -8863,6 +9263,13 @@ if (typeof module !== 'undefined' && module.exports) {
       btn.append(strong, small);
       btn.addEventListener('click', () => openStudyItem(item));
       el.studyList.appendChild(btn);
+      count++;
+    }
+    if (count === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'study-empty';
+      empty.textContent = t('emptyStudy');
+      el.studyList.appendChild(empty);
     }
   }
 
@@ -8892,7 +9299,9 @@ if (typeof module !== 'undefined' && module.exports) {
     studyStates = list;
     studyStep = 0;
     studyGuessMode = false;
+    el.studyGuessBtn.classList.remove('primary-btn');
     savedStudyContext = null;
+    lastEval = null;
     mode = 'study';
     selectedSq = -1;
     el.studyItemTitle.textContent = Classics.localized(item.title, activeLang);
@@ -8998,7 +9407,9 @@ if (typeof module !== 'undefined' && module.exports) {
         }
         if (msg.type === 'dc_hello' && role === 'guest') {
           rules = E.normalizeRules(msg.rules);
+          syncControlsFromRules();
           assistMode = msg.assistMode || 'off';
+          el.optAssistMode.value = assistMode;
           pvpProto = PvP.createDarkChessProtocol(pvpRoomCode, msg.matchId, 'guest', E);
           const myCommitPkt = pvpProto.beginRound(1);
           const rec = pvpProto.receiveCommit(msg.commitPkt);
@@ -9067,20 +9478,47 @@ if (typeof module !== 'undefined' && module.exports) {
       : PvP.joinRoom('dark-chess', pvpRoomCode, cb);
   }
 
-  // ---------------- Share & QR Dialog ----------------
-  function buildShareUrl() {
-    const base = /^https?:$/.test(location.protocol)
+  // ---------------- Share & QR Dialog (R053) ----------------
+  function getPublicBaseUrl() {
+    return /^https?:$/.test(location.protocol)
       ? location.origin + location.pathname
       : DarkChessConfig.publicUrl;
+  }
+
+  function buildShareUrl() {
+    const base = getPublicBaseUrl();
     if (mode === 'online' && pvpRoomCode) {
       return base + '?room=' + encodeURIComponent(pvpRoomCode);
     }
-    const code = E.toBoardCode(displayedState(), false);
+    const cur = displayedState();
+    // Clean URL on untouched opening board; encode public position otherwise (never leaks hidden secrets)
+    if (mode === 'solo' && cur.ply === 0 && state.history.length === 0) {
+      return base;
+    }
+    const code = E.toBoardCode(cur, false);
     return base + '#pos=' + encodeURIComponent(code);
+  }
+
+  async function handleNativeShare() {
+    const url = buildShareUrl();
+    const shareData = { title: t('appTitle'), url };
+    if (navigator.share && typeof navigator.share === 'function') {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    await copyText(url, t('copiedUrl'));
   }
 
   function openShareDialog() {
     const url = buildShareUrl();
+    if (el.shareUrlBox) {
+      el.shareUrlBox.value = url;
+      el.shareUrlBox.hidden = true;
+    }
     el.shareQrBox.replaceChildren();
     if (typeof QrEncode === 'function') {
       try {
@@ -9096,6 +9534,13 @@ if (typeof module !== 'undefined' && module.exports) {
   }
 
   // ---------------- Event Wiring ----------------
+  function syncControlsFromRules() {
+    el.optCannonChain.checked = Boolean(rules.cannonChain);
+    el.optDarkCapture.value = rules.darkCapture;
+    el.optDrawLimit.value = String(rules.drawLimit);
+    el.optForbidChase.checked = Boolean(rules.forbidChase);
+  }
+
   function syncRulesFromControls() {
     rules = E.normalizeRules({
       cannonChain: el.optCannonChain.checked,
@@ -9103,10 +9548,7 @@ if (typeof module !== 'undefined' && module.exports) {
       drawLimit: Number(el.optDrawLimit.value),
       forbidChase: el.optForbidChase.checked
     });
-    savePref('rule:cannonChain', rules.cannonChain ? '1' : '0');
-    savePref('rule:darkCapture', rules.darkCapture);
-    savePref('rule:drawLimit', rules.drawLimit);
-    savePref('rule:forbidChase', rules.forbidChase ? '1' : '0');
+    savePref('rules', rules);
     state.rules = { ...rules };
     renderAll();
   }
@@ -9127,16 +9569,49 @@ if (typeof module !== 'undefined' && module.exports) {
   }
 
   function wireEvents() {
-    el.version.textContent = typeof RELEASE !== 'undefined' ? RELEASE : 'v001';
+    const ver = typeof RELEASE !== 'undefined' ? RELEASE : 'v002';
+    el.version.textContent = ver;
+    const offlineLink = $('offline');
+    if (offlineLink) offlineLink.setAttribute('download', DarkChessConfig.downloadPrefix + '-' + ver + '.html');
 
     // Sync initial control values
-    el.optCannonChain.checked = rules.cannonChain;
-    el.optDarkCapture.value = rules.darkCapture;
-    el.optDrawLimit.value = String(rules.drawLimit);
-    el.optForbidChase.checked = rules.forbidChase;
+    syncControlsFromRules();
     el.optAssistMode.value = assistMode;
     el.optTheme.value = theme;
     el.evalStrengthSelect.value = evalStrength;
+
+    // Error rescue bar actions
+    if (el.errorReloadBtn) el.errorReloadBtn.addEventListener('click', () => {
+      location.replace(location.href);
+    });
+    if (el.errorResetBtn) el.errorResetBtn.addEventListener('click', () => {
+      resetSavedPrefs();
+      location.replace(location.href);
+    });
+    if (el.errorDismissBtn) el.errorDismissBtn.addEventListener('click', () => {
+      el.errorRescueBar.hidden = true;
+    });
+
+    // Click modal backdrop to close; Esc handled natively by <dialog>
+    for (const dlg of document.querySelectorAll('dialog.modal-dialog')) {
+      dlg.addEventListener('click', ev => {
+        if (ev.target === dlg) dlg.close();
+      });
+    }
+
+    // Unified shortcut: '?' opens Help when not typing in an input
+    document.addEventListener('keydown', ev => {
+      if (ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      const tag = (ev.target && ev.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (ev.target && ev.target.isContentEditable)) return;
+      if (ev.key === '?') {
+        const anyOpen = document.querySelector('dialog[open]');
+        if (!anyOpen) {
+          ev.preventDefault();
+          el.helpDialog.showModal();
+        }
+      }
+    });
 
     el.levelSelect.addEventListener('change', () => {
       aiLevel = Number(el.levelSelect.value) || 3;
@@ -9176,6 +9651,7 @@ if (typeof module !== 'undefined' && module.exports) {
     });
 
     el.redoBtn.addEventListener('click', () => {
+      if (mode === 'online' || mode === 'spectate' || mode === 'setup' || mode === 'study') return;
       clearAiTimer();
       viewPly = null;
       E.redoMove(state);
@@ -9294,14 +9770,20 @@ if (typeof module !== 'undefined' && module.exports) {
         renderStudyList();
       });
     }
-    el.studyFirstBtn.addEventListener('click', () => { stopStudyAuto(); studyStep = 0; renderAll(); });
-    el.studyPrevBtn.addEventListener('click', () => { stopStudyAuto(); if (studyStep > 0) studyStep--; renderAll(); });
-    el.studyNextBtn.addEventListener('click', () => { stopStudyAuto(); if (studyStep < studyStates.length - 1) studyStep++; renderAll(); });
+    function refreshStudyStep() {
+      lastEval = null;
+      selectedSq = -1;
+      renderAll();
+      if (evalActive) runEvaluation();
+    }
+    el.studyFirstBtn.addEventListener('click', () => { stopStudyAuto(); studyStep = 0; refreshStudyStep(); });
+    el.studyPrevBtn.addEventListener('click', () => { stopStudyAuto(); if (studyStep > 0) studyStep--; refreshStudyStep(); });
+    el.studyNextBtn.addEventListener('click', () => { stopStudyAuto(); if (studyStep < studyStates.length - 1) studyStep++; refreshStudyStep(); });
     el.studyPlayBtn.addEventListener('click', () => {
       if (studyPlayTimer) { stopStudyAuto(); return; }
       el.studyPlayBtn.textContent = t('studyPause');
       studyPlayTimer = setInterval(() => {
-        if (studyStep < studyStates.length - 1) { studyStep++; renderAll(); }
+        if (studyStep < studyStates.length - 1) { studyStep++; refreshStudyStep(); }
         else stopStudyAuto();
       }, 950);
     });
@@ -9373,7 +9855,9 @@ if (typeof module !== 'undefined' && module.exports) {
         return;
       }
       state = parsed.state;
-      rules = { ...state.rules };
+      rules = E.normalizeRules(state.rules);
+      savePref('rules', rules);
+      syncControlsFromRules();
       mode = 'solo';
       humanColor = state.turn;
       viewPly = null;
@@ -9384,9 +9868,9 @@ if (typeof module !== 'undefined' && module.exports) {
     });
 
     // P2P controls
-    el.pvpCreateBtn.addEventListener('click', () => startPvpSession('host', PvP.generateRoomCode()));
-    el.pvpJoinBtn.addEventListener('click', () => startPvpSession('guest', el.pvpCodeInput.value));
-    el.pvpSpectateBtn.addEventListener('click', () => startPvpSession('spectator', el.pvpCodeInput.value));
+    el.pvpCreateBtn.addEventListener('click', () => { if (PvP) startPvpSession('host', PvP.generateRoomCode()); });
+    el.pvpJoinBtn.addEventListener('click', () => { if (PvP) startPvpSession('guest', el.pvpCodeInput.value); });
+    el.pvpSpectateBtn.addEventListener('click', () => { if (PvP) startPvpSession('spectator', el.pvpCodeInput.value); });
     el.pvpOfferDrawBtn.addEventListener('click', () => {
       if (pvpSession) pvpSession.send({ type: 'dc_req', kind: 'draw' });
     });
@@ -9417,6 +9901,7 @@ if (typeof module !== 'undefined' && module.exports) {
     });
 
     // Share dialog buttons
+    if (el.shareNativeBtn) el.shareNativeBtn.addEventListener('click', handleNativeShare);
     el.shareCopyLinkBtn.addEventListener('click', () => copyText(buildShareUrl(), t('copiedUrl')));
     el.shareCopyCodeBtn.addEventListener('click', () => copyText(E.toBoardCode(displayedState(), false), t('copied')));
     el.shareCopyRoomBtn.addEventListener('click', () => {

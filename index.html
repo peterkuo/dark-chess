@@ -6,6 +6,9 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="Taiwan Dark Chess (Banqi) — a calm, minimal offline 4x8 Chinese Dark Chess game with 6-level calibrated AI, move evaluation, classic endgames, endgame setup, and SHA-256 Commit-Reveal P2P.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dark Chess — Taiwan Banqi">
+  <meta property="og:description" content="Taiwan Dark Chess (Banqi) — a calm, minimal offline 4x8 Chinese Dark Chess game with 6-level calibrated AI, move evaluation, classic endgames, endgame setup, and SHA-256 Commit-Reveal P2P.">
   <title>Dark Chess</title>
   <!-- web:head -->
   <link rel="canonical" href="https://peterkuo.github.io/dark-chess/">
@@ -323,11 +326,13 @@
     <div class="modal-body">
       <div id="shareQrBox" class="qr-box" aria-label="QR Code"></div>
       <div class="share-actions">
-        <button id="shareCopyLinkBtn" type="button" class="primary-btn" data-text="shareCopyLink"></button>
+        <button id="shareNativeBtn" type="button" class="primary-btn" data-text="shareNative">Share board &amp; link</button>
+        <button id="shareCopyLinkBtn" type="button" data-text="shareCopyLink"></button>
         <button id="shareCopyCodeBtn" type="button" data-text="shareCopyCode"></button>
         <button id="shareCopyRoomBtn" type="button" hidden data-text="shareCopyRoom"></button>
         <button id="shareCopySpectateBtn" type="button" hidden data-text="shareCopySpectate"></button>
       </div>
+      <input id="shareUrlBox" type="text" readonly dir="ltr" class="share-url-box" hidden aria-label="Share URL">
     </div>
   </dialog>
 
@@ -351,7 +356,7 @@
         <button id="update" type="button" hidden data-text="checkUpdate">Check for updates and install</button>
         <p data-text="browserUpdates"></p>
         <p id="updateStatus" aria-live="polite"></p>
-        <a id="offline" href="./offline.html" download="dark-chess-v001.html" data-text="download">Download offline HTML</a>
+        <a id="offline" href="./offline.html" download="dark-chess-v002.html" data-text="download">Download offline HTML</a>
         <p data-text="downloadHelp"></p>
       </div>
       <details id="versions">
@@ -372,6 +377,14 @@
     </div>
   </dialog>
 
+  <div id="errorRescueBar" class="error-rescue" hidden role="alert">
+    <span id="errorRescueText" data-text="errorBanner">Something went wrong.</span>
+    <div class="error-rescue-actions">
+      <button id="errorResetBtn" type="button" class="small-btn" data-text="resetSettings">Reset settings</button>
+      <button id="errorReloadBtn" type="button" class="small-btn primary-btn" data-text="reloadApp">Reload</button>
+      <button id="errorDismissBtn" type="button" class="icon-close" aria-label="Close">×</button>
+    </div>
+  </div>
   <div id="appToast" popover="manual" class="app-toast" role="status" aria-live="polite"></div>
 </body>
 </html>
