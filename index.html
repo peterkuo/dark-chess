@@ -61,7 +61,6 @@
         <select id="levelSelect" aria-label="AI Difficulty"></select>
         <span id="pvpRoomBadge" class="pvp-badge" hidden></span>
         <button id="pvpRulesBtn" type="button" class="mini-pill" hidden data-text="pvpRulesBtn">Rules</button>
-        <select id="language" aria-label="Language"></select>
         <button id="quickShareBtn" type="button" class="icon-btn" aria-label="Share" title="Share">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l7 7-7 7"/><path d="M21 12H10a7 7 0 0 0-7 7v1"/></svg>
         </button>
@@ -136,7 +135,14 @@
         <div id="evalPanel" class="eval-panel" hidden>
           <div class="eval-head">
             <span id="evalSummary"></span>
-            <span id="evalBadge" class="eval-badge" dir="ltr"></span>
+            <div class="eval-head-right">
+              <select id="evalStrengthSelect" class="eval-strength-select" aria-label="Evaluation strength">
+                <option value="fast" data-text="evalFast">Fast</option>
+                <option value="std" selected data-text="evalStd">Standard</option>
+                <option value="deep" data-text="evalDeep">Deep</option>
+              </select>
+              <span id="evalBadge" class="eval-badge" dir="ltr"></span>
+            </div>
           </div>
           <div class="eval-bar-track">
             <div id="evalBarFill" class="eval-bar-fill" style="width:50%"></div>
@@ -147,11 +153,26 @@
         <div id="moveLog" class="move-log" aria-label="Move history"></div>
 
         <nav id="playBar" class="action-bar" aria-label="Game controls">
-          <div class="action-group">
+          <div class="action-group primary-actions">
             <button id="undoBtn" type="button">
               <span aria-hidden="true">↶</span>
               <span data-text="undo">Undo</span>
             </button>
+            <button id="evalBtn" type="button" aria-pressed="false">
+              <span aria-hidden="true">◎</span>
+              <span data-text="evaluate">Evaluate</span>
+            </button>
+            <button id="newGameBtn" type="button">
+              <span aria-hidden="true">↺</span>
+              <span data-text="newGame">New game</span>
+            </button>
+            <button id="modeMenuBtn" type="button">
+              <span aria-hidden="true">☰</span>
+              <span data-text="gameMenu">Modes</span>
+            </button>
+          </div>
+
+          <div class="action-group secondary-actions">
             <button id="redoBtn" type="button">
               <span aria-hidden="true">↷</span>
               <span data-text="redo">Forward</span>
@@ -159,29 +180,6 @@
             <button id="swapBtn" type="button">
               <span aria-hidden="true">⇅</span>
               <span data-text="swap">Swap</span>
-            </button>
-          </div>
-
-          <div class="action-group eval-group">
-            <button id="evalBtn" type="button">
-              <span aria-hidden="true">◎</span>
-              <span data-text="evaluate">Evaluate</span>
-            </button>
-            <select id="evalStrengthSelect" aria-label="Evaluation strength">
-              <option value="fast" data-text="evalFast">Fast</option>
-              <option value="std" selected data-text="evalStd">Standard</option>
-              <option value="deep" data-text="evalDeep">Deep</option>
-            </select>
-          </div>
-
-          <div class="action-group primary-group">
-            <button id="newGameBtn" type="button">
-              <span aria-hidden="true">↺</span>
-              <span data-text="newGame">New game</span>
-            </button>
-            <button id="modeMenuBtn" type="button" class="primary-btn">
-              <span aria-hidden="true">☰</span>
-              <span data-text="gameMenu">Modes</span>
             </button>
           </div>
         </nav>
@@ -313,6 +311,7 @@
           <button id="pvpSpectateBtn" type="button" data-text="pvpSpectate"></button>
         </div>
         <p id="pvpDialogStatus" class="pvp-dialog-status"></p>
+        <p class="pvp-nat-note" data-text="pvpNatHint">Requires internet. Strict firewalls or symmetric NAT may block direct P2P.</p>
       </div>
     </div>
   </dialog>
@@ -343,6 +342,11 @@
       <button type="button" class="icon-close" data-close="helpDialog" aria-label="Close">×</button>
     </header>
     <div class="modal-body help-body">
+      <label class="setting-row help-lang-row">
+        <span data-text="language">Language</span>
+        <select id="language" aria-label="Language"></select>
+      </label>
+      <hr>
       <p id="helpRulesText"></p>
       <p id="helpEvalText"></p>
       <p id="helpP2pText"></p>
@@ -356,7 +360,7 @@
         <button id="update" type="button" hidden data-text="checkUpdate">Check for updates and install</button>
         <p data-text="browserUpdates"></p>
         <p id="updateStatus" aria-live="polite"></p>
-        <a id="offline" href="./offline.html" download="dark-chess-v002.html" data-text="download">Download offline HTML</a>
+        <a id="offline" href="./offline.html" download="dark-chess-v003.html" data-text="download">Download offline HTML</a>
         <p data-text="downloadHelp"></p>
       </div>
       <details id="versions">

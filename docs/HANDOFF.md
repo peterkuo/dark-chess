@@ -2,13 +2,29 @@
 
 > 家族共通規則與踩坑請見 [KNOWLEDGE-TWO-PLAYER.md](../../webapp-kit/docs/KNOWLEDGE-TWO-PLAYER.md) 與 [TWO-PLAYER-GAME-SPEC.md](../../webapp-kit/docs/TWO-PLAYER-GAME-SPEC.md)。
 
-## 目前狀態（v002 · 已升級 R2 規範、UI 打磨、CI 與封存 v001）
+## 目前狀態（v003 · 已依 REVIEW.md 完成 Top 3 與關鍵 Bug 修繕）
 - **專案路徑**：`C:\projects\webApp\dark-chess`
 - **授權**：MIT（純 JS 輕量版，無須大師版）
-- **版本**：`v002`（上一版 `v001` 已封存至 `history/v001.html` 並登錄於 `history/index.json`）
+- **版本**：`v003`（`v001` 已封存至 `history/v001.html` 並登錄於 `history/index.json`）
 - **GitHub 儲存庫**：`https://github.com/peterkuo/dark-chess`（分支：`main`）
 - **正式網址（GitHub Pages）**：`https://peterkuo.github.io/dark-chess/`
-- **GitHub 公開目錄（`webApps`）**：由協調者統一批次同步（本輪未更動 `webApps`）。
+- **GitHub 公開目錄（`webApps`）**：已排入 `directory-queue`（待總控統一同步公開清單）。
+
+## v003 修繕重點（依 `docs/REVIEW.md`）
+- **Top 1 死鈕修復與防誤觸**：
+  - 補齊 `#pvpRulesBtn` 點擊事件，於線上／觀戰模式點擊可透過 Top Layer Toast 顯示目前房間完整規則摘要（砲連跳、砲暗吃、無進度判和、禁長捉、電腦輔助）。
+  - 修正 `#swapBtn` 於同機雙人（`local`）模式可點卻無反應的死鈕問題，改為僅在單人對電腦（`solo`）模式啟用。
+  - `#newGameBtn` 新增兩段式防誤觸確認（對局進行中／連線中／打譜中／擺殘局時，首次點擊進入警示待確認並彈出 Toast，3.5 秒內再按才清空重開；任何棋步或模式切換自動復原），避免誤觸清空盤面或靜默斷線。
+  - 移除 `#modeMenuBtn` 搶焦的 `.primary-btn`，並為 `#evalBtn` 補上 `.is-active` 與 `aria-pressed` 啟用態回饋。
+- **Top 2 首屏 80/20 減法與手機視口重排**：
+  - 將低頻 `#language` 移入 `#helpDialog` 頂部，手機 `.topbar` 穩住單列不換行。
+  - 將 `#evalStrengthSelect` 從 `#playBar` 移至 `#evalPanel` 標題列右側，精簡主操作列為 4 高頻（`悔棋 / 評估 / 新一局 / 模式`）＋ 2 次頻（`前進 / 換手`）。
+  - 手機斷點（`≤ 820px`）透過 CSS `display: contents` + `order` 重排為 `棋盤 → 評估面板 → 主操作列 → 未翻暗子記牌格 → 棋譜`，讓操作列緊貼棋盤下方。
+- **Top 3 去符號暗語、零跳動記牌格與細節補齊**：
+  - `#statusMeta` 的 `⛓`／`⚡`／`◎` 改為 18 語系可讀規則微膠囊標籤（如 `砲連跳`、`強制盲吃`、`禁暗吃`）。
+  - `#poolBar` 改為紅黑兩列固定 7 欄 Grid（歸零降透明度保留格子），徹底消除翻子過程中版面高度跳動。
+  - 補齊打譜模式鍵盤快捷鍵（`←` / `→` / `Space`）、`#pvpDialog` 防火牆／對稱式 NAT 連線提醒，以及 18 語系共 9 組新增鍵值。
+  - 重建 `offline.html`（`v003`）維持 100% 單檔離線獨立運作。
 
 ## v002 主要升級與打磨重點
 - **對齊最新 `webapp-kit` 規範（`d6540e5`）**：
@@ -37,12 +53,11 @@ node tools/calibrate-levels.mjs
 node tools/preview.mjs 4193 --lan 192.168.1.25
 ```
 
-## 已驗收項目（v002）
-- `node --test tools/verify.mjs tests/dark-chess.test.mjs`：25/25 PASS（含 `history/v001.html` 儲存隔離與無網路檢查）。
-- `node tools/audit-dark-chess.mjs`：Layers 1, 2, 3, 5 全數 PASS。
-- `node tools/audit-mutation.mjs`：12/12 (100.0%) KILLED。
-- 無頭 Edge CDP 煙霧測試：桌機 `1280×800` 與手機 `390×844` 均 0 console/pageerror、0 失敗請求、0px 水平溢位；翻子、評估、QR `<svg>` 196×196、R053 `navigator.share` 與降級 Toast、`?` 快捷鍵、`schemaVersion: 1` 重整還原、損毀 JSON 降級、錯誤逃生出口與 `offline.html`（`file://`）全數 PASS。
+## 已驗收項目（v003）
+- `node --test tools/verify.mjs tests/dark-chess.test.mjs`：25/25 PASS（含 18 語系完整性、`offline.html` 一致性、`history/v001.html` 儲存隔離檢查）。
+- `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs dark-chess`：PASS（0 error, 0 warn）。
+- `node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs dark-chess`：PASS（5/5 gates）。
 - AI 校準：`engine.js` 與 `ai.js` 未異動，沿用 `v001` 校準結果（見 [AUDIT_REPORT.md](../AUDIT_REPORT.md)）。
 
 ## 待補與後續事項
-- 待協調者於 `webApps` 寫入鎖空閒後同步 `dark-chess` `v002` 至公開目錄。
+- 待總控統一批次同步 `dark-chess` `v003` 至公開目錄（`webApps`）。

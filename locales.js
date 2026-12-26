@@ -176,7 +176,16 @@ const messages = {
     "reloadApp": "Reload",
     "resetSettings": "Reset settings",
     "emptyStudy": "No matching puzzles or games.",
-    "moveLogEmpty": "Moves will appear here."
+    "moveLogEmpty": "Moves will appear here.",
+    "newGameConfirm": "Confirm?",
+    "newGameConfirmToast": "Tap New game again to confirm.",
+    "newGameConfirmOnlineToast": "Online match active. Tap again to leave and start a new game.",
+    "ruleTagChain": "Chain",
+    "ruleTagDarkAlways": "Force blind",
+    "ruleTagDarkOff": "No blind",
+    "ruleOn": "On",
+    "ruleOff": "Off",
+    "pvpNatHint": "Requires internet. Strict firewalls or symmetric NAT may block direct P2P."
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -353,7 +362,16 @@ const messages = {
     "reloadApp": "重新載入",
     "resetSettings": "重設設定",
     "emptyStudy": "找不到符合條件的題目或棋局。",
-    "moveLogEmpty": "對局步數將顯示於此。"
+    "moveLogEmpty": "對局步數將顯示於此。",
+    "newGameConfirm": "確認重開？",
+    "newGameConfirmToast": "再按一次「新一局」確認重開。",
+    "newGameConfirmOnlineToast": "目前正在連線對戰，再按一次確認離開房間並開新局。",
+    "ruleTagChain": "砲連跳",
+    "ruleTagDarkAlways": "強制盲吃",
+    "ruleTagDarkOff": "禁暗吃",
+    "ruleOn": "開",
+    "ruleOff": "關",
+    "pvpNatHint": "需保持連網；部分公司防火牆或對稱式 NAT 可能阻擋 P2P 直連。"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -530,7 +548,16 @@ const messages = {
     "reloadApp": "重新加载",
     "resetSettings": "重设设置",
     "emptyStudy": "找不到符合条件的题目或棋局。",
-    "moveLogEmpty": "对局步数将显示于此。"
+    "moveLogEmpty": "对局步数将显示于此。",
+    "newGameConfirm": "确认重开？",
+    "newGameConfirmToast": "再按一次“新一局”确认重开。",
+    "newGameConfirmOnlineToast": "当前正在联机对战，再按一次确认离开房间并开新局。",
+    "ruleTagChain": "炮连跳",
+    "ruleTagDarkAlways": "强制盲吃",
+    "ruleTagDarkOff": "禁暗吃",
+    "ruleOn": "开",
+    "ruleOff": "关",
+    "pvpNatHint": "需保持联网；部分企业防火墙或对称型 NAT 可能阻挡 P2P 直连。"
   },
   "ja": {
     "name": "日本語",
@@ -707,7 +734,16 @@ const messages = {
     "reloadApp": "再読み込み",
     "resetSettings": "設定をリセット",
     "emptyStudy": "該当する問題・棋譜がありません。",
-    "moveLogEmpty": "棋譜はここに表示されます。"
+    "moveLogEmpty": "棋譜はここに表示されます。",
+    "newGameConfirm": "確認？",
+    "newGameConfirmToast": "もう一度押すと新規対局を開始します。",
+    "newGameConfirmOnlineToast": "オンライン対局中です。もう一度押すと退室して新規対局します。",
+    "ruleTagChain": "連続跳び",
+    "ruleTagDarkAlways": "強制盲取り",
+    "ruleTagDarkOff": "暗取り禁止",
+    "ruleOn": "オン",
+    "ruleOff": "オフ",
+    "pvpNatHint": "インターネット接続が必要です。厳しいファイアウォールや対称NATではP2P接続できない場合があります。"
   },
   "ko": {
     "name": "한국어",
@@ -884,7 +920,16 @@ const messages = {
     "reloadApp": "새로고침",
     "resetSettings": "설정 초기화",
     "emptyStudy": "일치하는 문제나 기보가 없습니다.",
-    "moveLogEmpty": "수순이 여기에 표시됩니다."
+    "moveLogEmpty": "수순이 여기에 표시됩니다.",
+    "newGameConfirm": "확인?",
+    "newGameConfirmToast": "새 게임을 다시 눌러 확인하세요.",
+    "newGameConfirmOnlineToast": "온라인 대국 중입니다. 다시 누르면 방을 나가고 새 게임을 시작합니다.",
+    "ruleTagChain": "연속 포획",
+    "ruleTagDarkAlways": "강제 암포",
+    "ruleTagDarkOff": "암포 금지",
+    "ruleOn": "켜짐",
+    "ruleOff": "꺼짐",
+    "pvpNatHint": "인터넷 연결이 필요합니다. 엄격한 방화벽이나 대칭 NAT 환경에서는 P2P 연결이 차단될 수 있습니다."
   },
   "es": {
     "name": "Español",
@@ -1061,7 +1106,16 @@ const messages = {
     "reloadApp": "Recargar",
     "resetSettings": "Restablecer ajustes",
     "emptyStudy": "No hay partidas ni problemas coincidentes.",
-    "moveLogEmpty": "Las jugadas aparecerán aquí."
+    "moveLogEmpty": "Las jugadas aparecerán aquí.",
+    "newGameConfirm": "¿Confirmar?",
+    "newGameConfirmToast": "Pulsa Nueva partida otra vez para confirmar.",
+    "newGameConfirmOnlineToast": "Partida en línea activa. Pulsa otra vez para salir e iniciar nueva partida.",
+    "ruleTagChain": "Cadena",
+    "ruleTagDarkAlways": "Captura ciega",
+    "ruleTagDarkOff": "Sin ciega",
+    "ruleOn": "Sí",
+    "ruleOff": "No",
+    "pvpNatHint": "Requiere internet. Cortafuegos estrictos o NAT simétrico pueden bloquear P2P directo."
   },
   "pt": {
     "name": "Português",
@@ -1238,7 +1292,16 @@ const messages = {
     "reloadApp": "Recarregar",
     "resetSettings": "Redefinir ajustes",
     "emptyStudy": "Nenhuma partida ou problema encontrado.",
-    "moveLogEmpty": "Os lances aparecerão aqui."
+    "moveLogEmpty": "Os lances aparecerão aqui.",
+    "newGameConfirm": "Confirmar?",
+    "newGameConfirmToast": "Toque em Novo jogo novamente para confirmar.",
+    "newGameConfirmOnlineToast": "Partida online ativa. Toque novamente para sair e iniciar novo jogo.",
+    "ruleTagChain": "Cadeia",
+    "ruleTagDarkAlways": "Captura cega",
+    "ruleTagDarkOff": "Sem cega",
+    "ruleOn": "Ligado",
+    "ruleOff": "Desligado",
+    "pvpNatHint": "Requer internet. Firewalls rígidos ou NAT simétrico podem bloquear P2P direto."
   },
   "fr": {
     "name": "Français",
@@ -1415,7 +1478,16 @@ const messages = {
     "reloadApp": "Recharger",
     "resetSettings": "Réinitialiser",
     "emptyStudy": "Aucune partie ni étude correspondante.",
-    "moveLogEmpty": "Les coups apparaîtront ici."
+    "moveLogEmpty": "Les coups apparaîtront ici.",
+    "newGameConfirm": "Confirmer ?",
+    "newGameConfirmToast": "Appuyez à nouveau sur Nouvelle partie pour confirmer.",
+    "newGameConfirmOnlineToast": "Partie en ligne active. Appuyez encore pour quitter et recommencer.",
+    "ruleTagChain": "Chaîne",
+    "ruleTagDarkAlways": "Prise aveugle",
+    "ruleTagDarkOff": "Sans aveugle",
+    "ruleOn": "Activé",
+    "ruleOff": "Désactivé",
+    "pvpNatHint": "Connexion Internet requise. Un pare-feu strict ou un NAT symétrique peut bloquer le P2P direct."
   },
   "de": {
     "name": "Deutsch",
@@ -1592,7 +1664,16 @@ const messages = {
     "reloadApp": "Neu laden",
     "resetSettings": "Zurücksetzen",
     "emptyStudy": "Keine passenden Partien oder Aufgaben.",
-    "moveLogEmpty": "Züge erscheinen hier."
+    "moveLogEmpty": "Züge erscheinen hier.",
+    "newGameConfirm": "Bestätigen?",
+    "newGameConfirmToast": "Erneut auf Neues Spiel tippen zum Bestätigen.",
+    "newGameConfirmOnlineToast": "Online-Partie aktiv. Erneut tippen zum Verlassen und Neustarten.",
+    "ruleTagChain": "Kette",
+    "ruleTagDarkAlways": "Zwang-Blind",
+    "ruleTagDarkOff": "Kein Blind",
+    "ruleOn": "Ein",
+    "ruleOff": "Aus",
+    "pvpNatHint": "Internet erforderlich. Strenge Firewalls oder symmetrisches NAT können direktes P2P blockieren."
   },
   "it": {
     "name": "Italiano",
@@ -1769,7 +1850,16 @@ const messages = {
     "reloadApp": "Ricarica",
     "resetSettings": "Ripristina",
     "emptyStudy": "Nessuna partita o studio trovato.",
-    "moveLogEmpty": "Le mosse appariranno qui."
+    "moveLogEmpty": "Le mosse appariranno qui.",
+    "newGameConfirm": "Confermare?",
+    "newGameConfirmToast": "Tocca di nuovo Nuova partita per confermare.",
+    "newGameConfirmOnlineToast": "Partita online attiva. Tocca di nuovo per uscire e ricominciare.",
+    "ruleTagChain": "Catena",
+    "ruleTagDarkAlways": "Cattura cieca",
+    "ruleTagDarkOff": "No cieca",
+    "ruleOn": "Attivo",
+    "ruleOff": "Disattivo",
+    "pvpNatHint": "Richiede Internet. Firewall restrittivi o NAT simmetrico possono bloccare il P2P diretto."
   },
   "ru": {
     "name": "Русский",
@@ -1946,7 +2036,16 @@ const messages = {
     "reloadApp": "Перезагрузить",
     "resetSettings": "Сбросить настройки",
     "emptyStudy": "Подходящие задачи или партии не найдены.",
-    "moveLogEmpty": "Здесь будут отображаться ходы."
+    "moveLogEmpty": "Здесь будут отображаться ходы.",
+    "newGameConfirm": "Точно?",
+    "newGameConfirmToast": "Нажмите «Новая партия» ещё раз для подтверждения.",
+    "newGameConfirmOnlineToast": "Идёт онлайн-партия. Нажмите ещё раз, чтобы выйти и начать заново.",
+    "ruleTagChain": "Серия",
+    "ruleTagDarkAlways": "Слепое взятие",
+    "ruleTagDarkOff": "Без слепого",
+    "ruleOn": "Вкл",
+    "ruleOff": "Выкл",
+    "pvpNatHint": "Требуется интернет. Строгий брандмауэр или симметричный NAT могут блокировать прямое P2P."
   },
   "tr": {
     "name": "Türkçe",
@@ -2123,7 +2222,16 @@ const messages = {
     "reloadApp": "Yenile",
     "resetSettings": "Ayarları sıfırla",
     "emptyStudy": "Eşleşen bulmaca veya oyun bulunamadı.",
-    "moveLogEmpty": "Hamleler burada görünecek."
+    "moveLogEmpty": "Hamleler burada görünecek.",
+    "newGameConfirm": "Onayla?",
+    "newGameConfirmToast": "Onaylamak için Yeni oyun düğmesine tekrar dokunun.",
+    "newGameConfirmOnlineToast": "Çevrimiçi maç sürüyor. Ayrılıp yeni oyun başlatmak için tekrar dokunun.",
+    "ruleTagChain": "Zincir",
+    "ruleTagDarkAlways": "Zorunlu kör",
+    "ruleTagDarkOff": "Kör yok",
+    "ruleOn": "Açık",
+    "ruleOff": "Kapalı",
+    "pvpNatHint": "İnternet gerekir. Katı güvenlik duvarları veya simetrik NAT doğrudan P2P bağlantısını engelleyebilir."
   },
   "ar": {
     "name": "العربية",
@@ -2300,7 +2408,16 @@ const messages = {
     "reloadApp": "إعادة التحميل",
     "resetSettings": "إعادة تعيين الإعدادات",
     "emptyStudy": "لا توجد ألغاز أو مباريات مطابقة.",
-    "moveLogEmpty": "ستظهر النقلات هنا."
+    "moveLogEmpty": "ستظهر النقلات هنا.",
+    "newGameConfirm": "تأكيد؟",
+    "newGameConfirmToast": "اضغط على لعبة جديدة مرة أخرى للتأكيد.",
+    "newGameConfirmOnlineToast": "مباراة عبر الإنترنت جارية. اضغط مرة أخرى للمغادرة والبدء من جديد.",
+    "ruleTagChain": "سلسلة",
+    "ruleTagDarkAlways": "أسر أعمى",
+    "ruleTagDarkOff": "بلا أعمى",
+    "ruleOn": "تشغيل",
+    "ruleOff": "إيقاف",
+    "pvpNatHint": "يتطلب اتصالاً بالإنترنت. قد تمنع جدران الحماية الصارمة أو NAT المتماثل اتصال P2P المباشر."
   },
   "hi": {
     "name": "हिन्दी",
@@ -2477,7 +2594,16 @@ const messages = {
     "reloadApp": "पुनः लोड करें",
     "resetSettings": "सेटिंग रीसेट करें",
     "emptyStudy": "कोई मिलती-जुलती पहेली या खेल नहीं।",
-    "moveLogEmpty": "चालें यहाँ दिखाई देंगी।"
+    "moveLogEmpty": "चालें यहाँ दिखाई देंगी।",
+    "newGameConfirm": "पुष्टि करें?",
+    "newGameConfirmToast": "पुष्टि करने के लिए नया खेल फिर से दबाएँ।",
+    "newGameConfirmOnlineToast": "ऑनलाइन मैच जारी है। बाहर निकलकर नया खेल शुरू करने के लिए फिर से दबाएँ।",
+    "ruleTagChain": "श्रृंखला",
+    "ruleTagDarkAlways": "अनिवार्य अंधा",
+    "ruleTagDarkOff": "अंधा बंद",
+    "ruleOn": "चालू",
+    "ruleOff": "बंद",
+    "pvpNatHint": "इंटरनेट आवश्यक है। सख्त फ़ायरवॉल या सिमेट्रिक NAT सीधे P2P को रोक सकता है।"
   },
   "bn": {
     "name": "বাংলা",
@@ -2654,7 +2780,16 @@ const messages = {
     "reloadApp": "পুনরায় লোড",
     "resetSettings": "সেটিংস রিসেট",
     "emptyStudy": "মিলে যাওয়া কোনো খেলা বা ধাঁধা নেই।",
-    "moveLogEmpty": "চালগুলো এখানে দেখাবে।"
+    "moveLogEmpty": "চালগুলো এখানে দেখাবে।",
+    "newGameConfirm": "নিশ্চিত?",
+    "newGameConfirmToast": "নিশ্চিত করতে আবার নতুন খেলা ট্যাপ করুন।",
+    "newGameConfirmOnlineToast": "অনলাইন ম্যাচ চলছে। বের হয়ে নতুন খেলা শুরু করতে আবার ট্যাপ করুন।",
+    "ruleTagChain": "চেইন",
+    "ruleTagDarkAlways": "বাধ্যতামূলক অন্ধ",
+    "ruleTagDarkOff": "অন্ধ বন্ধ",
+    "ruleOn": "চালু",
+    "ruleOff": "বন্ধ",
+    "pvpNatHint": "ইন্টারনেট প্রয়োজন। কঠোর ফায়ারওয়াল বা সিমেট্রিক NAT সরাসরি P2P ব্লক করতে পারে।"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -2831,7 +2966,16 @@ const messages = {
     "reloadApp": "Muat ulang",
     "resetSettings": "Reset setelan",
     "emptyStudy": "Tidak ada teka-teki atau permainan yang cocok.",
-    "moveLogEmpty": "Langkah akan muncul di sini."
+    "moveLogEmpty": "Langkah akan muncul di sini.",
+    "newGameConfirm": "Konfirmasi?",
+    "newGameConfirmToast": "Ketuk Permainan baru lagi untuk mengonfirmasi.",
+    "newGameConfirmOnlineToast": "Pertandingan daring aktif. Ketuk lagi untuk keluar dan memulai baru.",
+    "ruleTagChain": "Berantai",
+    "ruleTagDarkAlways": "Paksa buta",
+    "ruleTagDarkOff": "Tanpa buta",
+    "ruleOn": "Aktif",
+    "ruleOff": "Nonaktif",
+    "pvpNatHint": "Memerlukan internet. Firewall ketat atau NAT simetris dapat memblokir P2P langsung."
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3008,7 +3152,16 @@ const messages = {
     "reloadApp": "Tải lại",
     "resetSettings": "Đặt lại cài đặt",
     "emptyStudy": "Không tìm thấy thế cờ hoặc ván đấu phù hợp.",
-    "moveLogEmpty": "Nước đi sẽ hiển thị tại đây."
+    "moveLogEmpty": "Nước đi sẽ hiển thị tại đây.",
+    "newGameConfirm": "Xác nhận?",
+    "newGameConfirmToast": "Nhấn Ván mới lần nữa để xác nhận.",
+    "newGameConfirmOnlineToast": "Đang đấu trực tuyến. Nhấn lại để rời phòng và bắt đầu ván mới.",
+    "ruleTagChain": "Ăn liên hoàn",
+    "ruleTagDarkAlways": "Ép ăn úp",
+    "ruleTagDarkOff": "Cấm ăn úp",
+    "ruleOn": "Bật",
+    "ruleOff": "Tắt",
+    "pvpNatHint": "Cần kết nối mạng. Tường lửa nghiêm ngặt hoặc NAT đối xứng có thể chặn P2P trực tiếp."
   },
   "th": {
     "name": "ไทย",
@@ -3185,7 +3338,16 @@ const messages = {
     "reloadApp": "โหลดใหม่",
     "resetSettings": "รีเซ็ตการตั้งค่า",
     "emptyStudy": "ไม่พบโจทย์หรือเกมที่ตรงกัน",
-    "moveLogEmpty": "ตาเดินจะแสดงที่นี่"
+    "moveLogEmpty": "ตาเดินจะแสดงที่นี่",
+    "newGameConfirm": "ยืนยัน?",
+    "newGameConfirmToast": "แตะเกมใหม่อีกครั้งเพื่อยืนยัน",
+    "newGameConfirmOnlineToast": "กำลังเล่นออนไลน์อยู่ แตะอีกครั้งเพื่อออกจากห้องและเริ่มเกมใหม่",
+    "ruleTagChain": "กินต่อเนื่อง",
+    "ruleTagDarkAlways": "บังคับกินคว่ำ",
+    "ruleTagDarkOff": "ห้ามกินคว่ำ",
+    "ruleOn": "เปิด",
+    "ruleOff": "ปิด",
+    "pvpNatHint": "ต้องเชื่อมต่ออินเทอร์เน็ต ไฟร์วอลล์ที่เข้มงวดหรือ NAT แบบสมมาตรอาจบล็อกการเชื่อมต่อ P2P โดยตรง"
   }
 };
 

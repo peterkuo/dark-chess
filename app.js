@@ -125,6 +125,8 @@
   let evalActive = false;
   let lastEval = null;
   let aiTimer = null;
+  let newGameArmed = false;
+  let newGameArmTimer = null;
 
   // Study mode state
   let studyItem = null;
@@ -335,12 +337,13 @@
       el.studyItemSummary.textContent = Classics.localized(studyItem.summary, activeLang);
     }
 
+    disarmNewGame();
     renderAll();
   }
 
   // ---------------- Toast & Clipboard ----------------
   let toastTimer = null;
-  function showToast(msg) {
+  function showToast(msg, durationMs) {
     el.appToast.textContent = msg;
     el.appToast.classList.add('is-visible');
     try {
@@ -353,7 +356,47 @@
     toastTimer = setTimeout(() => {
       el.appToast.classList.remove('is-visible');
       try { el.appToast.hidePopover(); } catch { el.appToast.style.display = 'none'; }
-    }, 1800);
+    }, durationMs || 1800);
+  }
+
+  function disarmNewGame() {
+    newGameArmed = false;
+    if (newGameArmTimer) { clearTimeout(newGameArmTimer); newGameArmTimer = null; }
+    if (el.newGameBtn) {
+      el.newGameBtn.classList.remove('confirm-danger');
+      const lbl = el.newGameBtn.querySelector('[data-text]');
+      if (lbl) lbl.textContent = t('newGame');
+    }
+  }
+
+  function syncEvalButton() {
+    if (!el.evalBtn) return;
+    const active = evalActive && mode !== 'setup' && mode !== 'spectate';
+    el.evalBtn.classList.toggle('is-active', active);
+    el.evalBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  }
+
+  function formatRoomRulesSummary() {
+    const r = displayedState().rules;
+    const darkMap = {
+      enemy: t('ruleDarkEnemy'),
+      off: t('ruleDarkOff'),
+      always: t('ruleDarkAlways')
+    };
+    const assistMap = {
+      off: t('assistOff'),
+      both: t('assistBoth'),
+      red: t('assistRed'),
+      black: t('assistBlack')
+    };
+    const parts = [
+      t('ruleCannonChain') + ': ' + (r.cannonChain ? t('ruleOn') : t('ruleOff')),
+      t('ruleDarkCapture') + ': ' + (darkMap[r.darkCapture] || r.darkCapture),
+      t('ruleDrawLimit') + ': ' + (r.drawLimit > 0 ? r.drawLimit : t('ruleDrawOff')),
+      t('ruleForbidChase') + ': ' + (r.forbidChase ? t('ruleOn') : t('ruleOff')),
+      t('assistLabel') + ': ' + (assistMap[assistMode] || assistMode)
+    ];
+    return parts.join(' · ');
   }
 
   function legacyCopy(str) {
@@ -629,19 +672,26 @@
     const st = displayedState();
     const pub = E.getPublicState(st);
     el.poolBar.replaceChildren();
-    const title = document.createElement('span');
-    title.textContent = t('unrevealedPool') + ' (' + pub.hiddenCount + '):';
-    title.style.fontWeight = '600';
-    el.poolBar.appendChild(title);
+    const head = document.createElement('div');
+    head.className = 'pool-head';
+    head.textContent = t('unrevealedPool') + ' (' + pub.hiddenCount + ')';
+    el.poolBar.appendChild(head);
 
-    const order = [7, 6, 5, 4, 3, 2, 1, -7, -6, -5, -4, -3, -2, -1];
-    for (const p of order) {
-      const cnt = pub.unrevealedCounts[p] || 0;
-      if (cnt <= 0) continue;
-      const chip = document.createElement('span');
-      chip.className = 'pool-chip ' + (p > 0 ? 'red' : 'black');
-      chip.textContent = E.pieceLabel(p) + '×' + cnt;
-      el.poolBar.appendChild(chip);
+    const rows = [
+      { cls: 'red', pieces: [7, 6, 5, 4, 3, 2, 1] },
+      { cls: 'black', pieces: [-7, -6, -5, -4, -3, -2, -1] }
+    ];
+    for (const row of rows) {
+      const grid = document.createElement('div');
+      grid.className = 'pool-grid';
+      for (const p of row.pieces) {
+        const cnt = pub.unrevealedCounts[p] || 0;
+        const cell = document.createElement('span');
+        cell.className = 'pool-cell ' + row.cls + (cnt <= 0 ? ' is-empty' : '');
+        cell.textContent = E.pieceLabel(p) + cnt;
+        grid.appendChild(cell);
+      }
+      el.poolBar.appendChild(grid);
     }
   }
 
@@ -681,12 +731,21 @@
       el.statusText.textContent = st.turn === 'r' ? t('turnRed') : t('turnBlack');
     }
 
+    el.statusMeta.replaceChildren();
     const activeRuleTags = [];
-    if (st.rules.cannonChain) activeRuleTags.push('⛓');
-    if (st.rules.darkCapture !== 'enemy') activeRuleTags.push(st.rules.darkCapture === 'always' ? '⚡' : '◎');
-    el.statusMeta.textContent = (activeRuleTags.length ? activeRuleTags.join('') + ' · ' : '') +
-      t('hiddenRemain') + ' ' + pub.hiddenCount +
+    if (st.rules.cannonChain) activeRuleTags.push(t('ruleTagChain'));
+    if (st.rules.darkCapture === 'always') activeRuleTags.push(t('ruleTagDarkAlways'));
+    else if (st.rules.darkCapture === 'off') activeRuleTags.push(t('ruleTagDarkOff'));
+    for (const tagText of activeRuleTags) {
+      const tag = document.createElement('span');
+      tag.className = 'rule-tag';
+      tag.textContent = tagText;
+      el.statusMeta.appendChild(tag);
+    }
+    const metaInfo = document.createElement('span');
+    metaInfo.textContent = t('hiddenRemain') + ' ' + pub.hiddenCount +
       (st.rules.drawLimit > 0 ? ' · ' + t('noProgressLabel') + ' ' + st.noProgressPly + '/' + st.rules.drawLimit : '');
+    el.statusMeta.appendChild(metaInfo);
 
     el.endChainBtn.hidden = !(st.status === 'playing' && st.chainSquare >= 0 && mode !== 'spectate' && mode !== 'setup');
     el.resumeAiBtn.hidden = !(mode === 'solo' && isViewingHistory() && st.status === 'playing');
@@ -702,7 +761,8 @@
 
     el.undoBtn.disabled = mode === 'setup' || mode === 'spectate' || mode === 'study' || state.history.length === 0;
     el.redoBtn.disabled = mode === 'setup' || mode === 'spectate' || mode === 'study' || mode === 'online' || state.redoStack.length === 0;
-    el.swapBtn.disabled = mode !== 'solo' && mode !== 'local';
+    el.swapBtn.disabled = mode !== 'solo';
+    syncEvalButton();
   }
 
   function renderMoveLog() {
@@ -822,6 +882,7 @@
   }
 
   function commitMove(move, fromRemote) {
+    disarmNewGame();
     if (isViewingHistory()) {
       state = E.stateAtPly(state, viewPly);
       viewPly = null;
@@ -1270,6 +1331,7 @@
   }
 
   function startNewGame(newMode) {
+    disarmNewGame();
     clearAiTimer();
     stopStudyAuto();
     if (newMode && newMode !== 'online' && newMode !== 'spectate') closePvp();
@@ -1285,7 +1347,7 @@
   }
 
   function wireEvents() {
-    const ver = typeof RELEASE !== 'undefined' ? RELEASE : 'v002';
+    const ver = typeof RELEASE !== 'undefined' ? RELEASE : 'v003';
     el.version.textContent = ver;
     const offlineLink = $('offline');
     if (offlineLink) offlineLink.setAttribute('download', DarkChessConfig.downloadPrefix + '-' + ver + '.html');
@@ -1315,16 +1377,28 @@
       });
     }
 
-    // Unified shortcut: '?' opens Help when not typing in an input
+    // Unified shortcuts: '?' opens Help; Study mode supports ArrowLeft / ArrowRight / Space
     document.addEventListener('keydown', ev => {
       if (ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey) return;
       const tag = (ev.target && ev.target.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || (ev.target && ev.target.isContentEditable)) return;
+      const anyOpen = document.querySelector('dialog[open]');
+      if (anyOpen) return;
       if (ev.key === '?') {
-        const anyOpen = document.querySelector('dialog[open]');
-        if (!anyOpen) {
+        ev.preventDefault();
+        el.helpDialog.showModal();
+        return;
+      }
+      if (mode === 'study' && studyStates.length > 0) {
+        if (ev.key === 'ArrowLeft') {
           ev.preventDefault();
-          el.helpDialog.showModal();
+          el.studyPrevBtn.click();
+        } else if (ev.key === 'ArrowRight') {
+          ev.preventDefault();
+          el.studyNextBtn.click();
+        } else if (ev.key === ' ') {
+          ev.preventDefault();
+          el.studyPlayBtn.click();
         }
       }
     });
@@ -1333,6 +1407,10 @@
       aiLevel = Number(el.levelSelect.value) || 3;
       savePref('level', aiLevel);
       if (evalActive) runEvaluation();
+    });
+
+    el.pvpRulesBtn.addEventListener('click', () => {
+      showToast(formatRoomRulesSummary(), 3600);
     });
 
     el.language.addEventListener('change', () => {
@@ -1423,7 +1501,9 @@
     });
 
     el.evalBtn.addEventListener('click', () => {
+      if (mode === 'setup' || mode === 'spectate') return;
       evalActive = !evalActive;
+      syncEvalButton();
       if (evalActive) runEvaluation();
       else { el.evalPanel.hidden = true; lastEval = null; renderBoard(); }
     });
@@ -1434,7 +1514,21 @@
       if (evalActive) runEvaluation();
     });
 
-    el.newGameBtn.addEventListener('click', () => startNewGame(mode === 'local' ? 'local' : 'solo'));
+    el.newGameBtn.addEventListener('click', () => {
+      const needsConfirm = state.ply > 0 || mode === 'online' || mode === 'study' || mode === 'setup';
+      if (needsConfirm && !newGameArmed) {
+        newGameArmed = true;
+        el.newGameBtn.classList.add('confirm-danger');
+        const lbl = el.newGameBtn.querySelector('[data-text]');
+        if (lbl) lbl.textContent = t('newGameConfirm');
+        showToast(mode === 'online' ? t('newGameConfirmOnlineToast') : t('newGameConfirmToast'), 2600);
+        if (newGameArmTimer) clearTimeout(newGameArmTimer);
+        newGameArmTimer = setTimeout(disarmNewGame, 3500);
+        return;
+      }
+      disarmNewGame();
+      startNewGame(mode === 'local' ? 'local' : 'solo');
+    });
     el.modeMenuBtn.addEventListener('click', () => el.modeDialog.showModal());
 
     // Modes dialog
