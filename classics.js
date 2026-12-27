@@ -136,7 +136,7 @@ const DarkChessClassics = (() => {
 
   function localized(obj, lang) {
     if (!obj) return '';
-    return obj[lang] || obj['zh-TW'] || obj.en || '';
+    return obj[lang] || obj.en || obj['zh-TW'] || '';
   }
 
   return { ITEMS, localized };

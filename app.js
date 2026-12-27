@@ -16,6 +16,8 @@
     level: DarkChessConfig.defaultLevel,
     evalStrength: 'std',
     theme: 'warm',
+    bgTheme: 'warm',
+    bgCustom: '#f4f1e8',
     assist: 'off',
     rules: {
       cannonChain: false,
@@ -38,6 +40,7 @@
   function sanitizePrefs(raw) {
     const obj = raw && typeof raw === 'object' ? raw : {};
     const validThemes = new Set(['warm', 'wood', 'green']);
+    const validBgThemes = new Set(['warm', 'parchment', 'sage', 'slate', 'walnut', 'charcoal', 'custom']);
     const validStrengths = new Set(['fast', 'std', 'deep']);
     const validAssists = new Set(['off', 'both', 'red', 'black']);
     const lv = Number(obj.level);
@@ -47,6 +50,8 @@
       level: Number.isFinite(lv) ? Math.max(1, Math.min(6, Math.round(lv))) : DarkChessConfig.defaultLevel,
       evalStrength: validStrengths.has(obj.evalStrength) ? obj.evalStrength : 'std',
       theme: validThemes.has(obj.theme) ? obj.theme : 'warm',
+      bgTheme: validBgThemes.has(obj.bgTheme) ? obj.bgTheme : 'warm',
+      bgCustom: typeof obj.bgCustom === 'string' && /^#[0-9a-f]{6}$/i.test(obj.bgCustom) ? obj.bgCustom : '#f4f1e8',
       assist: validAssists.has(obj.assist) ? obj.assist : 'off',
       rules: E.normalizeRules(obj.rules)
     };
@@ -97,6 +102,8 @@
     else if (k === 'level') prefs.level = Number(v) || DarkChessConfig.defaultLevel;
     else if (k === 'evalStrength') prefs.evalStrength = v;
     else if (k === 'theme') prefs.theme = v;
+    else if (k === 'bgTheme') prefs.bgTheme = v;
+    else if (k === 'bgCustom') prefs.bgCustom = v;
     else if (k === 'assist') prefs.assist = v;
     else if (k === 'rules') prefs.rules = E.normalizeRules(v);
     persistPrefs();
@@ -127,6 +134,92 @@
   let aiTimer = null;
   let newGameArmed = false;
   let newGameArmTimer = null;
+  let resignArmed = false;
+  let resignArmTimer = null;
+  let setupClearArmed = false;
+  let setupClearArmTimer = null;
+  let evalBeforeGuess = false;
+
+  // R163 eye-care background presets & WCAG luminance derivation
+  const BG_PRESETS = {
+    warm: { bg: '#f4f1e8', surface: '#fbf9f3', surfaceAlt: '#ece6d8', btn: '#fbf9f3', active: '#ece6d8', inputBg: '#ffffff', ink: '#2c2a26', muted: '#5c554b', line: '#d8d1c2', accent: '#38574a', accentInk: '#ffffff', red: '#b02420', blackInk: '#1e2421', danger: '#a6342c', dark: false },
+    parchment: { bg: '#dfd9cb', surface: '#e8e2d5', surfaceAlt: '#d5cebe', btn: '#dcd5c6', active: '#cec6b5', inputBg: '#f3efe5', ink: '#27231e', muted: '#524b41', line: '#c4bba8', accent: '#355245', accentInk: '#ffffff', red: '#a82622', blackInk: '#1e2421', danger: '#a02e26', dark: false },
+    sage: { bg: '#d3dfd4', surface: '#dfe9e0', surfaceAlt: '#c8d6c9', btn: '#cedbcf', active: '#bfcebf', inputBg: '#edf4ee', ink: '#1e2820', muted: '#465448', line: '#b4c6b6', accent: '#2c5540', accentInk: '#ffffff', red: '#a42622', blackInk: '#1c241e', danger: '#9e2e26', dark: false },
+    slate: { bg: '#d4dce3', surface: '#e0e7ed', surfaceAlt: '#c8d2dc', btn: '#d1dae2', active: '#c0cbd6', inputBg: '#edf2f6', ink: '#1d252d', muted: '#47535f', line: '#b2beca', accent: '#2b4f6e', accentInk: '#ffffff', red: '#a42622', blackInk: '#1d252d', danger: '#9e2e26', dark: false },
+    walnut: { bg: '#231f1b', surface: '#2e2923', surfaceAlt: '#3a332b', btn: '#3a332b', active: '#473e34', inputBg: '#25201c', ink: '#f3ece0', muted: '#c2b6a3', line: '#4d443a', accent: '#7da68d', accentInk: '#141c17', red: '#ff8c82', blackInk: '#e8e4dc', danger: '#b84238', dark: true },
+    charcoal: { bg: '#161918', surface: '#202523', surfaceAlt: '#2a312e', btn: '#2a312e', active: '#353e3a', inputBg: '#191d1b', ink: '#eef1ed', muted: '#b1bbb5', line: '#3b4440', accent: '#7bb396', accentInk: '#111814', red: '#ff8c82', blackInk: '#e8ecea', danger: '#b84238', dark: true }
+  };
+
+  function hexToRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHex(r, g, b) {
+    const c = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+    return '#' + c(r) + c(g) + c(b);
+  }
+  function relLum([r, g, b]) {
+    const f = c => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function deriveCustomPalette(hex) {
+    const rgb = hexToRgb(hex) || [244, 241, 232];
+    const dark = relLum(rgb) < 0.32;
+    const sh = d => rgbToHex(rgb[0] + d, rgb[1] + d, rgb[2] + d);
+    return {
+      bg: rgbToHex(...rgb),
+      surface: sh(dark ? 14 : 11),
+      surfaceAlt: sh(dark ? 26 : -14),
+      btn: sh(dark ? 26 : -10),
+      active: sh(dark ? 38 : -24),
+      inputBg: sh(dark ? 6 : 18),
+      ink: dark ? '#f2f0eb' : '#1f1d1a',
+      muted: dark ? '#c2beb5' : '#4a4640',
+      line: sh(dark ? 44 : -32),
+      accent: dark ? '#7cb396' : '#2f5242',
+      accentInk: dark ? '#101814' : '#ffffff',
+      red: dark ? '#ff8c82' : '#a82622',
+      blackInk: dark ? '#e8e4dc' : '#1e2421',
+      danger: dark ? '#b84238' : '#a6342c',
+      dark
+    };
+  }
+  function applyBgTheme(themeKey, customHex) {
+    const p = themeKey === 'custom' ? deriveCustomPalette(customHex) : (BG_PRESETS[themeKey] || BG_PRESETS.warm);
+    const rs = document.documentElement.style;
+    rs.setProperty('--bg', p.bg);
+    rs.setProperty('--surface', p.surface);
+    rs.setProperty('--surface-alt', p.surfaceAlt);
+    rs.setProperty('--btn', p.btn);
+    rs.setProperty('--btn-active', p.active);
+    rs.setProperty('--input-bg', p.inputBg);
+    rs.setProperty('--ink', p.ink);
+    rs.setProperty('--ink-soft', p.muted);
+    rs.setProperty('--line', p.line);
+    rs.setProperty('--border', p.line);
+    rs.setProperty('--accent', p.accent);
+    rs.setProperty('--accent-hover', p.accent);
+    rs.setProperty('--accent-ink', p.accentInk);
+    rs.setProperty('--red', p.red);
+    rs.setProperty('--black-ink', p.blackInk);
+    rs.setProperty('--danger', p.danger);
+    rs.setProperty('--banner-bg', p.dark ? '#3d301d' : '#f2e8cf');
+    rs.setProperty('--banner-border', p.dark ? '#695232' : '#c9b583');
+    rs.setProperty('--error-bg', p.dark ? '#422624' : '#fbf3f1');
+    rs.setProperty('--error-border', p.dark ? '#8a433d' : '#c97f78');
+    rs.setProperty('--error-ink', p.dark ? '#f7d6d2' : '#5c1b16');
+    rs.setProperty('--selected-bg', p.dark ? '#2d4539' : '#e4ede8');
+    document.body.dataset.bgDark = p.dark ? '1' : '0';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', p.bg);
+    for (const sw of document.querySelectorAll('.bg-swatch')) {
+      sw.setAttribute('aria-checked', sw.dataset.bgTheme === themeKey ? 'true' : 'false');
+    }
+    const picker = $('bgColorPicker');
+    if (picker) picker.value = themeKey === 'custom' && /^#[0-9a-f]{6}$/i.test(customHex || '') ? customHex : p.bg;
+  }
 
   // Study mode state
   let studyItem = null;
@@ -172,6 +265,8 @@
     pvpDeclineBtn: $('pvpDeclineBtn'),
     boardWrap: $('boardWrap'),
     boardSvg: $('boardSvg'),
+    evalBar: $('evalBar'),
+    evalBarEdgeFill: $('evalBarEdgeFill'),
     poolBar: $('poolBar'),
     studyBar: $('studyBar'),
     studyItemTitle: $('studyItemTitle'),
@@ -277,7 +372,7 @@
 
   // ---------------- Localization ----------------
   function t(key) {
-    return (messages[activeLang] && messages[activeLang][key]) || messages.en[key] || key;
+    return (messages[activeLang] && messages[activeLang][key]) || (messages.en && messages.en[key]) || '';
   }
 
   function resolveLang() {
@@ -650,7 +745,11 @@
         }
       }
 
-      g.addEventListener('click', () => onSquareClick(i));
+      g.addEventListener('click', () => {
+        if (suppressClickAfterDrag) return;
+        onSquareClick(i);
+      });
+      g.addEventListener('pointerdown', ev => startPieceDrag(ev, i, pub, legal));
       svg.appendChild(g);
     }
 
@@ -757,7 +856,7 @@
     el.pvpActionBar.hidden = mode !== 'online';
     el.studyBar.hidden = mode !== 'study';
     el.setupBar.hidden = mode !== 'setup';
-    if (mode === 'setup' || mode === 'spectate') el.evalPanel.hidden = true;
+    if (mode === 'setup' || mode === 'spectate') { el.evalPanel.hidden = true; if (el.evalBar) el.evalBar.hidden = true; }
 
     el.undoBtn.disabled = mode === 'setup' || mode === 'spectate' || mode === 'study' || state.history.length === 0;
     el.redoBtn.disabled = mode === 'setup' || mode === 'spectate' || mode === 'study' || mode === 'online' || state.redoStack.length === 0;
@@ -814,10 +913,12 @@
     const pub = E.getPublicState(st);
     if (st.status !== 'playing') {
       el.evalPanel.hidden = true;
+      if (el.evalBar) el.evalBar.hidden = true;
       return;
     }
     el.evalPanel.hidden = false;
     el.evalSummary.textContent = t('evalThinking');
+    if (el.evalBar) el.evalBar.hidden = false;
 
     // In 2P online mode, enforce assist consent setting
     if (mode === 'online') {
@@ -826,6 +927,7 @@
         (assistMode === 'black' && pvpMyColor === 'b');
       if (!allowed) {
         el.evalPanel.hidden = true;
+        if (el.evalBar) el.evalBar.hidden = true;
         return;
       }
     }
@@ -835,6 +937,7 @@
 
     const pct = Math.round(lastEval.winProbRed * 100);
     el.evalBarFill.style.width = pct + '%';
+    if (el.evalBarEdgeFill) el.evalBarEdgeFill.style.width = pct + '%';
     el.evalSummary.textContent = t('evalWinRed') + ' ' + pct + '%';
 
     if (lastEval.exact && lastEval.matePly !== null) {
@@ -857,6 +960,94 @@
     }).join('  ·  ');
 
     renderBoard();
+  }
+
+  // ---------------- Pointer Drag-and-Drop (touch-offset anti-occlusion) ----------------
+  let dragState = null;
+  let suppressClickAfterDrag = false;
+  function clientToSvg(clientX, clientY) {
+    const rect = el.boardSvg.getBoundingClientRect();
+    if (!rect.width || !rect.height) return { x: 0, y: 0 };
+    return {
+      x: (clientX - rect.left) * (680 / rect.width),
+      y: (clientY - rect.top) * (360 / rect.height)
+    };
+  }
+  function sqFromSvgPoint(pt) {
+    const c = Math.floor((pt.x - 20) / 80);
+    const r = Math.floor((pt.y - 20) / 80);
+    if (r < 0 || r >= 4 || c < 0 || c >= 8) return -1;
+    return r * 8 + c;
+  }
+  function startPieceDrag(ev, sq, pub, legal) {
+    if (ev.button && ev.button !== 0) return;
+    if (mode === 'setup' || mode === 'spectate' || mode === 'study') return;
+    const p = pub.publicBoard[sq];
+    if (p === 0 || p === E.HIDDEN_MARK) return;
+    const st = displayedState();
+    if (st.status !== 'playing' || E.colorOf(p) !== st.turn) return;
+    if (mode === 'solo' && !isViewingHistory() && humanColor && st.turn !== humanColor) return;
+    if (mode === 'online' && pvpMyColor && st.turn !== pvpMyColor) return;
+    if (!legal.some(m => m.from === sq && m.type !== 'flip' && m.type !== 'end_chain')) return;
+
+    const pt = clientToSvg(ev.clientX, ev.clientY);
+    dragState = {
+      sq,
+      piece: p,
+      pointerId: ev.pointerId,
+      isTouch: ev.pointerType === 'touch',
+      startX: ev.clientX,
+      startY: ev.clientY,
+      moved: false,
+      ghost: null,
+      legal
+    };
+    const onMove = me => {
+      if (!dragState || me.pointerId !== dragState.pointerId) return;
+      const dist = Math.hypot(me.clientX - dragState.startX, me.clientY - dragState.startY);
+      if (!dragState.moved && dist < 8) return;
+      if (!dragState.moved) {
+        dragState.moved = true;
+        selectedSq = dragState.sq;
+        const g = svgEl('g', { 'pointer-events': 'none', opacity: 0.94 });
+        const isRed = dragState.piece > 0;
+        const ink = isRed ? '#b02420' : '#1b211e';
+        g.appendChild(svgEl('circle', { cx: 0, cy: 3, r: 34, fill: 'rgba(0,0,0,0.28)' }));
+        g.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 34, fill: 'url(#dcPieceFace)', stroke: '#ae8e5b', 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 27, fill: 'none', stroke: ink, 'stroke-width': 1.8 }));
+        const lbl = svgEl('text', { x: 0, y: 11, 'text-anchor': 'middle', 'font-size': 30, fill: ink, 'font-weight': 700 });
+        lbl.textContent = E.pieceLabel(dragState.piece);
+        g.appendChild(lbl);
+        el.boardSvg.appendChild(g);
+        dragState.ghost = g;
+      }
+      const curPt = clientToSvg(me.clientX, me.clientY);
+      const liftY = dragState.isTouch ? 30 : 0;
+      dragState.ghost.setAttribute('transform', 'translate(' + curPt.x.toFixed(1) + ',' + (curPt.y - liftY).toFixed(1) + ')');
+    };
+    const cleanup = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', cleanup);
+      if (dragState && dragState.ghost) dragState.ghost.remove();
+      dragState = null;
+    };
+    const onUp = ue => {
+      if (!dragState || ue.pointerId !== dragState.pointerId) return;
+      const d = dragState;
+      cleanup();
+      if (!d.moved) return;
+      suppressClickAfterDrag = true;
+      setTimeout(() => { suppressClickAfterDrag = false; }, 60);
+      const endPt = clientToSvg(ue.clientX, ue.clientY - (d.isTouch ? 30 : 0));
+      const targetSq = sqFromSvgPoint(endPt);
+      const m = targetSq >= 0 ? d.legal.find(x => x.from === d.sq && x.to === targetSq && x.type !== 'flip' && x.type !== 'end_chain') : null;
+      if (m) commitMove(m, false);
+      else renderBoard();
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', cleanup);
   }
 
   // ---------------- Gameplay Interaction ----------------
@@ -1347,7 +1538,7 @@
   }
 
   function wireEvents() {
-    const ver = typeof RELEASE !== 'undefined' ? RELEASE : 'v003';
+    const ver = typeof RELEASE !== 'undefined' ? RELEASE : 'v004';
     el.version.textContent = ver;
     const offlineLink = $('offline');
     if (offlineLink) offlineLink.setAttribute('download', DarkChessConfig.downloadPrefix + '-' + ver + '.html');
@@ -1357,6 +1548,21 @@
     el.optAssistMode.value = assistMode;
     el.optTheme.value = theme;
     el.evalStrengthSelect.value = evalStrength;
+    applyBgTheme(prefs.bgTheme, prefs.bgCustom);
+    for (const sw of document.querySelectorAll('.bg-swatch')) {
+      sw.addEventListener('click', () => {
+        savePref('bgTheme', sw.dataset.bgTheme);
+        applyBgTheme(prefs.bgTheme, prefs.bgCustom);
+      });
+    }
+    const bgPicker = $('bgColorPicker');
+    if (bgPicker) {
+      bgPicker.addEventListener('input', () => {
+        savePref('bgTheme', 'custom');
+        savePref('bgCustom', bgPicker.value);
+        applyBgTheme('custom', prefs.bgCustom);
+      });
+    }
 
     // Error rescue bar actions
     if (el.errorReloadBtn) el.errorReloadBtn.addEventListener('click', () => {
@@ -1501,11 +1707,16 @@
     });
 
     el.evalBtn.addEventListener('click', () => {
-      if (mode === 'setup' || mode === 'spectate') return;
+      if (mode === 'setup' || mode === 'spectate' || (mode === 'study' && studyGuessMode)) return;
       evalActive = !evalActive;
       syncEvalButton();
       if (evalActive) runEvaluation();
-      else { el.evalPanel.hidden = true; lastEval = null; renderBoard(); }
+      else {
+        el.evalPanel.hidden = true;
+        if (el.evalBar) el.evalBar.hidden = true;
+        lastEval = null;
+        renderBoard();
+      }
     });
 
     el.evalStrengthSelect.addEventListener('change', () => {
@@ -1600,18 +1811,54 @@
     el.studyGuessBtn.addEventListener('click', () => {
       studyGuessMode = !studyGuessMode;
       el.studyGuessBtn.classList.toggle('primary-btn', studyGuessMode);
+      if (studyGuessMode) {
+        evalBeforeGuess = evalActive;
+        evalActive = false;
+        lastEval = null;
+        el.evalPanel.hidden = true;
+        if (el.evalBar) el.evalBar.hidden = true;
+        syncEvalButton();
+        renderBoard();
+      } else if (evalBeforeGuess) {
+        evalActive = true;
+        evalBeforeGuess = false;
+        syncEvalButton();
+        runEvaluation();
+      }
     });
     el.studyTakeoverBtn.addEventListener('click', () => {
       stopStudyAuto();
       savedStudyContext = { item: studyItem, states: studyStates, step: studyStep };
+      if (studyGuessMode) {
+        studyGuessMode = false;
+        el.studyGuessBtn.classList.remove('primary-btn');
+        if (evalBeforeGuess) { evalActive = true; evalBeforeGuess = false; }
+      }
       state = E.cloneState(studyStates[studyStep]);
       mode = 'solo';
       humanColor = state.turn || 'r';
       renderAll();
+      if (evalActive) runEvaluation();
     });
 
     // Setup controls
     el.setupClearBtn.addEventListener('click', () => {
+      if (!setupClearArmed) {
+        setupClearArmed = true;
+        el.setupClearBtn.classList.add('confirm-danger');
+        el.setupClearBtn.textContent = t('setupClearConfirm');
+        if (setupClearArmTimer) clearTimeout(setupClearArmTimer);
+        setupClearArmTimer = setTimeout(() => {
+          setupClearArmed = false;
+          el.setupClearBtn.classList.remove('confirm-danger');
+          el.setupClearBtn.textContent = t('setupClear');
+        }, 3000);
+        return;
+      }
+      setupClearArmed = false;
+      if (setupClearArmTimer) { clearTimeout(setupClearArmTimer); setupClearArmTimer = null; }
+      el.setupClearBtn.classList.remove('confirm-danger');
+      el.setupClearBtn.textContent = t('setupClear');
       setupBoard.fill(0);
       setupHidden.fill(0);
       renderAll();
@@ -1685,6 +1932,22 @@
       if (pvpSession) pvpSession.send({ type: 'dc_req', kind: 'draw' });
     });
     el.pvpResignBtn.addEventListener('click', () => {
+      if (!resignArmed) {
+        resignArmed = true;
+        el.pvpResignBtn.classList.add('confirm-danger');
+        el.pvpResignBtn.textContent = t('pvpResignConfirm');
+        if (resignArmTimer) clearTimeout(resignArmTimer);
+        resignArmTimer = setTimeout(() => {
+          resignArmed = false;
+          el.pvpResignBtn.classList.remove('confirm-danger');
+          el.pvpResignBtn.textContent = t('pvpResign');
+        }, 3000);
+        return;
+      }
+      resignArmed = false;
+      if (resignArmTimer) { clearTimeout(resignArmTimer); resignArmTimer = null; }
+      el.pvpResignBtn.classList.remove('confirm-danger');
+      el.pvpResignBtn.textContent = t('pvpResign');
       if (pvpSession) pvpSession.send({ type: 'dc_resign' });
       E.resign(state, pvpMyColor || state.turn || 'r');
       renderAll();

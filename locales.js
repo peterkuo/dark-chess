@@ -185,7 +185,12 @@ const messages = {
     "ruleTagDarkOff": "No blind",
     "ruleOn": "On",
     "ruleOff": "Off",
-    "pvpNatHint": "Requires internet. Strict firewalls or symmetric NAT may block direct P2P."
+    "pvpNatHint": "Requires internet. Strict firewalls or symmetric NAT may block direct P2P.",
+    "bgThemeLabel": "Page background",
+    "bgThemeCustom": "Custom background color",
+    "evalBasisNote": "Win rate uses public board info only. Against Lv.1–5 it reflects opponent strength; against Lv.6, 2P, or Study it shows objective search.",
+    "pvpResignConfirm": "Tap again to resign",
+    "setupClearConfirm": "Tap again to clear"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -371,7 +376,12 @@ const messages = {
     "ruleTagDarkOff": "禁暗吃",
     "ruleOn": "開",
     "ruleOff": "關",
-    "pvpNatHint": "需保持連網；部分公司防火牆或對稱式 NAT 可能阻擋 P2P 直連。"
+    "pvpNatHint": "需保持連網；部分公司防火牆或對稱式 NAT 可能阻擋 P2P 直連。",
+    "bgThemeLabel": "頁面與功能區護眼配色",
+    "bgThemeCustom": "自訂背景顏色",
+    "evalBasisNote": "勝率僅依公開盤面計算：對 Lv.1–5 會反映對手實力；對 Lv.6、雙人或打譜則為客觀搜尋評估。",
+    "pvpResignConfirm": "再按一次確認認輸",
+    "setupClearConfirm": "再按一次清空"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -557,7 +567,12 @@ const messages = {
     "ruleTagDarkOff": "禁暗吃",
     "ruleOn": "开",
     "ruleOff": "关",
-    "pvpNatHint": "需保持联网；部分企业防火墙或对称型 NAT 可能阻挡 P2P 直连。"
+    "pvpNatHint": "需保持联网；部分企业防火墙或对称型 NAT 可能阻挡 P2P 直连。",
+    "bgThemeLabel": "页面与功能区护眼配色",
+    "bgThemeCustom": "自定义背景颜色",
+    "evalBasisNote": "胜率仅依公开盘面计算：对 Lv.1–5 会反映对手实力；对 Lv.6、双人或打谱则为客观搜索评估。",
+    "pvpResignConfirm": "再按一次确认认输",
+    "setupClearConfirm": "再按一次清空"
   },
   "ja": {
     "name": "日本語",
@@ -743,7 +758,12 @@ const messages = {
     "ruleTagDarkOff": "暗取り禁止",
     "ruleOn": "オン",
     "ruleOff": "オフ",
-    "pvpNatHint": "インターネット接続が必要です。厳しいファイアウォールや対称NATではP2P接続できない場合があります。"
+    "pvpNatHint": "インターネット接続が必要です。厳しいファイアウォールや対称NATではP2P接続できない場合があります。",
+    "bgThemeLabel": "背景とパネル配色",
+    "bgThemeCustom": "カスタム背景色",
+    "evalBasisNote": "Lv.1–5では相手レベルに応じた予想勝率、Lv.6・対人・棋譜では客観評価を表示します。",
+    "pvpResignConfirm": "もう一度押して投了",
+    "setupClearConfirm": "もう一度押して消去"
   },
   "ko": {
     "name": "한국어",
@@ -929,7 +949,12 @@ const messages = {
     "ruleTagDarkOff": "암포 금지",
     "ruleOn": "켜짐",
     "ruleOff": "꺼짐",
-    "pvpNatHint": "인터넷 연결이 필요합니다. 엄격한 방화벽이나 대칭 NAT 환경에서는 P2P 연결이 차단될 수 있습니다."
+    "pvpNatHint": "인터넷 연결이 필요합니다. 엄격한 방화벽이나 대칭 NAT 환경에서는 P2P 연결이 차단될 수 있습니다.",
+    "bgThemeLabel": "배경 및 패널 색상",
+    "bgThemeCustom": "사용자 지정 배경색",
+    "evalBasisNote": "Lv.1–5에서는 상대 수준을 반영한 예상 승률을, Lv.6·2인·연구에서는 객관적 평가를 표시합니다.",
+    "pvpResignConfirm": "다시 눌러 기권 확인",
+    "setupClearConfirm": "다시 눌러 비우기"
   },
   "es": {
     "name": "Español",
@@ -1115,7 +1140,12 @@ const messages = {
     "ruleTagDarkOff": "Sin ciega",
     "ruleOn": "Sí",
     "ruleOff": "No",
-    "pvpNatHint": "Requiere internet. Cortafuegos estrictos o NAT simétrico pueden bloquear P2P directo."
+    "pvpNatHint": "Requiere internet. Cortafuegos estrictos o NAT simétrico pueden bloquear P2P directo.",
+    "bgThemeLabel": "Fondo de página",
+    "bgThemeCustom": "Color de fondo personalizado",
+    "evalBasisNote": "Contra Nv.1–5 refleja el nivel del rival; en Nv.6, 2J o Estudio muestra evaluación objetiva.",
+    "pvpResignConfirm": "Pulsa otra vez para rendirte",
+    "setupClearConfirm": "Pulsa otra vez para limpiar"
   },
   "pt": {
     "name": "Português",
@@ -1301,7 +1331,12 @@ const messages = {
     "ruleTagDarkOff": "Sem cega",
     "ruleOn": "Ligado",
     "ruleOff": "Desligado",
-    "pvpNatHint": "Requer internet. Firewalls rígidos ou NAT simétrico podem bloquear P2P direto."
+    "pvpNatHint": "Requer internet. Firewalls rígidos ou NAT simétrico podem bloquear P2P direto.",
+    "bgThemeLabel": "Fundo da página",
+    "bgThemeCustom": "Cor de fundo personalizada",
+    "evalBasisNote": "Contra Nv.1–5 reflete o nível do oponente; em Nv.6, 2J ou Estudo exibe avaliação objetiva.",
+    "pvpResignConfirm": "Toque novamente para desistir",
+    "setupClearConfirm": "Toque novamente para limpar"
   },
   "fr": {
     "name": "Français",
@@ -1487,7 +1522,12 @@ const messages = {
     "ruleTagDarkOff": "Sans aveugle",
     "ruleOn": "Activé",
     "ruleOff": "Désactivé",
-    "pvpNatHint": "Connexion Internet requise. Un pare-feu strict ou un NAT symétrique peut bloquer le P2P direct."
+    "pvpNatHint": "Connexion Internet requise. Un pare-feu strict ou un NAT symétrique peut bloquer le P2P direct.",
+    "bgThemeLabel": "Arrière-plan de la page",
+    "bgThemeCustom": "Couleur de fond personnalisée",
+    "evalBasisNote": "Contre Niv.1–5 reflète la force de l’IA ; contre Niv.6, 2J ou Étude affiche une évaluation objective.",
+    "pvpResignConfirm": "Appuyez encore pour abandonner",
+    "setupClearConfirm": "Appuyez encore pour effacer"
   },
   "de": {
     "name": "Deutsch",
@@ -1673,7 +1713,12 @@ const messages = {
     "ruleTagDarkOff": "Kein Blind",
     "ruleOn": "Ein",
     "ruleOff": "Aus",
-    "pvpNatHint": "Internet erforderlich. Strenge Firewalls oder symmetrisches NAT können direktes P2P blockieren."
+    "pvpNatHint": "Internet erforderlich. Strenge Firewalls oder symmetrisches NAT können direktes P2P blockieren.",
+    "bgThemeLabel": "Seitenhintergrund",
+    "bgThemeCustom": "Eigene Hintergrundfarbe",
+    "evalBasisNote": "Gegen St.1–5 spiegelt die Rate die Gegnerstärke; sonst objektive Engine-Bewertung.",
+    "pvpResignConfirm": "Nochmal tippen zum Aufgeben",
+    "setupClearConfirm": "Nochmal tippen zum Leeren"
   },
   "it": {
     "name": "Italiano",
@@ -1859,7 +1904,12 @@ const messages = {
     "ruleTagDarkOff": "No cieca",
     "ruleOn": "Attivo",
     "ruleOff": "Disattivo",
-    "pvpNatHint": "Richiede Internet. Firewall restrittivi o NAT simmetrico possono bloccare il P2P diretto."
+    "pvpNatHint": "Richiede Internet. Firewall restrittivi o NAT simmetrico possono bloccare il P2P diretto.",
+    "bgThemeLabel": "Sfondo pagina",
+    "bgThemeCustom": "Colore di sfondo personalizzato",
+    "evalBasisNote": "Contro Lv.1–5 riflette la forza avversaria; contro Lv.6, 2G o Studio mostra valutazione oggettiva.",
+    "pvpResignConfirm": "Tocca ancora per arrenderti",
+    "setupClearConfirm": "Tocca ancora per svuotare"
   },
   "ru": {
     "name": "Русский",
@@ -2045,7 +2095,12 @@ const messages = {
     "ruleTagDarkOff": "Без слепого",
     "ruleOn": "Вкл",
     "ruleOff": "Выкл",
-    "pvpNatHint": "Требуется интернет. Строгий брандмауэр или симметричный NAT могут блокировать прямое P2P."
+    "pvpNatHint": "Требуется интернет. Строгий брандмауэр или симметричный NAT могут блокировать прямое P2P.",
+    "bgThemeLabel": "Фон страницы",
+    "bgThemeCustom": "Свой цвет фона",
+    "evalBasisNote": "Против Ур.1–5 учитывает силу соперника; иначе объективный расчёт движка.",
+    "pvpResignConfirm": "Нажмите ещё раз для сдачи",
+    "setupClearConfirm": "Нажмите ещё раз для очистки"
   },
   "tr": {
     "name": "Türkçe",
@@ -2231,7 +2286,12 @@ const messages = {
     "ruleTagDarkOff": "Kör yok",
     "ruleOn": "Açık",
     "ruleOff": "Kapalı",
-    "pvpNatHint": "İnternet gerekir. Katı güvenlik duvarları veya simetrik NAT doğrudan P2P bağlantısını engelleyebilir."
+    "pvpNatHint": "İnternet gerekir. Katı güvenlik duvarları veya simetrik NAT doğrudan P2P bağlantısını engelleyebilir.",
+    "bgThemeLabel": "Sayfa arka planı",
+    "bgThemeCustom": "Özel arka plan rengi",
+    "evalBasisNote": "Sv.1–5’e karşı rakip gücünü yansıtır; Sv.6, 2K veya Çalışma’da nesnel değerlendirmedir.",
+    "pvpResignConfirm": "Çekilmek için tekrar dokun",
+    "setupClearConfirm": "Temizlemek için tekrar dokun"
   },
   "ar": {
     "name": "العربية",
@@ -2417,7 +2477,12 @@ const messages = {
     "ruleTagDarkOff": "بلا أعمى",
     "ruleOn": "تشغيل",
     "ruleOff": "إيقاف",
-    "pvpNatHint": "يتطلب اتصالاً بالإنترنت. قد تمنع جدران الحماية الصارمة أو NAT المتماثل اتصال P2P المباشر."
+    "pvpNatHint": "يتطلب اتصالاً بالإنترنت. قد تمنع جدران الحماية الصارمة أو NAT المتماثل اتصال P2P المباشر.",
+    "bgThemeLabel": "خلفية الصفحة",
+    "bgThemeCustom": "لون خلفية مخصص",
+    "evalBasisNote": "ضد المستوى 1–5 تعكس النسبة قوة الخصم؛ وفي المستوى 6 أو اللعب الثنائي أو الدراسة تكون موضوعية.",
+    "pvpResignConfirm": "اضغط مجددًا للاستسلام",
+    "setupClearConfirm": "اضغط مجددًا للمسح"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2603,7 +2668,12 @@ const messages = {
     "ruleTagDarkOff": "अंधा बंद",
     "ruleOn": "चालू",
     "ruleOff": "बंद",
-    "pvpNatHint": "इंटरनेट आवश्यक है। सख्त फ़ायरवॉल या सिमेट्रिक NAT सीधे P2P को रोक सकता है।"
+    "pvpNatHint": "इंटरनेट आवश्यक है। सख्त फ़ायरवॉल या सिमेट्रिक NAT सीधे P2P को रोक सकता है।",
+    "bgThemeLabel": "पृष्ठभूमि रंग",
+    "bgThemeCustom": "कस्टम पृष्ठभूमि रंग",
+    "evalBasisNote": "Lv.1–5 में प्रतिद्वंद्वी स्तर के अनुसार जीत की संभावना; Lv.6, 2P या अभ्यास में निष्पक्ष मूल्यांकन।",
+    "pvpResignConfirm": "हार मानने के लिए फिर दबाएँ",
+    "setupClearConfirm": "साफ़ करने के लिए फिर दबाएँ"
   },
   "bn": {
     "name": "বাংলা",
@@ -2789,7 +2859,12 @@ const messages = {
     "ruleTagDarkOff": "অন্ধ বন্ধ",
     "ruleOn": "চালু",
     "ruleOff": "বন্ধ",
-    "pvpNatHint": "ইন্টারনেট প্রয়োজন। কঠোর ফায়ারওয়াল বা সিমেট্রিক NAT সরাসরি P2P ব্লক করতে পারে।"
+    "pvpNatHint": "ইন্টারনেট প্রয়োজন। কঠোর ফায়ারওয়াল বা সিমেট্রিক NAT সরাসরি P2P ব্লক করতে পারে।",
+    "bgThemeLabel": "পৃষ্ঠার পটভূমি",
+    "bgThemeCustom": "কাস্টম পটভূমির রঙ",
+    "evalBasisNote": "Lv.1–5-এ প্রতিপক্ষের শক্তি ধরা হয়; Lv.6, 2P বা স্টাডিতে নিরপেক্ষ মূল্যায়ন।",
+    "pvpResignConfirm": "হার মানতে আবার চাপুন",
+    "setupClearConfirm": "মুছতে আবার চাপুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -2975,7 +3050,12 @@ const messages = {
     "ruleTagDarkOff": "Tanpa buta",
     "ruleOn": "Aktif",
     "ruleOff": "Nonaktif",
-    "pvpNatHint": "Memerlukan internet. Firewall ketat atau NAT simetris dapat memblokir P2P langsung."
+    "pvpNatHint": "Memerlukan internet. Firewall ketat atau NAT simetris dapat memblokir P2P langsung.",
+    "bgThemeLabel": "Latar halaman",
+    "bgThemeCustom": "Warna latar kustom",
+    "evalBasisNote": "Melawan Lv.1–5 mencerminkan kekuatan lawan; pada Lv.6, 2P, atau Studi menampilkan evaluasi objektif.",
+    "pvpResignConfirm": "Ketuk lagi untuk menyerah",
+    "setupClearConfirm": "Ketuk lagi untuk mengosongkan"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3161,7 +3241,12 @@ const messages = {
     "ruleTagDarkOff": "Cấm ăn úp",
     "ruleOn": "Bật",
     "ruleOff": "Tắt",
-    "pvpNatHint": "Cần kết nối mạng. Tường lửa nghiêm ngặt hoặc NAT đối xứng có thể chặn P2P trực tiếp."
+    "pvpNatHint": "Cần kết nối mạng. Tường lửa nghiêm ngặt hoặc NAT đối xứng có thể chặn P2P trực tiếp.",
+    "bgThemeLabel": "Màu nền trang",
+    "bgThemeCustom": "Màu nền tùy chỉnh",
+    "evalBasisNote": "Đấu Lv.1–5 phản ánh sức đối thủ; đấu Lv.6, 2 người hoặc Học là đánh giá khách quan.",
+    "pvpResignConfirm": "Chạm lại để xin thua",
+    "setupClearConfirm": "Chạm lại để xóa bàn"
   },
   "th": {
     "name": "ไทย",
@@ -3347,7 +3432,12 @@ const messages = {
     "ruleTagDarkOff": "ห้ามกินคว่ำ",
     "ruleOn": "เปิด",
     "ruleOff": "ปิด",
-    "pvpNatHint": "ต้องเชื่อมต่ออินเทอร์เน็ต ไฟร์วอลล์ที่เข้มงวดหรือ NAT แบบสมมาตรอาจบล็อกการเชื่อมต่อ P2P โดยตรง"
+    "pvpNatHint": "ต้องเชื่อมต่ออินเทอร์เน็ต ไฟร์วอลล์ที่เข้มงวดหรือ NAT แบบสมมาตรอาจบล็อกการเชื่อมต่อ P2P โดยตรง",
+    "bgThemeLabel": "สีพื้นหลังหน้า",
+    "bgThemeCustom": "สีพื้นหลังกำหนดเอง",
+    "evalBasisNote": "เมื่อเจอ Lv.1–5 จะสะท้อนระดับคู่แข่ง ส่วน Lv.6, 2 คน หรือศึกษาจะเป็นการประเมินแบบเป็นกลาง",
+    "pvpResignConfirm": "แตะอีกครั้งเพื่อยอมแพ้",
+    "setupClearConfirm": "แตะอีกครั้งเพื่อล้างกระดาน"
   }
 };
 

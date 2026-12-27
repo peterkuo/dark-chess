@@ -16,16 +16,32 @@
   --bg: #f4f1e8;
   --surface: #fbf9f3;
   --surface-alt: #ece6d8;
+  --btn: #fbf9f3;
+  --btn-active: #ece6d8;
+  --input-bg: #ffffff;
   --ink: #2c2a26;
-  --ink-soft: #645f55;
+  --ink-soft: #5c554b;
   --accent: #38574a;
+  --accent-ink: #ffffff;
   --accent-hover: #2c463b;
   --danger: #a6342c;
+  --red: #b02420;
+  --black-ink: #1e2421;
   --line: #d8d1c2;
   --border: var(--line);
+  --banner-bg: #f2e8cf;
+  --banner-border: #c9b583;
+  --error-bg: #fbf3f1;
+  --error-border: #c97f78;
+  --error-ink: #5c1b16;
+  --selected-bg: #e4ede8;
   --radius: 12px;
   --tap-min: 44px;
   --top-gap: 10px;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 *, *::before, *::after {
@@ -79,7 +95,7 @@ html, body {
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -110,7 +126,7 @@ select, button, input, textarea {
 
 button, select {
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--btn);
   border-radius: 8px;
   padding: 6px 10px;
   min-height: var(--tap-min);
@@ -120,7 +136,7 @@ button, select {
 }
 
 button:hover:not(:disabled) {
-  background: var(--surface-alt);
+  background: var(--btn-active);
 }
 
 button:active:not(:disabled) {
@@ -134,12 +150,13 @@ button:disabled {
 
 .primary-btn {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   border-color: var(--accent);
 }
 
 .primary-btn:hover:not(:disabled) {
   background: var(--accent-hover);
+  filter: brightness(0.95);
 }
 
 .danger-btn,
@@ -155,12 +172,13 @@ button.confirm-danger:hover:not(:disabled) {
 
 button.is-active {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   border-color: var(--accent);
 }
 
 button.is-active:hover:not(:disabled) {
   background: var(--accent-hover);
+  filter: brightness(0.95);
 }
 
 #language {
@@ -192,7 +210,7 @@ button.is-active:hover:not(:disabled) {
 
 .accent-pill {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   border-color: var(--accent);
 }
 
@@ -257,8 +275,8 @@ button.is-active:hover:not(:disabled) {
   gap: 8px;
   padding: 8px 12px;
   border-radius: var(--radius);
-  background: #f2e8cf;
-  border: 1px solid #c9b583;
+  background: var(--banner-bg);
+  border: 1px solid var(--banner-border);
 }
 
 .pvp-banner[hidden] { display: none; }
@@ -280,13 +298,14 @@ button.is-active:hover:not(:disabled) {
 
 /* Board container & eye-care themes */
 .board-wrap {
+  position: relative;
   width: 100%;
   border-radius: 14px;
   padding: 8px;
   border: 2px solid #b89d72;
   box-shadow: 0 4px 16px rgba(44, 42, 38, 0.08);
   user-select: none;
-  touch-action: manipulation;
+  touch-action: none;
 }
 
 .board-wrap.theme-warm {
@@ -309,6 +328,33 @@ button.is-active:hover:not(:disabled) {
   width: 100%;
   height: auto;
   cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body[data-bg-dark="1"] #boardSvg {
+  filter: brightness(0.93) contrast(1.02);
+}
+
+.eval-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(34, 37, 40, 0.82);
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.eval-bar-edge-fill {
+  height: 100%;
+  width: 50%;
+  background: #c93b34;
+  transition: width 0.25s ease;
 }
 
 .pool-bar {
@@ -350,8 +396,8 @@ button.is-active:hover:not(:disabled) {
   transition: opacity 150ms ease;
 }
 
-.pool-cell.red { color: #a82520; }
-.pool-cell.black { color: #1e2421; }
+.pool-cell.red { color: var(--red); }
+.pool-cell.black { color: var(--black-ink); }
 .pool-cell.is-empty {
   opacity: 0.28;
 }
@@ -394,7 +440,7 @@ button.is-active:hover:not(:disabled) {
 
 .eval-badge {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   padding: 2px 8px;
   border-radius: 999px;
   font-size: 0.78rem;
@@ -454,7 +500,7 @@ button.is-active:hover:not(:disabled) {
 
 .move-chip.active {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
 }
 
 /* Action bar */
@@ -542,11 +588,11 @@ button.is-active:hover:not(:disabled) {
   font-weight: 700;
 }
 
-.palette-btn.red { color: #b52b27; }
-.palette-btn.black { color: #1b221e; }
+.palette-btn.red { color: var(--red); }
+.palette-btn.black { color: var(--black-ink); }
 .palette-btn.selected {
   outline: 2px solid var(--accent);
-  background: #e4ede8;
+  background: var(--selected-bg);
 }
 
 .setup-actions {
@@ -659,7 +705,8 @@ button.is-active:hover:not(:disabled) {
   padding: 8px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--input-bg);
+  color: var(--ink);
 }
 
 .study-cats {
@@ -670,7 +717,7 @@ button.is-active:hover:not(:disabled) {
 
 .cat-btn.active {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   border-color: var(--accent);
 }
 
@@ -707,7 +754,8 @@ button.is-active:hover:not(:disabled) {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.82rem;
   resize: vertical;
-  background: #fff;
+  background: var(--input-bg);
+  color: var(--ink);
 }
 
 .pvp-form {
@@ -734,7 +782,8 @@ button.is-active:hover:not(:disabled) {
   padding: 6px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--input-bg);
+  color: var(--ink);
 }
 
 .qr-box {
@@ -760,7 +809,8 @@ button.is-active:hover:not(:disabled) {
   padding: 8px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--input-bg);
+  color: var(--ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.8rem;
 }
@@ -799,6 +849,64 @@ button.is-active:hover:not(:disabled) {
   font-size: 0.84rem;
 }
 
+/* R163 eye-care background theme controls */
+.pref-row-stack {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.bg-theme-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.bg-swatches {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bg-swatch {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  cursor: pointer;
+}
+
+.bg-swatch[aria-checked="true"] {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.bg-custom-label {
+  display: inline-flex;
+  align-items: center;
+}
+
+#bgColorPicker {
+  width: 38px;
+  height: 34px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--btn);
+  cursor: pointer;
+}
+
+.eval-basis-note {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
 /* Error rescue escape hatch */
 .error-rescue {
   position: fixed;
@@ -815,9 +923,9 @@ button.is-active:hover:not(:disabled) {
   gap: 8px;
   padding: 10px 12px;
   border-radius: var(--radius);
-  background: #fbf3f1;
-  border: 1.5px solid #c97f78;
-  color: #5c1b16;
+  background: var(--error-bg);
+  border: 1.5px solid var(--error-border);
+  color: var(--error-ink);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
   font-size: 0.88rem;
 }
@@ -858,9 +966,26 @@ button.is-active:hover:not(:disabled) {
 
 /* Mobile responsive (390x844 strict 0px overflow) */
 @media (max-width: 820px) {
+  .app-shell {
+    gap: 6px;
+    padding: calc(env(safe-area-inset-top, 0px) + 6px) 10px calc(env(safe-area-inset-bottom, 0px) + 10px);
+  }
   .topbar {
     flex-wrap: nowrap;
     gap: 6px;
+    max-height: 52px;
+  }
+  .status-bar {
+    padding: 4px 8px;
+    font-size: 0.82rem;
+    gap: 4px;
+  }
+  .action-bar button {
+    padding: 6px 4px;
+    min-height: 44px;
+    max-height: 56px;
+    font-size: 0.82rem;
+    gap: 3px;
   }
   .title-group {
     flex-wrap: nowrap;
@@ -893,7 +1018,7 @@ button.is-active:hover:not(:disabled) {
   .board-column, .side-column {
     display: contents;
   }
-  #boardWrap { order: 1; padding: 6px; }
+  #boardWrap { order: 1; padding: 6px; flex: 0 0 auto; }
   #studyBar, #setupBar { order: 2; }
   #evalPanel { order: 3; }
   #playBar { order: 4; }
@@ -903,11 +1028,6 @@ button.is-active:hover:not(:disabled) {
     order: 7;
     max-height: 120px;
     min-height: 64px;
-  }
-  .action-bar button {
-    padding: 6px 4px;
-    font-size: 0.82rem;
-    gap: 3px;
   }
   .mode-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -964,6 +1084,9 @@ button.is-active:hover:not(:disabled) {
     <div class="workspace">
       <section class="board-column" aria-label="Dark Chess Board">
         <div id="boardWrap" class="board-wrap theme-warm">
+          <div id="evalBar" class="eval-bar" hidden aria-hidden="true">
+            <div id="evalBarEdgeFill" class="eval-bar-edge-fill"></div>
+          </div>
           <svg id="boardSvg" viewBox="0 0 680 360" role="application" aria-label="Taiwan Dark Chess 4x8 board"></svg>
         </div>
 
@@ -1067,6 +1190,74 @@ button.is-active:hover:not(:disabled) {
       </aside>
     </div>
   </main>
+
+  <!-- Help Dialog (first dialog per R168 & webapp-kit compliant) -->
+  <dialog id="helpDialog" class="modal-dialog" aria-labelledby="guide">
+    <header class="modal-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button type="button" class="icon-close" data-close="helpDialog" aria-label="Close">×</button>
+    </header>
+    <div class="modal-body help-body">
+      <label class="setting-row help-lang-row">
+        <span data-text="language">Language</span>
+        <select id="language" aria-label="Language"></select>
+      </label>
+      <div class="setting-row pref-row-stack">
+        <span data-text="bgThemeLabel">Page background</span>
+        <div class="bg-theme-controls">
+          <div id="bgThemeSwatches" class="bg-swatches" role="radiogroup" aria-label="Page background">
+            <button type="button" class="bg-swatch" data-bg-theme="warm" style="background:#f4f1e8" aria-label="Warm ivory"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="parchment" style="background:#dfd9cb" aria-label="Parchment"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="sage" style="background:#d3dfd4" aria-label="Sage green"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="slate" style="background:#d4dce3" aria-label="Mist blue"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="walnut" style="background:#231f1b" aria-label="Study dark wood"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="charcoal" style="background:#161918" aria-label="Midnight charcoal"></button>
+          </div>
+          <label class="bg-custom-label">
+            <input id="bgColorPicker" type="color" value="#f4f1e8" aria-label="Custom background color">
+          </label>
+        </div>
+      </div>
+      <p class="eval-basis-note" data-text="evalBasisNote"></p>
+      <hr>
+      <p id="helpRulesText"></p>
+      <p id="helpEvalText"></p>
+      <p id="helpP2pText"></p>
+
+      <hr>
+      <p data-text="installApple"></p>
+      <p data-text="installAndroid"></p>
+
+    <p data-text="fixedVersion"></p>
+
+      <hr>
+      <p data-text="author"></p>
+      <footer class="help-footer">
+        <details dir="ltr" lang="en"><summary>MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+        <a href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">Other apps</a>
+      </footer>
+    </div>
+  </dialog>
 
   <!-- Modes & Rules Dialog -->
   <dialog id="modeDialog" class="modal-dialog">
@@ -1210,57 +1401,6 @@ button.is-active:hover:not(:disabled) {
     </div>
   </dialog>
 
-  <!-- Help Dialog (webapp-kit compliant) -->
-  <dialog id="helpDialog" class="modal-dialog" aria-labelledby="guide">
-    <header class="modal-head">
-      <h2 id="guide" data-text="help">Help</h2>
-      <button type="button" class="icon-close" data-close="helpDialog" aria-label="Close">×</button>
-    </header>
-    <div class="modal-body help-body">
-      <label class="setting-row help-lang-row">
-        <span data-text="language">Language</span>
-        <select id="language" aria-label="Language"></select>
-      </label>
-      <hr>
-      <p id="helpRulesText"></p>
-      <p id="helpEvalText"></p>
-      <p id="helpP2pText"></p>
-
-      <hr>
-      <p data-text="installApple"></p>
-      <p data-text="installAndroid"></p>
-
-    <p data-text="fixedVersion"></p>
-
-      <hr>
-      <p data-text="author"></p>
-      <footer class="help-footer">
-        <details dir="ltr" lang="en"><summary>MIT License</summary><pre>MIT License
-
-Copyright (c) 2026 TaiOne
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.</pre></details>
-        <a href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">Other apps</a>
-      </footer>
-    </div>
-  </dialog>
-
   <div id="errorRescueBar" class="error-rescue" hidden role="alert">
     <span id="errorRescueText" data-text="errorBanner">Something went wrong.</span>
     <div class="error-rescue-actions">
@@ -1271,7 +1411,7 @@ SOFTWARE.</pre></details>
   </div>
   <div id="appToast" popover="manual" class="app-toast" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -1461,7 +1601,12 @@ const messages = {
     "ruleTagDarkOff": "No blind",
     "ruleOn": "On",
     "ruleOff": "Off",
-    "pvpNatHint": "Requires internet. Strict firewalls or symmetric NAT may block direct P2P."
+    "pvpNatHint": "Requires internet. Strict firewalls or symmetric NAT may block direct P2P.",
+    "bgThemeLabel": "Page background",
+    "bgThemeCustom": "Custom background color",
+    "evalBasisNote": "Win rate uses public board info only. Against Lv.1–5 it reflects opponent strength; against Lv.6, 2P, or Study it shows objective search.",
+    "pvpResignConfirm": "Tap again to resign",
+    "setupClearConfirm": "Tap again to clear"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -1647,7 +1792,12 @@ const messages = {
     "ruleTagDarkOff": "禁暗吃",
     "ruleOn": "開",
     "ruleOff": "關",
-    "pvpNatHint": "需保持連網；部分公司防火牆或對稱式 NAT 可能阻擋 P2P 直連。"
+    "pvpNatHint": "需保持連網；部分公司防火牆或對稱式 NAT 可能阻擋 P2P 直連。",
+    "bgThemeLabel": "頁面與功能區護眼配色",
+    "bgThemeCustom": "自訂背景顏色",
+    "evalBasisNote": "勝率僅依公開盤面計算：對 Lv.1–5 會反映對手實力；對 Lv.6、雙人或打譜則為客觀搜尋評估。",
+    "pvpResignConfirm": "再按一次確認認輸",
+    "setupClearConfirm": "再按一次清空"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -1833,7 +1983,12 @@ const messages = {
     "ruleTagDarkOff": "禁暗吃",
     "ruleOn": "开",
     "ruleOff": "关",
-    "pvpNatHint": "需保持联网；部分企业防火墙或对称型 NAT 可能阻挡 P2P 直连。"
+    "pvpNatHint": "需保持联网；部分企业防火墙或对称型 NAT 可能阻挡 P2P 直连。",
+    "bgThemeLabel": "页面与功能区护眼配色",
+    "bgThemeCustom": "自定义背景颜色",
+    "evalBasisNote": "胜率仅依公开盘面计算：对 Lv.1–5 会反映对手实力；对 Lv.6、双人或打谱则为客观搜索评估。",
+    "pvpResignConfirm": "再按一次确认认输",
+    "setupClearConfirm": "再按一次清空"
   },
   "ja": {
     "name": "日本語",
@@ -2019,7 +2174,12 @@ const messages = {
     "ruleTagDarkOff": "暗取り禁止",
     "ruleOn": "オン",
     "ruleOff": "オフ",
-    "pvpNatHint": "インターネット接続が必要です。厳しいファイアウォールや対称NATではP2P接続できない場合があります。"
+    "pvpNatHint": "インターネット接続が必要です。厳しいファイアウォールや対称NATではP2P接続できない場合があります。",
+    "bgThemeLabel": "背景とパネル配色",
+    "bgThemeCustom": "カスタム背景色",
+    "evalBasisNote": "Lv.1–5では相手レベルに応じた予想勝率、Lv.6・対人・棋譜では客観評価を表示します。",
+    "pvpResignConfirm": "もう一度押して投了",
+    "setupClearConfirm": "もう一度押して消去"
   },
   "ko": {
     "name": "한국어",
@@ -2205,7 +2365,12 @@ const messages = {
     "ruleTagDarkOff": "암포 금지",
     "ruleOn": "켜짐",
     "ruleOff": "꺼짐",
-    "pvpNatHint": "인터넷 연결이 필요합니다. 엄격한 방화벽이나 대칭 NAT 환경에서는 P2P 연결이 차단될 수 있습니다."
+    "pvpNatHint": "인터넷 연결이 필요합니다. 엄격한 방화벽이나 대칭 NAT 환경에서는 P2P 연결이 차단될 수 있습니다.",
+    "bgThemeLabel": "배경 및 패널 색상",
+    "bgThemeCustom": "사용자 지정 배경색",
+    "evalBasisNote": "Lv.1–5에서는 상대 수준을 반영한 예상 승률을, Lv.6·2인·연구에서는 객관적 평가를 표시합니다.",
+    "pvpResignConfirm": "다시 눌러 기권 확인",
+    "setupClearConfirm": "다시 눌러 비우기"
   },
   "es": {
     "name": "Español",
@@ -2391,7 +2556,12 @@ const messages = {
     "ruleTagDarkOff": "Sin ciega",
     "ruleOn": "Sí",
     "ruleOff": "No",
-    "pvpNatHint": "Requiere internet. Cortafuegos estrictos o NAT simétrico pueden bloquear P2P directo."
+    "pvpNatHint": "Requiere internet. Cortafuegos estrictos o NAT simétrico pueden bloquear P2P directo.",
+    "bgThemeLabel": "Fondo de página",
+    "bgThemeCustom": "Color de fondo personalizado",
+    "evalBasisNote": "Contra Nv.1–5 refleja el nivel del rival; en Nv.6, 2J o Estudio muestra evaluación objetiva.",
+    "pvpResignConfirm": "Pulsa otra vez para rendirte",
+    "setupClearConfirm": "Pulsa otra vez para limpiar"
   },
   "pt": {
     "name": "Português",
@@ -2577,7 +2747,12 @@ const messages = {
     "ruleTagDarkOff": "Sem cega",
     "ruleOn": "Ligado",
     "ruleOff": "Desligado",
-    "pvpNatHint": "Requer internet. Firewalls rígidos ou NAT simétrico podem bloquear P2P direto."
+    "pvpNatHint": "Requer internet. Firewalls rígidos ou NAT simétrico podem bloquear P2P direto.",
+    "bgThemeLabel": "Fundo da página",
+    "bgThemeCustom": "Cor de fundo personalizada",
+    "evalBasisNote": "Contra Nv.1–5 reflete o nível do oponente; em Nv.6, 2J ou Estudo exibe avaliação objetiva.",
+    "pvpResignConfirm": "Toque novamente para desistir",
+    "setupClearConfirm": "Toque novamente para limpar"
   },
   "fr": {
     "name": "Français",
@@ -2763,7 +2938,12 @@ const messages = {
     "ruleTagDarkOff": "Sans aveugle",
     "ruleOn": "Activé",
     "ruleOff": "Désactivé",
-    "pvpNatHint": "Connexion Internet requise. Un pare-feu strict ou un NAT symétrique peut bloquer le P2P direct."
+    "pvpNatHint": "Connexion Internet requise. Un pare-feu strict ou un NAT symétrique peut bloquer le P2P direct.",
+    "bgThemeLabel": "Arrière-plan de la page",
+    "bgThemeCustom": "Couleur de fond personnalisée",
+    "evalBasisNote": "Contre Niv.1–5 reflète la force de l’IA ; contre Niv.6, 2J ou Étude affiche une évaluation objective.",
+    "pvpResignConfirm": "Appuyez encore pour abandonner",
+    "setupClearConfirm": "Appuyez encore pour effacer"
   },
   "de": {
     "name": "Deutsch",
@@ -2949,7 +3129,12 @@ const messages = {
     "ruleTagDarkOff": "Kein Blind",
     "ruleOn": "Ein",
     "ruleOff": "Aus",
-    "pvpNatHint": "Internet erforderlich. Strenge Firewalls oder symmetrisches NAT können direktes P2P blockieren."
+    "pvpNatHint": "Internet erforderlich. Strenge Firewalls oder symmetrisches NAT können direktes P2P blockieren.",
+    "bgThemeLabel": "Seitenhintergrund",
+    "bgThemeCustom": "Eigene Hintergrundfarbe",
+    "evalBasisNote": "Gegen St.1–5 spiegelt die Rate die Gegnerstärke; sonst objektive Engine-Bewertung.",
+    "pvpResignConfirm": "Nochmal tippen zum Aufgeben",
+    "setupClearConfirm": "Nochmal tippen zum Leeren"
   },
   "it": {
     "name": "Italiano",
@@ -3135,7 +3320,12 @@ const messages = {
     "ruleTagDarkOff": "No cieca",
     "ruleOn": "Attivo",
     "ruleOff": "Disattivo",
-    "pvpNatHint": "Richiede Internet. Firewall restrittivi o NAT simmetrico possono bloccare il P2P diretto."
+    "pvpNatHint": "Richiede Internet. Firewall restrittivi o NAT simmetrico possono bloccare il P2P diretto.",
+    "bgThemeLabel": "Sfondo pagina",
+    "bgThemeCustom": "Colore di sfondo personalizzato",
+    "evalBasisNote": "Contro Lv.1–5 riflette la forza avversaria; contro Lv.6, 2G o Studio mostra valutazione oggettiva.",
+    "pvpResignConfirm": "Tocca ancora per arrenderti",
+    "setupClearConfirm": "Tocca ancora per svuotare"
   },
   "ru": {
     "name": "Русский",
@@ -3321,7 +3511,12 @@ const messages = {
     "ruleTagDarkOff": "Без слепого",
     "ruleOn": "Вкл",
     "ruleOff": "Выкл",
-    "pvpNatHint": "Требуется интернет. Строгий брандмауэр или симметричный NAT могут блокировать прямое P2P."
+    "pvpNatHint": "Требуется интернет. Строгий брандмауэр или симметричный NAT могут блокировать прямое P2P.",
+    "bgThemeLabel": "Фон страницы",
+    "bgThemeCustom": "Свой цвет фона",
+    "evalBasisNote": "Против Ур.1–5 учитывает силу соперника; иначе объективный расчёт движка.",
+    "pvpResignConfirm": "Нажмите ещё раз для сдачи",
+    "setupClearConfirm": "Нажмите ещё раз для очистки"
   },
   "tr": {
     "name": "Türkçe",
@@ -3507,7 +3702,12 @@ const messages = {
     "ruleTagDarkOff": "Kör yok",
     "ruleOn": "Açık",
     "ruleOff": "Kapalı",
-    "pvpNatHint": "İnternet gerekir. Katı güvenlik duvarları veya simetrik NAT doğrudan P2P bağlantısını engelleyebilir."
+    "pvpNatHint": "İnternet gerekir. Katı güvenlik duvarları veya simetrik NAT doğrudan P2P bağlantısını engelleyebilir.",
+    "bgThemeLabel": "Sayfa arka planı",
+    "bgThemeCustom": "Özel arka plan rengi",
+    "evalBasisNote": "Sv.1–5’e karşı rakip gücünü yansıtır; Sv.6, 2K veya Çalışma’da nesnel değerlendirmedir.",
+    "pvpResignConfirm": "Çekilmek için tekrar dokun",
+    "setupClearConfirm": "Temizlemek için tekrar dokun"
   },
   "ar": {
     "name": "العربية",
@@ -3693,7 +3893,12 @@ const messages = {
     "ruleTagDarkOff": "بلا أعمى",
     "ruleOn": "تشغيل",
     "ruleOff": "إيقاف",
-    "pvpNatHint": "يتطلب اتصالاً بالإنترنت. قد تمنع جدران الحماية الصارمة أو NAT المتماثل اتصال P2P المباشر."
+    "pvpNatHint": "يتطلب اتصالاً بالإنترنت. قد تمنع جدران الحماية الصارمة أو NAT المتماثل اتصال P2P المباشر.",
+    "bgThemeLabel": "خلفية الصفحة",
+    "bgThemeCustom": "لون خلفية مخصص",
+    "evalBasisNote": "ضد المستوى 1–5 تعكس النسبة قوة الخصم؛ وفي المستوى 6 أو اللعب الثنائي أو الدراسة تكون موضوعية.",
+    "pvpResignConfirm": "اضغط مجددًا للاستسلام",
+    "setupClearConfirm": "اضغط مجددًا للمسح"
   },
   "hi": {
     "name": "हिन्दी",
@@ -3879,7 +4084,12 @@ const messages = {
     "ruleTagDarkOff": "अंधा बंद",
     "ruleOn": "चालू",
     "ruleOff": "बंद",
-    "pvpNatHint": "इंटरनेट आवश्यक है। सख्त फ़ायरवॉल या सिमेट्रिक NAT सीधे P2P को रोक सकता है।"
+    "pvpNatHint": "इंटरनेट आवश्यक है। सख्त फ़ायरवॉल या सिमेट्रिक NAT सीधे P2P को रोक सकता है।",
+    "bgThemeLabel": "पृष्ठभूमि रंग",
+    "bgThemeCustom": "कस्टम पृष्ठभूमि रंग",
+    "evalBasisNote": "Lv.1–5 में प्रतिद्वंद्वी स्तर के अनुसार जीत की संभावना; Lv.6, 2P या अभ्यास में निष्पक्ष मूल्यांकन।",
+    "pvpResignConfirm": "हार मानने के लिए फिर दबाएँ",
+    "setupClearConfirm": "साफ़ करने के लिए फिर दबाएँ"
   },
   "bn": {
     "name": "বাংলা",
@@ -4065,7 +4275,12 @@ const messages = {
     "ruleTagDarkOff": "অন্ধ বন্ধ",
     "ruleOn": "চালু",
     "ruleOff": "বন্ধ",
-    "pvpNatHint": "ইন্টারনেট প্রয়োজন। কঠোর ফায়ারওয়াল বা সিমেট্রিক NAT সরাসরি P2P ব্লক করতে পারে।"
+    "pvpNatHint": "ইন্টারনেট প্রয়োজন। কঠোর ফায়ারওয়াল বা সিমেট্রিক NAT সরাসরি P2P ব্লক করতে পারে।",
+    "bgThemeLabel": "পৃষ্ঠার পটভূমি",
+    "bgThemeCustom": "কাস্টম পটভূমির রঙ",
+    "evalBasisNote": "Lv.1–5-এ প্রতিপক্ষের শক্তি ধরা হয়; Lv.6, 2P বা স্টাডিতে নিরপেক্ষ মূল্যায়ন।",
+    "pvpResignConfirm": "হার মানতে আবার চাপুন",
+    "setupClearConfirm": "মুছতে আবার চাপুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -4251,7 +4466,12 @@ const messages = {
     "ruleTagDarkOff": "Tanpa buta",
     "ruleOn": "Aktif",
     "ruleOff": "Nonaktif",
-    "pvpNatHint": "Memerlukan internet. Firewall ketat atau NAT simetris dapat memblokir P2P langsung."
+    "pvpNatHint": "Memerlukan internet. Firewall ketat atau NAT simetris dapat memblokir P2P langsung.",
+    "bgThemeLabel": "Latar halaman",
+    "bgThemeCustom": "Warna latar kustom",
+    "evalBasisNote": "Melawan Lv.1–5 mencerminkan kekuatan lawan; pada Lv.6, 2P, atau Studi menampilkan evaluasi objektif.",
+    "pvpResignConfirm": "Ketuk lagi untuk menyerah",
+    "setupClearConfirm": "Ketuk lagi untuk mengosongkan"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -4437,7 +4657,12 @@ const messages = {
     "ruleTagDarkOff": "Cấm ăn úp",
     "ruleOn": "Bật",
     "ruleOff": "Tắt",
-    "pvpNatHint": "Cần kết nối mạng. Tường lửa nghiêm ngặt hoặc NAT đối xứng có thể chặn P2P trực tiếp."
+    "pvpNatHint": "Cần kết nối mạng. Tường lửa nghiêm ngặt hoặc NAT đối xứng có thể chặn P2P trực tiếp.",
+    "bgThemeLabel": "Màu nền trang",
+    "bgThemeCustom": "Màu nền tùy chỉnh",
+    "evalBasisNote": "Đấu Lv.1–5 phản ánh sức đối thủ; đấu Lv.6, 2 người hoặc Học là đánh giá khách quan.",
+    "pvpResignConfirm": "Chạm lại để xin thua",
+    "setupClearConfirm": "Chạm lại để xóa bàn"
   },
   "th": {
     "name": "ไทย",
@@ -4623,7 +4848,12 @@ const messages = {
     "ruleTagDarkOff": "ห้ามกินคว่ำ",
     "ruleOn": "เปิด",
     "ruleOff": "ปิด",
-    "pvpNatHint": "ต้องเชื่อมต่ออินเทอร์เน็ต ไฟร์วอลล์ที่เข้มงวดหรือ NAT แบบสมมาตรอาจบล็อกการเชื่อมต่อ P2P โดยตรง"
+    "pvpNatHint": "ต้องเชื่อมต่ออินเทอร์เน็ต ไฟร์วอลล์ที่เข้มงวดหรือ NAT แบบสมมาตรอาจบล็อกการเชื่อมต่อ P2P โดยตรง",
+    "bgThemeLabel": "สีพื้นหลังหน้า",
+    "bgThemeCustom": "สีพื้นหลังกำหนดเอง",
+    "evalBasisNote": "เมื่อเจอ Lv.1–5 จะสะท้อนระดับคู่แข่ง ส่วน Lv.6, 2 คน หรือศึกษาจะเป็นการประเมินแบบเป็นกลาง",
+    "pvpResignConfirm": "แตะอีกครั้งเพื่อยอมแพ้",
+    "setupClearConfirm": "แตะอีกครั้งเพื่อล้างกระดาน"
   }
 };
 
@@ -6821,7 +7051,7 @@ const DarkChessClassics = (() => {
 
   function localized(obj, lang) {
     if (!obj) return '';
-    return obj[lang] || obj['zh-TW'] || obj.en || '';
+    return obj[lang] || obj.en || obj['zh-TW'] || '';
   }
 
   return { ITEMS, localized };
@@ -8572,6 +8802,8 @@ if (typeof module !== 'undefined' && module.exports) {
     level: DarkChessConfig.defaultLevel,
     evalStrength: 'std',
     theme: 'warm',
+    bgTheme: 'warm',
+    bgCustom: '#f4f1e8',
     assist: 'off',
     rules: {
       cannonChain: false,
@@ -8594,6 +8826,7 @@ if (typeof module !== 'undefined' && module.exports) {
   function sanitizePrefs(raw) {
     const obj = raw && typeof raw === 'object' ? raw : {};
     const validThemes = new Set(['warm', 'wood', 'green']);
+    const validBgThemes = new Set(['warm', 'parchment', 'sage', 'slate', 'walnut', 'charcoal', 'custom']);
     const validStrengths = new Set(['fast', 'std', 'deep']);
     const validAssists = new Set(['off', 'both', 'red', 'black']);
     const lv = Number(obj.level);
@@ -8603,6 +8836,8 @@ if (typeof module !== 'undefined' && module.exports) {
       level: Number.isFinite(lv) ? Math.max(1, Math.min(6, Math.round(lv))) : DarkChessConfig.defaultLevel,
       evalStrength: validStrengths.has(obj.evalStrength) ? obj.evalStrength : 'std',
       theme: validThemes.has(obj.theme) ? obj.theme : 'warm',
+      bgTheme: validBgThemes.has(obj.bgTheme) ? obj.bgTheme : 'warm',
+      bgCustom: typeof obj.bgCustom === 'string' && /^#[0-9a-f]{6}$/i.test(obj.bgCustom) ? obj.bgCustom : '#f4f1e8',
       assist: validAssists.has(obj.assist) ? obj.assist : 'off',
       rules: E.normalizeRules(obj.rules)
     };
@@ -8653,6 +8888,8 @@ if (typeof module !== 'undefined' && module.exports) {
     else if (k === 'level') prefs.level = Number(v) || DarkChessConfig.defaultLevel;
     else if (k === 'evalStrength') prefs.evalStrength = v;
     else if (k === 'theme') prefs.theme = v;
+    else if (k === 'bgTheme') prefs.bgTheme = v;
+    else if (k === 'bgCustom') prefs.bgCustom = v;
     else if (k === 'assist') prefs.assist = v;
     else if (k === 'rules') prefs.rules = E.normalizeRules(v);
     persistPrefs();
@@ -8683,6 +8920,92 @@ if (typeof module !== 'undefined' && module.exports) {
   let aiTimer = null;
   let newGameArmed = false;
   let newGameArmTimer = null;
+  let resignArmed = false;
+  let resignArmTimer = null;
+  let setupClearArmed = false;
+  let setupClearArmTimer = null;
+  let evalBeforeGuess = false;
+
+  // R163 eye-care background presets & WCAG luminance derivation
+  const BG_PRESETS = {
+    warm: { bg: '#f4f1e8', surface: '#fbf9f3', surfaceAlt: '#ece6d8', btn: '#fbf9f3', active: '#ece6d8', inputBg: '#ffffff', ink: '#2c2a26', muted: '#5c554b', line: '#d8d1c2', accent: '#38574a', accentInk: '#ffffff', red: '#b02420', blackInk: '#1e2421', danger: '#a6342c', dark: false },
+    parchment: { bg: '#dfd9cb', surface: '#e8e2d5', surfaceAlt: '#d5cebe', btn: '#dcd5c6', active: '#cec6b5', inputBg: '#f3efe5', ink: '#27231e', muted: '#524b41', line: '#c4bba8', accent: '#355245', accentInk: '#ffffff', red: '#a82622', blackInk: '#1e2421', danger: '#a02e26', dark: false },
+    sage: { bg: '#d3dfd4', surface: '#dfe9e0', surfaceAlt: '#c8d6c9', btn: '#cedbcf', active: '#bfcebf', inputBg: '#edf4ee', ink: '#1e2820', muted: '#465448', line: '#b4c6b6', accent: '#2c5540', accentInk: '#ffffff', red: '#a42622', blackInk: '#1c241e', danger: '#9e2e26', dark: false },
+    slate: { bg: '#d4dce3', surface: '#e0e7ed', surfaceAlt: '#c8d2dc', btn: '#d1dae2', active: '#c0cbd6', inputBg: '#edf2f6', ink: '#1d252d', muted: '#47535f', line: '#b2beca', accent: '#2b4f6e', accentInk: '#ffffff', red: '#a42622', blackInk: '#1d252d', danger: '#9e2e26', dark: false },
+    walnut: { bg: '#231f1b', surface: '#2e2923', surfaceAlt: '#3a332b', btn: '#3a332b', active: '#473e34', inputBg: '#25201c', ink: '#f3ece0', muted: '#c2b6a3', line: '#4d443a', accent: '#7da68d', accentInk: '#141c17', red: '#ff8c82', blackInk: '#e8e4dc', danger: '#b84238', dark: true },
+    charcoal: { bg: '#161918', surface: '#202523', surfaceAlt: '#2a312e', btn: '#2a312e', active: '#353e3a', inputBg: '#191d1b', ink: '#eef1ed', muted: '#b1bbb5', line: '#3b4440', accent: '#7bb396', accentInk: '#111814', red: '#ff8c82', blackInk: '#e8ecea', danger: '#b84238', dark: true }
+  };
+
+  function hexToRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHex(r, g, b) {
+    const c = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+    return '#' + c(r) + c(g) + c(b);
+  }
+  function relLum([r, g, b]) {
+    const f = c => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function deriveCustomPalette(hex) {
+    const rgb = hexToRgb(hex) || [244, 241, 232];
+    const dark = relLum(rgb) < 0.32;
+    const sh = d => rgbToHex(rgb[0] + d, rgb[1] + d, rgb[2] + d);
+    return {
+      bg: rgbToHex(...rgb),
+      surface: sh(dark ? 14 : 11),
+      surfaceAlt: sh(dark ? 26 : -14),
+      btn: sh(dark ? 26 : -10),
+      active: sh(dark ? 38 : -24),
+      inputBg: sh(dark ? 6 : 18),
+      ink: dark ? '#f2f0eb' : '#1f1d1a',
+      muted: dark ? '#c2beb5' : '#4a4640',
+      line: sh(dark ? 44 : -32),
+      accent: dark ? '#7cb396' : '#2f5242',
+      accentInk: dark ? '#101814' : '#ffffff',
+      red: dark ? '#ff8c82' : '#a82622',
+      blackInk: dark ? '#e8e4dc' : '#1e2421',
+      danger: dark ? '#b84238' : '#a6342c',
+      dark
+    };
+  }
+  function applyBgTheme(themeKey, customHex) {
+    const p = themeKey === 'custom' ? deriveCustomPalette(customHex) : (BG_PRESETS[themeKey] || BG_PRESETS.warm);
+    const rs = document.documentElement.style;
+    rs.setProperty('--bg', p.bg);
+    rs.setProperty('--surface', p.surface);
+    rs.setProperty('--surface-alt', p.surfaceAlt);
+    rs.setProperty('--btn', p.btn);
+    rs.setProperty('--btn-active', p.active);
+    rs.setProperty('--input-bg', p.inputBg);
+    rs.setProperty('--ink', p.ink);
+    rs.setProperty('--ink-soft', p.muted);
+    rs.setProperty('--line', p.line);
+    rs.setProperty('--border', p.line);
+    rs.setProperty('--accent', p.accent);
+    rs.setProperty('--accent-hover', p.accent);
+    rs.setProperty('--accent-ink', p.accentInk);
+    rs.setProperty('--red', p.red);
+    rs.setProperty('--black-ink', p.blackInk);
+    rs.setProperty('--danger', p.danger);
+    rs.setProperty('--banner-bg', p.dark ? '#3d301d' : '#f2e8cf');
+    rs.setProperty('--banner-border', p.dark ? '#695232' : '#c9b583');
+    rs.setProperty('--error-bg', p.dark ? '#422624' : '#fbf3f1');
+    rs.setProperty('--error-border', p.dark ? '#8a433d' : '#c97f78');
+    rs.setProperty('--error-ink', p.dark ? '#f7d6d2' : '#5c1b16');
+    rs.setProperty('--selected-bg', p.dark ? '#2d4539' : '#e4ede8');
+    document.body.dataset.bgDark = p.dark ? '1' : '0';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', p.bg);
+    for (const sw of document.querySelectorAll('.bg-swatch')) {
+      sw.setAttribute('aria-checked', sw.dataset.bgTheme === themeKey ? 'true' : 'false');
+    }
+    const picker = $('bgColorPicker');
+    if (picker) picker.value = themeKey === 'custom' && /^#[0-9a-f]{6}$/i.test(customHex || '') ? customHex : p.bg;
+  }
 
   // Study mode state
   let studyItem = null;
@@ -8728,6 +9051,8 @@ if (typeof module !== 'undefined' && module.exports) {
     pvpDeclineBtn: $('pvpDeclineBtn'),
     boardWrap: $('boardWrap'),
     boardSvg: $('boardSvg'),
+    evalBar: $('evalBar'),
+    evalBarEdgeFill: $('evalBarEdgeFill'),
     poolBar: $('poolBar'),
     studyBar: $('studyBar'),
     studyItemTitle: $('studyItemTitle'),
@@ -8833,7 +9158,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
   // ---------------- Localization ----------------
   function t(key) {
-    return (messages[activeLang] && messages[activeLang][key]) || messages.en[key] || key;
+    return (messages[activeLang] && messages[activeLang][key]) || (messages.en && messages.en[key]) || '';
   }
 
   function resolveLang() {
@@ -9206,7 +9531,11 @@ if (typeof module !== 'undefined' && module.exports) {
         }
       }
 
-      g.addEventListener('click', () => onSquareClick(i));
+      g.addEventListener('click', () => {
+        if (suppressClickAfterDrag) return;
+        onSquareClick(i);
+      });
+      g.addEventListener('pointerdown', ev => startPieceDrag(ev, i, pub, legal));
       svg.appendChild(g);
     }
 
@@ -9313,7 +9642,7 @@ if (typeof module !== 'undefined' && module.exports) {
     el.pvpActionBar.hidden = mode !== 'online';
     el.studyBar.hidden = mode !== 'study';
     el.setupBar.hidden = mode !== 'setup';
-    if (mode === 'setup' || mode === 'spectate') el.evalPanel.hidden = true;
+    if (mode === 'setup' || mode === 'spectate') { el.evalPanel.hidden = true; if (el.evalBar) el.evalBar.hidden = true; }
 
     el.undoBtn.disabled = mode === 'setup' || mode === 'spectate' || mode === 'study' || state.history.length === 0;
     el.redoBtn.disabled = mode === 'setup' || mode === 'spectate' || mode === 'study' || mode === 'online' || state.redoStack.length === 0;
@@ -9370,10 +9699,12 @@ if (typeof module !== 'undefined' && module.exports) {
     const pub = E.getPublicState(st);
     if (st.status !== 'playing') {
       el.evalPanel.hidden = true;
+      if (el.evalBar) el.evalBar.hidden = true;
       return;
     }
     el.evalPanel.hidden = false;
     el.evalSummary.textContent = t('evalThinking');
+    if (el.evalBar) el.evalBar.hidden = false;
 
     // In 2P online mode, enforce assist consent setting
     if (mode === 'online') {
@@ -9382,6 +9713,7 @@ if (typeof module !== 'undefined' && module.exports) {
         (assistMode === 'black' && pvpMyColor === 'b');
       if (!allowed) {
         el.evalPanel.hidden = true;
+        if (el.evalBar) el.evalBar.hidden = true;
         return;
       }
     }
@@ -9391,6 +9723,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
     const pct = Math.round(lastEval.winProbRed * 100);
     el.evalBarFill.style.width = pct + '%';
+    if (el.evalBarEdgeFill) el.evalBarEdgeFill.style.width = pct + '%';
     el.evalSummary.textContent = t('evalWinRed') + ' ' + pct + '%';
 
     if (lastEval.exact && lastEval.matePly !== null) {
@@ -9413,6 +9746,94 @@ if (typeof module !== 'undefined' && module.exports) {
     }).join('  ·  ');
 
     renderBoard();
+  }
+
+  // ---------------- Pointer Drag-and-Drop (touch-offset anti-occlusion) ----------------
+  let dragState = null;
+  let suppressClickAfterDrag = false;
+  function clientToSvg(clientX, clientY) {
+    const rect = el.boardSvg.getBoundingClientRect();
+    if (!rect.width || !rect.height) return { x: 0, y: 0 };
+    return {
+      x: (clientX - rect.left) * (680 / rect.width),
+      y: (clientY - rect.top) * (360 / rect.height)
+    };
+  }
+  function sqFromSvgPoint(pt) {
+    const c = Math.floor((pt.x - 20) / 80);
+    const r = Math.floor((pt.y - 20) / 80);
+    if (r < 0 || r >= 4 || c < 0 || c >= 8) return -1;
+    return r * 8 + c;
+  }
+  function startPieceDrag(ev, sq, pub, legal) {
+    if (ev.button && ev.button !== 0) return;
+    if (mode === 'setup' || mode === 'spectate' || mode === 'study') return;
+    const p = pub.publicBoard[sq];
+    if (p === 0 || p === E.HIDDEN_MARK) return;
+    const st = displayedState();
+    if (st.status !== 'playing' || E.colorOf(p) !== st.turn) return;
+    if (mode === 'solo' && !isViewingHistory() && humanColor && st.turn !== humanColor) return;
+    if (mode === 'online' && pvpMyColor && st.turn !== pvpMyColor) return;
+    if (!legal.some(m => m.from === sq && m.type !== 'flip' && m.type !== 'end_chain')) return;
+
+    const pt = clientToSvg(ev.clientX, ev.clientY);
+    dragState = {
+      sq,
+      piece: p,
+      pointerId: ev.pointerId,
+      isTouch: ev.pointerType === 'touch',
+      startX: ev.clientX,
+      startY: ev.clientY,
+      moved: false,
+      ghost: null,
+      legal
+    };
+    const onMove = me => {
+      if (!dragState || me.pointerId !== dragState.pointerId) return;
+      const dist = Math.hypot(me.clientX - dragState.startX, me.clientY - dragState.startY);
+      if (!dragState.moved && dist < 8) return;
+      if (!dragState.moved) {
+        dragState.moved = true;
+        selectedSq = dragState.sq;
+        const g = svgEl('g', { 'pointer-events': 'none', opacity: 0.94 });
+        const isRed = dragState.piece > 0;
+        const ink = isRed ? '#b02420' : '#1b211e';
+        g.appendChild(svgEl('circle', { cx: 0, cy: 3, r: 34, fill: 'rgba(0,0,0,0.28)' }));
+        g.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 34, fill: 'url(#dcPieceFace)', stroke: '#ae8e5b', 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 27, fill: 'none', stroke: ink, 'stroke-width': 1.8 }));
+        const lbl = svgEl('text', { x: 0, y: 11, 'text-anchor': 'middle', 'font-size': 30, fill: ink, 'font-weight': 700 });
+        lbl.textContent = E.pieceLabel(dragState.piece);
+        g.appendChild(lbl);
+        el.boardSvg.appendChild(g);
+        dragState.ghost = g;
+      }
+      const curPt = clientToSvg(me.clientX, me.clientY);
+      const liftY = dragState.isTouch ? 30 : 0;
+      dragState.ghost.setAttribute('transform', 'translate(' + curPt.x.toFixed(1) + ',' + (curPt.y - liftY).toFixed(1) + ')');
+    };
+    const cleanup = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', cleanup);
+      if (dragState && dragState.ghost) dragState.ghost.remove();
+      dragState = null;
+    };
+    const onUp = ue => {
+      if (!dragState || ue.pointerId !== dragState.pointerId) return;
+      const d = dragState;
+      cleanup();
+      if (!d.moved) return;
+      suppressClickAfterDrag = true;
+      setTimeout(() => { suppressClickAfterDrag = false; }, 60);
+      const endPt = clientToSvg(ue.clientX, ue.clientY - (d.isTouch ? 30 : 0));
+      const targetSq = sqFromSvgPoint(endPt);
+      const m = targetSq >= 0 ? d.legal.find(x => x.from === d.sq && x.to === targetSq && x.type !== 'flip' && x.type !== 'end_chain') : null;
+      if (m) commitMove(m, false);
+      else renderBoard();
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', cleanup);
   }
 
   // ---------------- Gameplay Interaction ----------------
@@ -9903,7 +10324,7 @@ if (typeof module !== 'undefined' && module.exports) {
   }
 
   function wireEvents() {
-    const ver = typeof RELEASE !== 'undefined' ? RELEASE : 'v003';
+    const ver = typeof RELEASE !== 'undefined' ? RELEASE : 'v004';
     el.version.textContent = ver;
     const offlineLink = $('offline');
     if (offlineLink) offlineLink.setAttribute('download', DarkChessConfig.downloadPrefix + '-' + ver + '.html');
@@ -9913,6 +10334,21 @@ if (typeof module !== 'undefined' && module.exports) {
     el.optAssistMode.value = assistMode;
     el.optTheme.value = theme;
     el.evalStrengthSelect.value = evalStrength;
+    applyBgTheme(prefs.bgTheme, prefs.bgCustom);
+    for (const sw of document.querySelectorAll('.bg-swatch')) {
+      sw.addEventListener('click', () => {
+        savePref('bgTheme', sw.dataset.bgTheme);
+        applyBgTheme(prefs.bgTheme, prefs.bgCustom);
+      });
+    }
+    const bgPicker = $('bgColorPicker');
+    if (bgPicker) {
+      bgPicker.addEventListener('input', () => {
+        savePref('bgTheme', 'custom');
+        savePref('bgCustom', bgPicker.value);
+        applyBgTheme('custom', prefs.bgCustom);
+      });
+    }
 
     // Error rescue bar actions
     if (el.errorReloadBtn) el.errorReloadBtn.addEventListener('click', () => {
@@ -10057,11 +10493,16 @@ if (typeof module !== 'undefined' && module.exports) {
     });
 
     el.evalBtn.addEventListener('click', () => {
-      if (mode === 'setup' || mode === 'spectate') return;
+      if (mode === 'setup' || mode === 'spectate' || (mode === 'study' && studyGuessMode)) return;
       evalActive = !evalActive;
       syncEvalButton();
       if (evalActive) runEvaluation();
-      else { el.evalPanel.hidden = true; lastEval = null; renderBoard(); }
+      else {
+        el.evalPanel.hidden = true;
+        if (el.evalBar) el.evalBar.hidden = true;
+        lastEval = null;
+        renderBoard();
+      }
     });
 
     el.evalStrengthSelect.addEventListener('change', () => {
@@ -10156,18 +10597,54 @@ if (typeof module !== 'undefined' && module.exports) {
     el.studyGuessBtn.addEventListener('click', () => {
       studyGuessMode = !studyGuessMode;
       el.studyGuessBtn.classList.toggle('primary-btn', studyGuessMode);
+      if (studyGuessMode) {
+        evalBeforeGuess = evalActive;
+        evalActive = false;
+        lastEval = null;
+        el.evalPanel.hidden = true;
+        if (el.evalBar) el.evalBar.hidden = true;
+        syncEvalButton();
+        renderBoard();
+      } else if (evalBeforeGuess) {
+        evalActive = true;
+        evalBeforeGuess = false;
+        syncEvalButton();
+        runEvaluation();
+      }
     });
     el.studyTakeoverBtn.addEventListener('click', () => {
       stopStudyAuto();
       savedStudyContext = { item: studyItem, states: studyStates, step: studyStep };
+      if (studyGuessMode) {
+        studyGuessMode = false;
+        el.studyGuessBtn.classList.remove('primary-btn');
+        if (evalBeforeGuess) { evalActive = true; evalBeforeGuess = false; }
+      }
       state = E.cloneState(studyStates[studyStep]);
       mode = 'solo';
       humanColor = state.turn || 'r';
       renderAll();
+      if (evalActive) runEvaluation();
     });
 
     // Setup controls
     el.setupClearBtn.addEventListener('click', () => {
+      if (!setupClearArmed) {
+        setupClearArmed = true;
+        el.setupClearBtn.classList.add('confirm-danger');
+        el.setupClearBtn.textContent = t('setupClearConfirm');
+        if (setupClearArmTimer) clearTimeout(setupClearArmTimer);
+        setupClearArmTimer = setTimeout(() => {
+          setupClearArmed = false;
+          el.setupClearBtn.classList.remove('confirm-danger');
+          el.setupClearBtn.textContent = t('setupClear');
+        }, 3000);
+        return;
+      }
+      setupClearArmed = false;
+      if (setupClearArmTimer) { clearTimeout(setupClearArmTimer); setupClearArmTimer = null; }
+      el.setupClearBtn.classList.remove('confirm-danger');
+      el.setupClearBtn.textContent = t('setupClear');
       setupBoard.fill(0);
       setupHidden.fill(0);
       renderAll();
@@ -10241,6 +10718,22 @@ if (typeof module !== 'undefined' && module.exports) {
       if (pvpSession) pvpSession.send({ type: 'dc_req', kind: 'draw' });
     });
     el.pvpResignBtn.addEventListener('click', () => {
+      if (!resignArmed) {
+        resignArmed = true;
+        el.pvpResignBtn.classList.add('confirm-danger');
+        el.pvpResignBtn.textContent = t('pvpResignConfirm');
+        if (resignArmTimer) clearTimeout(resignArmTimer);
+        resignArmTimer = setTimeout(() => {
+          resignArmed = false;
+          el.pvpResignBtn.classList.remove('confirm-danger');
+          el.pvpResignBtn.textContent = t('pvpResign');
+        }, 3000);
+        return;
+      }
+      resignArmed = false;
+      if (resignArmTimer) { clearTimeout(resignArmTimer); resignArmTimer = null; }
+      el.pvpResignBtn.classList.remove('confirm-danger');
+      el.pvpResignBtn.textContent = t('pvpResign');
       if (pvpSession) pvpSession.send({ type: 'dc_resign' });
       E.resign(state, pvpMyColor || state.turn || 'r');
       renderAll();

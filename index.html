@@ -89,6 +89,9 @@
     <div class="workspace">
       <section class="board-column" aria-label="Dark Chess Board">
         <div id="boardWrap" class="board-wrap theme-warm">
+          <div id="evalBar" class="eval-bar" hidden aria-hidden="true">
+            <div id="evalBarEdgeFill" class="eval-bar-edge-fill"></div>
+          </div>
           <svg id="boardSvg" viewBox="0 0 680 360" role="application" aria-label="Taiwan Dark Chess 4x8 board"></svg>
         </div>
 
@@ -192,6 +195,69 @@
       </aside>
     </div>
   </main>
+
+  <!-- Help Dialog (first dialog per R168 & webapp-kit compliant) -->
+  <dialog id="helpDialog" class="modal-dialog" aria-labelledby="guide">
+    <header class="modal-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button type="button" class="icon-close" data-close="helpDialog" aria-label="Close">×</button>
+    </header>
+    <div class="modal-body help-body">
+      <label class="setting-row help-lang-row">
+        <span data-text="language">Language</span>
+        <select id="language" aria-label="Language"></select>
+      </label>
+      <div class="setting-row pref-row-stack">
+        <span data-text="bgThemeLabel">Page background</span>
+        <div class="bg-theme-controls">
+          <div id="bgThemeSwatches" class="bg-swatches" role="radiogroup" aria-label="Page background">
+            <button type="button" class="bg-swatch" data-bg-theme="warm" style="background:#f4f1e8" aria-label="Warm ivory"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="parchment" style="background:#dfd9cb" aria-label="Parchment"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="sage" style="background:#d3dfd4" aria-label="Sage green"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="slate" style="background:#d4dce3" aria-label="Mist blue"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="walnut" style="background:#231f1b" aria-label="Study dark wood"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="charcoal" style="background:#161918" aria-label="Midnight charcoal"></button>
+          </div>
+          <label class="bg-custom-label">
+            <input id="bgColorPicker" type="color" value="#f4f1e8" aria-label="Custom background color">
+          </label>
+        </div>
+      </div>
+      <p class="eval-basis-note" data-text="evalBasisNote"></p>
+      <hr>
+      <p id="helpRulesText"></p>
+      <p id="helpEvalText"></p>
+      <p id="helpP2pText"></p>
+
+      <hr>
+      <p data-text="installApple"></p>
+      <p data-text="installAndroid"></p>
+
+      <!-- web:install -->
+      <div class="update-box">
+        <button id="update" type="button" hidden data-text="checkUpdate">Check for updates and install</button>
+        <p data-text="browserUpdates"></p>
+        <p id="updateStatus" aria-live="polite"></p>
+        <a id="offline" href="./offline.html" download="dark-chess-v004.html" data-text="download">Download offline HTML</a>
+        <p data-text="downloadHelp"></p>
+      </div>
+      <details id="versions">
+        <summary><span data-text="pastTitle">Version history</span> (<span id="activeVersion" dir="ltr"></span>)</summary>
+        <p data-text="pastHint"></p>
+        <p id="versionNotice" hidden></p>
+        <ul id="pastVersions"></ul>
+        <button id="allVersions" type="button" hidden data-text="pastAll"></button>
+      </details>
+      <!-- /web:install -->
+
+      <hr>
+      <p data-text="author"></p>
+      <footer class="help-footer">
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+        <a href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">Other apps</a>
+      </footer>
+    </div>
+  </dialog>
 
   <!-- Modes & Rules Dialog -->
   <dialog id="modeDialog" class="modal-dialog">
@@ -332,52 +398,6 @@
         <button id="shareCopySpectateBtn" type="button" hidden data-text="shareCopySpectate"></button>
       </div>
       <input id="shareUrlBox" type="text" readonly dir="ltr" class="share-url-box" hidden aria-label="Share URL">
-    </div>
-  </dialog>
-
-  <!-- Help Dialog (webapp-kit compliant) -->
-  <dialog id="helpDialog" class="modal-dialog" aria-labelledby="guide">
-    <header class="modal-head">
-      <h2 id="guide" data-text="help">Help</h2>
-      <button type="button" class="icon-close" data-close="helpDialog" aria-label="Close">×</button>
-    </header>
-    <div class="modal-body help-body">
-      <label class="setting-row help-lang-row">
-        <span data-text="language">Language</span>
-        <select id="language" aria-label="Language"></select>
-      </label>
-      <hr>
-      <p id="helpRulesText"></p>
-      <p id="helpEvalText"></p>
-      <p id="helpP2pText"></p>
-
-      <hr>
-      <p data-text="installApple"></p>
-      <p data-text="installAndroid"></p>
-
-      <!-- web:install -->
-      <div class="update-box">
-        <button id="update" type="button" hidden data-text="checkUpdate">Check for updates and install</button>
-        <p data-text="browserUpdates"></p>
-        <p id="updateStatus" aria-live="polite"></p>
-        <a id="offline" href="./offline.html" download="dark-chess-v003.html" data-text="download">Download offline HTML</a>
-        <p data-text="downloadHelp"></p>
-      </div>
-      <details id="versions">
-        <summary><span data-text="pastTitle">Version history</span> (<span id="activeVersion" dir="ltr"></span>)</summary>
-        <p data-text="pastHint"></p>
-        <p id="versionNotice" hidden></p>
-        <ul id="pastVersions"></ul>
-        <button id="allVersions" type="button" hidden data-text="pastAll"></button>
-      </details>
-      <!-- /web:install -->
-
-      <hr>
-      <p data-text="author"></p>
-      <footer class="help-footer">
-        <a href="./LICENSE" dir="ltr">MIT License</a>
-        <a href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">Other apps</a>
-      </footer>
     </div>
   </dialog>
 

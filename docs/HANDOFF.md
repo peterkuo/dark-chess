@@ -2,7 +2,14 @@
 
 > 家族共通規則與踩坑請見 [KNOWLEDGE-TWO-PLAYER.md](../../webapp-kit/docs/KNOWLEDGE-TWO-PLAYER.md) 與 [TWO-PLAYER-GAME-SPEC.md](../../webapp-kit/docs/TWO-PLAYER-GAME-SPEC.md)。
 
-## 目前狀態（v003 · 已依 REVIEW.md 完成 Top 3 與關鍵 Bug 修繕）
+## 目前狀態（v004 · Wave 2 對齊棋類 v2 憲法與 R163 護眼配色）
+- **v004 更新重點（2026-12-27）**：
+  - 補齊全域 `[hidden] { display: none !important; }`（R105）、`#helpDialog` 移為首個 `<dialog>`（R168）、`t(key)` 安全 fallback（R095）、`classics.js` `en` 優先 fallback（R123），`stability-lint` 達成 **0 error / 0 warn**。
+  - 新增 **R163 護眼背景與功能區配色**（6 組校準預設色票＋自訂 `<input type="color">`，WCAG 亮度自動推導 `--surface`/`--btn`/`--line`/`--ink`/`--red` 等並持久化於 `dark-chess:prefs`），深色模式同步轉暗並微降棋盤亮度（`brightness(0.93)`），補齊 18 語系翻譯。
+  - 新增 `#evalBar` 細長勝率條（不擠移棋盤 `0px`）、猜招自動暫停評估防洩題、`#boardSvg` Pointer 拖曳雙模式（觸控上偏 `30px` 防遮指）與 `pvpResignBtn` / `setupClearBtn` 3 秒二次確認（R099）；未改動 `engine.js` / `ai.js`。
+  - 重建 `offline.html`（`v004`），`verify.mjs`＋`tests/dark-chess.test.mjs` **25/25 PASS**、`stability-lint` **0 error / 0 warn**、`stability-smoke` **8/8 gates PASS**。
+
+## 前版狀態（v003 · 已依 REVIEW.md 完成 Top 3 與關鍵 Bug 修繕）
 - **專案路徑**：`C:\projects\webApp\dark-chess`
 - **授權**：MIT（純 JS 輕量版，無須大師版）
 - **版本**：`v003`（`v001` 已封存至 `history/v001.html` 並登錄於 `history/index.json`）
