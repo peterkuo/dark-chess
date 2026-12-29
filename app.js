@@ -1061,7 +1061,9 @@
     if (state.turn === null) return; // Human flips first unless swapped
     if (humanColor && state.turn === humanColor) return;
 
-    aiTimer = setTimeout(() => {
+    const scheduledGame = state;
+    const timer = aiTimer = setTimeout(() => {
+      if (aiTimer !== timer || state !== scheduledGame || mode !== 'solo' || isViewingHistory() || state.turn === null || state.turn === humanColor) return;
       aiTimer = null;
       if (mode !== 'solo' || state.status !== 'playing') return;
       const pub = E.getPublicState(state);
@@ -1322,6 +1324,7 @@
 
   function startPvpSession(role, code) {
     if (!PvP) return;
+    clearAiTimer();
     closePvp();
     pvpRole = role;
     pvpRoomCode = PvP.sanitizeRoomCode(code) || PvP.generateRoomCode();
@@ -1925,6 +1928,12 @@
     });
 
     // P2P controls
+    el.pvpDialog.addEventListener('close', () => {
+      if (mode === 'solo' && pvpSession && !pvpProto) {
+        closePvp();
+        maybeScheduleAi();
+      }
+    });
     el.pvpCreateBtn.addEventListener('click', () => { if (PvP) startPvpSession('host', PvP.generateRoomCode()); });
     el.pvpJoinBtn.addEventListener('click', () => { if (PvP) startPvpSession('guest', el.pvpCodeInput.value); });
     el.pvpSpectateBtn.addEventListener('click', () => { if (PvP) startPvpSession('spectator', el.pvpCodeInput.value); });
