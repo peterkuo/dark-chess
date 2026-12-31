@@ -190,7 +190,8 @@ const messages = {
     "bgThemeCustom": "Custom background color",
     "evalBasisNote": "Win rate uses public board info only. Against Lv.1–5 it reflects opponent strength; against Lv.6, 2P, or Study it shows objective search.",
     "pvpResignConfirm": "Tap again to resign",
-    "setupClearConfirm": "Tap again to clear"
+    "setupClearConfirm": "Tap again to clear",
+    "feedback": "Report issue / suggestion / wish"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -381,7 +382,8 @@ const messages = {
     "bgThemeCustom": "自訂背景顏色",
     "evalBasisNote": "勝率僅依公開盤面計算：對 Lv.1–5 會反映對手實力；對 Lv.6、雙人或打譜則為客觀搜尋評估。",
     "pvpResignConfirm": "再按一次確認認輸",
-    "setupClearConfirm": "再按一次清空"
+    "setupClearConfirm": "再按一次清空",
+    "feedback": "回報問題／建議／敲碗"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -572,7 +574,8 @@ const messages = {
     "bgThemeCustom": "自定义背景颜色",
     "evalBasisNote": "胜率仅依公开盘面计算：对 Lv.1–5 会反映对手实力；对 Lv.6、双人或打谱则为客观搜索评估。",
     "pvpResignConfirm": "再按一次确认认输",
-    "setupClearConfirm": "再按一次清空"
+    "setupClearConfirm": "再按一次清空",
+    "feedback": "反馈问题／建议／许愿"
   },
   "ja": {
     "name": "日本語",
@@ -763,7 +766,8 @@ const messages = {
     "bgThemeCustom": "カスタム背景色",
     "evalBasisNote": "Lv.1–5では相手レベルに応じた予想勝率、Lv.6・対人・棋譜では客観評価を表示します。",
     "pvpResignConfirm": "もう一度押して投了",
-    "setupClearConfirm": "もう一度押して消去"
+    "setupClearConfirm": "もう一度押して消去",
+    "feedback": "不具合報告・ご提案・リクエスト"
   },
   "ko": {
     "name": "한국어",
@@ -954,7 +958,8 @@ const messages = {
     "bgThemeCustom": "사용자 지정 배경색",
     "evalBasisNote": "Lv.1–5에서는 상대 수준을 반영한 예상 승률을, Lv.6·2인·연구에서는 객관적 평가를 표시합니다.",
     "pvpResignConfirm": "다시 눌러 기권 확인",
-    "setupClearConfirm": "다시 눌러 비우기"
+    "setupClearConfirm": "다시 눌러 비우기",
+    "feedback": "문제 신고 / 제안 / 새 앱 요청"
   },
   "es": {
     "name": "Español",
@@ -1145,7 +1150,8 @@ const messages = {
     "bgThemeCustom": "Color de fondo personalizado",
     "evalBasisNote": "Contra Nv.1–5 refleja el nivel del rival; en Nv.6, 2J o Estudio muestra evaluación objetiva.",
     "pvpResignConfirm": "Pulsa otra vez para rendirte",
-    "setupClearConfirm": "Pulsa otra vez para limpiar"
+    "setupClearConfirm": "Pulsa otra vez para limpiar",
+    "feedback": "Reportar problema / sugerencia / idea"
   },
   "pt": {
     "name": "Português",
@@ -1336,7 +1342,8 @@ const messages = {
     "bgThemeCustom": "Cor de fundo personalizada",
     "evalBasisNote": "Contra Nv.1–5 reflete o nível do oponente; em Nv.6, 2J ou Estudo exibe avaliação objetiva.",
     "pvpResignConfirm": "Toque novamente para desistir",
-    "setupClearConfirm": "Toque novamente para limpar"
+    "setupClearConfirm": "Toque novamente para limpar",
+    "feedback": "Relatar problema / sugestão / ideia"
   },
   "fr": {
     "name": "Français",
@@ -1527,7 +1534,8 @@ const messages = {
     "bgThemeCustom": "Couleur de fond personnalisée",
     "evalBasisNote": "Contre Niv.1–5 reflète la force de l’IA ; contre Niv.6, 2J ou Étude affiche une évaluation objective.",
     "pvpResignConfirm": "Appuyez encore pour abandonner",
-    "setupClearConfirm": "Appuyez encore pour effacer"
+    "setupClearConfirm": "Appuyez encore pour effacer",
+    "feedback": "Signaler un bug / suggestion / idée"
   },
   "de": {
     "name": "Deutsch",
@@ -1718,7 +1726,8 @@ const messages = {
     "bgThemeCustom": "Eigene Hintergrundfarbe",
     "evalBasisNote": "Gegen St.1–5 spiegelt die Rate die Gegnerstärke; sonst objektive Engine-Bewertung.",
     "pvpResignConfirm": "Nochmal tippen zum Aufgeben",
-    "setupClearConfirm": "Nochmal tippen zum Leeren"
+    "setupClearConfirm": "Nochmal tippen zum Leeren",
+    "feedback": "Problem melden / Vorschlag / Wunsch"
   },
   "it": {
     "name": "Italiano",
@@ -1909,7 +1918,8 @@ const messages = {
     "bgThemeCustom": "Colore di sfondo personalizzato",
     "evalBasisNote": "Contro Lv.1–5 riflette la forza avversaria; contro Lv.6, 2G o Studio mostra valutazione oggettiva.",
     "pvpResignConfirm": "Tocca ancora per arrenderti",
-    "setupClearConfirm": "Tocca ancora per svuotare"
+    "setupClearConfirm": "Tocca ancora per svuotare",
+    "feedback": "Segnala problema / suggerimento / idea"
   },
   "ru": {
     "name": "Русский",
@@ -2100,7 +2110,8 @@ const messages = {
     "bgThemeCustom": "Свой цвет фона",
     "evalBasisNote": "Против Ур.1–5 учитывает силу соперника; иначе объективный расчёт движка.",
     "pvpResignConfirm": "Нажмите ещё раз для сдачи",
-    "setupClearConfirm": "Нажмите ещё раз для очистки"
+    "setupClearConfirm": "Нажмите ещё раз для очистки",
+    "feedback": "Сообщить о проблеме / идея / пожелание"
   },
   "tr": {
     "name": "Türkçe",
@@ -2291,7 +2302,8 @@ const messages = {
     "bgThemeCustom": "Özel arka plan rengi",
     "evalBasisNote": "Sv.1–5’e karşı rakip gücünü yansıtır; Sv.6, 2K veya Çalışma’da nesnel değerlendirmedir.",
     "pvpResignConfirm": "Çekilmek için tekrar dokun",
-    "setupClearConfirm": "Temizlemek için tekrar dokun"
+    "setupClearConfirm": "Temizlemek için tekrar dokun",
+    "feedback": "Sorun bildir / öneri / yeni uygulama isteği"
   },
   "ar": {
     "name": "العربية",
@@ -2482,7 +2494,8 @@ const messages = {
     "bgThemeCustom": "لون خلفية مخصص",
     "evalBasisNote": "ضد المستوى 1–5 تعكس النسبة قوة الخصم؛ وفي المستوى 6 أو اللعب الثنائي أو الدراسة تكون موضوعية.",
     "pvpResignConfirm": "اضغط مجددًا للاستسلام",
-    "setupClearConfirm": "اضغط مجددًا للمسح"
+    "setupClearConfirm": "اضغط مجددًا للمسح",
+    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2673,7 +2686,8 @@ const messages = {
     "bgThemeCustom": "कस्टम पृष्ठभूमि रंग",
     "evalBasisNote": "Lv.1–5 में प्रतिद्वंद्वी स्तर के अनुसार जीत की संभावना; Lv.6, 2P या अभ्यास में निष्पक्ष मूल्यांकन।",
     "pvpResignConfirm": "हार मानने के लिए फिर दबाएँ",
-    "setupClearConfirm": "साफ़ करने के लिए फिर दबाएँ"
+    "setupClearConfirm": "साफ़ करने के लिए फिर दबाएँ",
+    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध"
   },
   "bn": {
     "name": "বাংলা",
@@ -2864,7 +2878,8 @@ const messages = {
     "bgThemeCustom": "কাস্টম পটভূমির রঙ",
     "evalBasisNote": "Lv.1–5-এ প্রতিপক্ষের শক্তি ধরা হয়; Lv.6, 2P বা স্টাডিতে নিরপেক্ষ মূল্যায়ন।",
     "pvpResignConfirm": "হার মানতে আবার চাপুন",
-    "setupClearConfirm": "মুছতে আবার চাপুন"
+    "setupClearConfirm": "মুছতে আবার চাপুন",
+    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -3055,7 +3070,8 @@ const messages = {
     "bgThemeCustom": "Warna latar kustom",
     "evalBasisNote": "Melawan Lv.1–5 mencerminkan kekuatan lawan; pada Lv.6, 2P, atau Studi menampilkan evaluasi objektif.",
     "pvpResignConfirm": "Ketuk lagi untuk menyerah",
-    "setupClearConfirm": "Ketuk lagi untuk mengosongkan"
+    "setupClearConfirm": "Ketuk lagi untuk mengosongkan",
+    "feedback": "Laporkan masalah / saran / ide aplikasi"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3246,7 +3262,8 @@ const messages = {
     "bgThemeCustom": "Màu nền tùy chỉnh",
     "evalBasisNote": "Đấu Lv.1–5 phản ánh sức đối thủ; đấu Lv.6, 2 người hoặc Học là đánh giá khách quan.",
     "pvpResignConfirm": "Chạm lại để xin thua",
-    "setupClearConfirm": "Chạm lại để xóa bàn"
+    "setupClearConfirm": "Chạm lại để xóa bàn",
+    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng"
   },
   "th": {
     "name": "ไทย",
@@ -3437,7 +3454,8 @@ const messages = {
     "bgThemeCustom": "สีพื้นหลังกำหนดเอง",
     "evalBasisNote": "เมื่อเจอ Lv.1–5 จะสะท้อนระดับคู่แข่ง ส่วน Lv.6, 2 คน หรือศึกษาจะเป็นการประเมินแบบเป็นกลาง",
     "pvpResignConfirm": "แตะอีกครั้งเพื่อยอมแพ้",
-    "setupClearConfirm": "แตะอีกครั้งเพื่อล้างกระดาน"
+    "setupClearConfirm": "แตะอีกครั้งเพื่อล้างกระดาน",
+    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่"
   }
 };
 
