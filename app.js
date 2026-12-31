@@ -786,8 +786,8 @@
       for (const p of row.pieces) {
         const cnt = pub.unrevealedCounts[p] || 0;
         const cell = document.createElement('span');
-        cell.className = 'pool-cell ' + row.cls + (cnt <= 0 ? ' is-empty' : '');
-        cell.textContent = E.pieceLabel(p) + cnt;
+        cell.className = 'pool-cell ' + row.cls + (pub.poolKnown && cnt <= 0 ? ' is-empty' : '');
+        cell.textContent = E.pieceLabel(p) + (pub.poolKnown ? cnt : '?');
         grid.appendChild(cell);
       }
       el.poolBar.appendChild(grid);

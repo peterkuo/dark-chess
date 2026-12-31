@@ -1034,6 +1034,63 @@ body[data-bg-dark="1"] #boardSvg {
   }
 }
 
+/* Desktop 2-column R107 full-bleed board layout */
+@media (min-width: 821px) {
+  body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  main.app-shell {
+    max-width: none;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(304px, 340px);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: 8px 16px;
+    align-items: stretch;
+  }
+  .workspace { display: contents; }
+  .board-column {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .board-wrap {
+    width: 100%;
+    max-width: min(100%, calc((100dvh - 80px) * 1.85));
+  }
+  .topbar {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .top-controls { width: 100%; }
+  #levelSelect { flex: 1 1 auto; min-width: 0; }
+  .status-bar { grid-column: 2; grid-row: 2; }
+  #pvpConsentBanner { grid-column: 2; }
+  .workspace > :not(.board-column) {
+    grid-column: 2;
+    grid-row: 3;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -1254,7 +1311,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details>
-        <a href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">Other apps</a>
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">Other apps</a>
       </footer>
     </div>
   </dialog>
@@ -1411,7 +1468,7 @@ SOFTWARE.</pre></details>
   </div>
   <div id="appToast" popover="manual" class="app-toast" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v005';
+const RELEASE = 'v006';
 </script>
 <script>
 'use strict';
@@ -5248,11 +5305,16 @@ const DarkChessEngine = (() => {
         inferredSum += rem;
       }
     }
-    // For custom endgame setups where captured list may not cover all missing pieces,
-    // scale/cap strictly without peeking at hidden squares.
+    // Missing pieces in a composed position are not face-down pieces.
+    const poolKnown = hiddenTotal === 0 || inferredSum === hiddenTotal;
+    if (!hiddenTotal) {
+      for (const key of Object.keys(unrevealedCounts)) delete unrevealedCounts[key];
+      inferredSum = 0;
+    }
     return {
       publicBoard,
       hiddenCount: hiddenTotal,
+      poolKnown,
       unrevealedCounts,
       unrevealedSum: inferredSum,
       turn: state.turn,
@@ -9572,8 +9634,8 @@ if (typeof module !== 'undefined' && module.exports) {
       for (const p of row.pieces) {
         const cnt = pub.unrevealedCounts[p] || 0;
         const cell = document.createElement('span');
-        cell.className = 'pool-cell ' + row.cls + (cnt <= 0 ? ' is-empty' : '');
-        cell.textContent = E.pieceLabel(p) + cnt;
+        cell.className = 'pool-cell ' + row.cls + (pub.poolKnown && cnt <= 0 ? ' is-empty' : '');
+        cell.textContent = E.pieceLabel(p) + (pub.poolKnown ? cnt : '?');
         grid.appendChild(cell);
       }
       el.poolBar.appendChild(grid);

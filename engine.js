@@ -358,11 +358,16 @@ const DarkChessEngine = (() => {
         inferredSum += rem;
       }
     }
-    // For custom endgame setups where captured list may not cover all missing pieces,
-    // scale/cap strictly without peeking at hidden squares.
+    // Missing pieces in a composed position are not face-down pieces.
+    const poolKnown = hiddenTotal === 0 || inferredSum === hiddenTotal;
+    if (!hiddenTotal) {
+      for (const key of Object.keys(unrevealedCounts)) delete unrevealedCounts[key];
+      inferredSum = 0;
+    }
     return {
       publicBoard,
       hiddenCount: hiddenTotal,
+      poolKnown,
       unrevealedCounts,
       unrevealedSum: inferredSum,
       turn: state.turn,
